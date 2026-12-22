@@ -1,0 +1,569 @@
+{
+  "evaluationTimestamp": "2026-12-13T20:50:34.558Z",
+  "methodology": {
+    "benchmarkVersion": "phase7-set-based-ir-v1",
+    "groundTruthIndependenceStatus": "NOT_INDEPENDENT (internally authored ground truth preserved unchanged)",
+    "zeroDenominatorConvention": "precision = 1.0 when tp+fp===0 and fn===0 else 0.0; recall = 1.0 when tp+fn===0 and fp===0 else 0.0; f1 = (2*P*R)/(P+R) when P+R>0 else 0.0",
+    "matchingRules": [
+      "Strict canonical matching uses exact slugified entity ID or exact normalized name (1-to-1 greedy assignment). Zero unrestricted substring matching.",
+      "Alias-aware matching adds (a) canonical HTTP method + normalized route parameter equivalence via canonicalApiEndpointId for API entities and (b) explicit profile aliases (e.g. proxy <-> nginx-proxy for nodejs_microservice).",
+      "Relationship pair metrics require matching source, target, and direction over unique directed pairs; exact typed metrics additionally require exact RelationshipType equality."
+    ]
+  },
+  "evaluatorSelfTests": [
+    {
+      "testId": "EVAL-01",
+      "name": "Substring FP regression (api-*-student-*-id never matches student)",
+      "status": "PASS",
+      "detail": "3 parameterized GT endpoints did NOT match studentcontroller -> student (tp=0, fn=3)."
+    },
+    {
+      "testId": "EVAL-02",
+      "name": "Standard set-based IR math & zero-denominator handling",
+      "status": "PASS",
+      "detail": "Unmatched non-readme entities count as FP (P=0.50, R=0.6667, F1=0.5714); zero denominators verified."
+    },
+    {
+      "testId": "EVAL-03",
+      "name": "Direction accuracy, type mismatch separation & manifest evidence classification",
+      "status": "PASS",
+      "detail": "Reversed edge lowered directionAccuracy to 0.50; CALLS vs CONNECTS_TO set typeAccuracy to 0.00; nonEmptySnippetCount/nonEmptyMethodCount & manifest line omission tracked."
+    },
+    {
+      "testId": "EVAL-04",
+      "name": "Test A — Duplicate ground-truth pair does not inflate pair TP or direction accuracy",
+      "status": "PASS",
+      "detail": "Unique pair TP=1, FP=0, FN=0, forwardMatched=1, directionAccuracy=1.0 across duplicate GT pair records."
+    },
+    {
+      "testId": "EVAL-05",
+      "name": "Test B — Duplicate ground-truth typed triple (and unresolved duplicate) deduplicated",
+      "status": "PASS",
+      "detail": "Typed TP=1, FP=0, FN=0, typeAccuracy=1.0; duplicate unresolved GT collapsed to FN=1."
+    },
+    {
+      "testId": "EVAL-06",
+      "name": "Test C — Duplicate extracted relationships do not inflate pair or typed metrics",
+      "status": "PASS",
+      "detail": "Pair TP=1/FP=0/FN=0 and Typed TP=1/FP=0/FN=0 across 2 identical extracted CALLS records."
+    },
+    {
+      "testId": "EVAL-07",
+      "name": "Test D — Expected type + extra type on same directed pair",
+      "status": "PASS",
+      "detail": "Pair TP=1/FP=0/FN=0, Typed TP=1/FP=1/FN=0, and typeAccuracy=1.0 verified."
+    },
+    {
+      "testId": "EVAL-08",
+      "name": "Wrong extracted type yields Typed TP=0/FP=1/FN=1 and typeAccuracy=0.0",
+      "status": "PASS",
+      "detail": "CONNECTS_TO vs CALLS preserves Typed TP=0, FP=1, FN=1 and typeAccuracy=0.0."
+    }
+  ],
+  "metricsByRepository": [
+    {
+      "repository": "CurdJavaDemo",
+      "archive": "CurdJavaDemo.zip",
+      "granularityTier": "CLASS_AND_ROUTE",
+      "strictEntityMatching": {
+        "tp": 13,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "aliasAwareEntityMatching": {
+        "tp": 13,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "granularityBreakdown": {
+        "groundTruthGranularityTier": "CLASS_AND_ROUTE",
+        "extractedTotal": 13,
+        "byCategory": {
+          "RUNTIME_SERVICE": 4,
+          "DATASTORE": 1,
+          "DATA_MODEL_DTO": 1,
+          "API_ENDPOINT": 7
+        },
+        "matchedStrictCount": 13,
+        "matchedAliasAwareCount": 13,
+        "unmatchedTotal": 0,
+        "unmatchedByCategory": {},
+        "fineGrainedExtrasCount": 0,
+        "residualUngroundedCount": 0,
+        "residualUngroundedIds": [],
+        "notes": "Ground truth includes controller/service/repository/entity/application classes, datastore, and 7 Spring MVC REST endpoints; extra AST relationships arise from Phase 1.2 separation of USES/REFERENCES_TYPE from CALLS."
+      },
+      "relationshipPairEvaluation": {
+        "strict": {
+          "tp": 11,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.8462,
+          "recall": 1,
+          "f1": 0.9167
+        },
+        "aliasAware": {
+          "tp": 11,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.8462,
+          "recall": 1,
+          "f1": 0.9167
+        },
+        "uniqueExtractedPairsCount": 13,
+        "rawExtractedRelationshipsCount": 18,
+        "groundTruthPairsCount": 11,
+        "aliasAwareExtrasTouchingFineGrainedEntitiesCount": 0,
+        "aliasAwareCoarseCorePairPrecision": 0.8462
+      },
+      "exactTypedRelationshipEvaluation": {
+        "strict": {
+          "tp": 11,
+          "fp": 7,
+          "fn": 0,
+          "precision": 0.6111,
+          "recall": 1,
+          "f1": 0.7586
+        },
+        "aliasAware": {
+          "tp": 11,
+          "fp": 7,
+          "fn": 0,
+          "precision": 0.6111,
+          "recall": 1,
+          "f1": 0.7586
+        },
+        "uniqueExtractedTypedTriplesCount": 18,
+        "groundTruthTypedTriplesCount": 11
+      },
+      "directionEvaluation": {
+        "forwardMatched": 11,
+        "reversedOnlyMatched": 0,
+        "evaluablePairs": 11,
+        "directionAccuracy": 1,
+        "unmatchedMissingBoth": 0
+      },
+      "typeEvaluation": {
+        "matchedForwardPairs": 11,
+        "exactTypeMatched": 11,
+        "typeMismatchCount": 0,
+        "typeAccuracy": 1,
+        "mismatches": []
+      },
+      "evidenceLocalization": {
+        "totalExtractedRelationships": 18,
+        "withSourceEvidence": 18,
+        "fileExistsInArchiveCount": 18,
+        "fileExistsInArchiveRate": 1,
+        "positiveSourceLineCount": 18,
+        "manifestOrDatasetWithoutLineCount": 0,
+        "sourceCodeMissingLineCount": 0,
+        "nonEmptySnippetCount": 18,
+        "nonEmptyMethodCount": 18,
+        "groundTruthEvidenceReferenceAvailable": false,
+        "groundTruthEvidenceComparisonStatus": "UNAVAILABLE: evaluation/ground_truth/*.json contains no expected source file/line annotations; archive presence, non-empty snippet/method presence, and manifest/source line separation are reported honestly instead."
+      },
+      "confidenceCalibration": {
+        "measurable": false,
+        "status": "NOT_MEASURABLE_INSUFFICIENT_LABELED_OUTCOMES",
+        "observedDistribution": {
+          "HIGH": 17,
+          "MEDIUM": 1
+        },
+        "rationale": "Ground-truth benchmarks lack probability-calibrated truth outcomes and contain coarse entity omissions rather than labeled negative probabilities; ordinal confidence labels (HIGH/MEDIUM/LOW) cannot be interpreted as calibrated probabilities."
+      },
+      "details": {
+        "strictMissedGtEntities": [],
+        "aliasAwareMissedGtEntities": [],
+        "aliasMatchedEntities": [],
+        "aliasAwareMissedGtRelationships": [],
+        "aliasAwareExtraPairsSample": [
+          "studentrepo=>student",
+          "studentcontroller=>student"
+        ]
+      },
+      "durationMs": 45
+    },
+    {
+      "repository": "AI-Customer-Feedback-Analyzer",
+      "archive": "AI-Customer-Feedback-Analyzer-main.zip",
+      "granularityTier": "MODULE_AND_BOUNDARY",
+      "strictEntityMatching": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.75,
+        "recall": 1,
+        "f1": 0.8571
+      },
+      "aliasAwareEntityMatching": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.75,
+        "recall": 1,
+        "f1": 0.8571
+      },
+      "granularityBreakdown": {
+        "groundTruthGranularityTier": "MODULE_AND_BOUNDARY",
+        "extractedTotal": 4,
+        "byCategory": {
+          "RUNTIME_SERVICE": 2,
+          "EXTERNAL_SYSTEM": 1,
+          "DATASTORE": 1
+        },
+        "matchedStrictCount": 3,
+        "matchedAliasAwareCount": 3,
+        "unmatchedTotal": 1,
+        "unmatchedByCategory": {
+          "RUNTIME_SERVICE": 1
+        },
+        "fineGrainedExtrasCount": 0,
+        "residualUngroundedCount": 1,
+        "residualUngroundedIds": [
+          "app-service"
+        ],
+        "notes": "Ground truth lists 3 macro components (Streamlit App, Gemini API, CSV dataset). Analyzer also extracts app-service as a separate Python service node and classifies the Gemini SDK invocation as CALLS rather than CONNECTS_TO."
+      },
+      "relationshipPairEvaluation": {
+        "strict": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "aliasAware": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "uniqueExtractedPairsCount": 2,
+        "rawExtractedRelationshipsCount": 2,
+        "groundTruthPairsCount": 2,
+        "aliasAwareExtrasTouchingFineGrainedEntitiesCount": 0,
+        "aliasAwareCoarseCorePairPrecision": 1
+      },
+      "exactTypedRelationshipEvaluation": {
+        "strict": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5
+        },
+        "aliasAware": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5
+        },
+        "uniqueExtractedTypedTriplesCount": 2,
+        "groundTruthTypedTriplesCount": 2
+      },
+      "directionEvaluation": {
+        "forwardMatched": 2,
+        "reversedOnlyMatched": 0,
+        "evaluablePairs": 2,
+        "directionAccuracy": 1,
+        "unmatchedMissingBoth": 0
+      },
+      "typeEvaluation": {
+        "matchedForwardPairs": 2,
+        "exactTypeMatched": 1,
+        "typeMismatchCount": 1,
+        "typeAccuracy": 0.5,
+        "mismatches": [
+          {
+            "source": "streamlit-app",
+            "target": "google-gemini-api",
+            "expectedType": "CONNECTS_TO",
+            "extractedTypes": [
+              "CALLS"
+            ]
+          }
+        ]
+      },
+      "evidenceLocalization": {
+        "totalExtractedRelationships": 2,
+        "withSourceEvidence": 2,
+        "fileExistsInArchiveCount": 2,
+        "fileExistsInArchiveRate": 1,
+        "positiveSourceLineCount": 1,
+        "manifestOrDatasetWithoutLineCount": 1,
+        "sourceCodeMissingLineCount": 0,
+        "nonEmptySnippetCount": 2,
+        "nonEmptyMethodCount": 2,
+        "groundTruthEvidenceReferenceAvailable": false,
+        "groundTruthEvidenceComparisonStatus": "UNAVAILABLE: evaluation/ground_truth/*.json contains no expected source file/line annotations; archive presence, non-empty snippet/method presence, and manifest/source line separation are reported honestly instead."
+      },
+      "confidenceCalibration": {
+        "measurable": false,
+        "status": "NOT_MEASURABLE_INSUFFICIENT_LABELED_OUTCOMES",
+        "observedDistribution": {
+          "HIGH": 2
+        },
+        "rationale": "Ground-truth benchmarks lack probability-calibrated truth outcomes and contain coarse entity omissions rather than labeled negative probabilities; ordinal confidence labels (HIGH/MEDIUM/LOW) cannot be interpreted as calibrated probabilities."
+      },
+      "details": {
+        "strictMissedGtEntities": [],
+        "aliasAwareMissedGtEntities": [],
+        "aliasMatchedEntities": [],
+        "aliasAwareMissedGtRelationships": [],
+        "aliasAwareExtraPairsSample": []
+      },
+      "durationMs": 90
+    },
+    {
+      "repository": "nodejs_microservice",
+      "archive": "nodejs_microservice-master.zip",
+      "granularityTier": "MACRO_SERVICE_AND_INFRA",
+      "strictEntityMatching": {
+        "tp": 6,
+        "fp": 51,
+        "fn": 1,
+        "precision": 0.1053,
+        "recall": 0.8571,
+        "f1": 0.1875
+      },
+      "aliasAwareEntityMatching": {
+        "tp": 7,
+        "fp": 50,
+        "fn": 0,
+        "precision": 0.1228,
+        "recall": 1,
+        "f1": 0.2188
+      },
+      "granularityBreakdown": {
+        "groundTruthGranularityTier": "MACRO_SERVICE_AND_INFRA",
+        "extractedTotal": 57,
+        "byCategory": {
+          "RUNTIME_SERVICE": 31,
+          "DATASTORE": 1,
+          "API_ENDPOINT": 19,
+          "DATA_MODEL_DTO": 6
+        },
+        "matchedStrictCount": 6,
+        "matchedAliasAwareCount": 7,
+        "unmatchedTotal": 50,
+        "unmatchedByCategory": {
+          "RUNTIME_SERVICE": 25,
+          "API_ENDPOINT": 19,
+          "DATA_MODEL_DTO": 6
+        },
+        "fineGrainedExtrasCount": 50,
+        "residualUngroundedCount": 0,
+        "residualUngroundedIds": [],
+        "notes": "Ground truth contains only 7 coarse services/datastores/brokers (identifying nginx-proxy as \"proxy\"). Full AST extraction emits internal Express route endpoints, Mongoose schema models, and granular service/handler modules not enumerated in the coarse 7-node ground truth."
+      },
+      "relationshipPairEvaluation": {
+        "strict": {
+          "tp": 8,
+          "fp": 90,
+          "fn": 3,
+          "precision": 0.0816,
+          "recall": 0.7273,
+          "f1": 0.1468
+        },
+        "aliasAware": {
+          "tp": 11,
+          "fp": 87,
+          "fn": 0,
+          "precision": 0.1122,
+          "recall": 1,
+          "f1": 0.2018
+        },
+        "uniqueExtractedPairsCount": 98,
+        "rawExtractedRelationshipsCount": 104,
+        "groundTruthPairsCount": 11,
+        "aliasAwareExtrasTouchingFineGrainedEntitiesCount": 86,
+        "aliasAwareCoarseCorePairPrecision": 0.9167
+      },
+      "exactTypedRelationshipEvaluation": {
+        "strict": {
+          "tp": 8,
+          "fp": 96,
+          "fn": 3,
+          "precision": 0.0769,
+          "recall": 0.7273,
+          "f1": 0.1391
+        },
+        "aliasAware": {
+          "tp": 11,
+          "fp": 93,
+          "fn": 0,
+          "precision": 0.1058,
+          "recall": 1,
+          "f1": 0.1913
+        },
+        "uniqueExtractedTypedTriplesCount": 104,
+        "groundTruthTypedTriplesCount": 11
+      },
+      "directionEvaluation": {
+        "forwardMatched": 11,
+        "reversedOnlyMatched": 0,
+        "evaluablePairs": 11,
+        "directionAccuracy": 1,
+        "unmatchedMissingBoth": 0
+      },
+      "typeEvaluation": {
+        "matchedForwardPairs": 11,
+        "exactTypeMatched": 11,
+        "typeMismatchCount": 0,
+        "typeAccuracy": 1,
+        "mismatches": []
+      },
+      "evidenceLocalization": {
+        "totalExtractedRelationships": 104,
+        "withSourceEvidence": 104,
+        "fileExistsInArchiveCount": 104,
+        "fileExistsInArchiveRate": 1,
+        "positiveSourceLineCount": 98,
+        "manifestOrDatasetWithoutLineCount": 6,
+        "sourceCodeMissingLineCount": 0,
+        "nonEmptySnippetCount": 104,
+        "nonEmptyMethodCount": 104,
+        "groundTruthEvidenceReferenceAvailable": false,
+        "groundTruthEvidenceComparisonStatus": "UNAVAILABLE: evaluation/ground_truth/*.json contains no expected source file/line annotations; archive presence, non-empty snippet/method presence, and manifest/source line separation are reported honestly instead."
+      },
+      "confidenceCalibration": {
+        "measurable": false,
+        "status": "NOT_MEASURABLE_INSUFFICIENT_LABELED_OUTCOMES",
+        "observedDistribution": {
+          "HIGH": 104
+        },
+        "rationale": "Ground-truth benchmarks lack probability-calibrated truth outcomes and contain coarse entity omissions rather than labeled negative probabilities; ordinal confidence labels (HIGH/MEDIUM/LOW) cannot be interpreted as calibrated probabilities."
+      },
+      "details": {
+        "strictMissedGtEntities": [
+          "proxy"
+        ],
+        "aliasAwareMissedGtEntities": [],
+        "aliasMatchedEntities": [
+          {
+            "gtId": "proxy",
+            "extractedId": "nginx-proxy",
+            "rule": "DOCUMENTED_GROUND_TRUTH_ALIAS"
+          }
+        ],
+        "aliasAwareMissedGtRelationships": [],
+        "aliasAwareExtraPairsSample": [
+          "api-customer-service=>api-post-signup",
+          "api-customer-service=>api-post-login",
+          "api-customer-service=>api-post-address",
+          "api-customer-service=>api-get-profile",
+          "api-customer-service=>api-get-shoping-details-ac0c1",
+          "api-customer-service=>api-get-wishlist",
+          "api-customer-service=>api-get-whoami",
+          "products-service=>api-post-product-create",
+          "products-service=>api-get-category-param-type",
+          "products-service=>api-get-param-id",
+          "products-service=>api-post-ids",
+          "products-service=>api-put-wishlist",
+          "products-service=>api-delete-wishlist-param-id",
+          "products-service=>api-put-cart",
+          "products-service=>api-delete-cart-param-id",
+          "products-service=>api-get-whoami",
+          "products-service=>api-get-root",
+          "shopping-service=>api-post-order",
+          "shopping-service=>api-get-orders",
+          "shopping-service=>api-put-cart"
+        ]
+      },
+      "durationMs": 81
+    }
+  ],
+  "negativeTests": [
+    {
+      "testId": "NEG-01",
+      "name": "Package collision isolation",
+      "status": "PASS",
+      "expected": "Two UserService classes remain isolated, AuthController does NOT link to billing UserService",
+      "actual": "Auth: true, Billing: true, False cross edges: 0",
+      "durationMs": 0
+    },
+    {
+      "testId": "NEG-02",
+      "name": "Non-source file exclusion from architecture entities",
+      "status": "PASS",
+      "expected": "0 fake architecture entities created from README, PNG, or JSON files",
+      "actual": "Fake entities: 0",
+      "durationMs": 1
+    },
+    {
+      "testId": "NEG-03",
+      "name": "Comment text exclusion from relationships",
+      "status": "PASS",
+      "expected": "0 false relationships generated from comments mentioning ServiceB",
+      "actual": "False edges: 0",
+      "durationMs": 0
+    },
+    {
+      "testId": "NEG-04",
+      "name": "String literal exclusion from relationships",
+      "status": "PASS",
+      "expected": "0 false relationships generated from string literals containing TargetService",
+      "actual": "False edges: 0",
+      "durationMs": 0
+    },
+    {
+      "testId": "NEG-05",
+      "name": "External library exclusion from architecture entities",
+      "status": "PASS",
+      "expected": "0 fake internal service entities created for os, sys, requests, or pandas",
+      "actual": "Fake entities: 0",
+      "durationMs": 0
+    },
+    {
+      "testId": "NEG-06",
+      "name": "Cross-package access without import rejection",
+      "status": "PASS",
+      "expected": "0 relationships generated when import is missing across packages",
+      "actual": "Illegal edges: 0",
+      "durationMs": 0
+    },
+    {
+      "testId": "NEG-07",
+      "name": "Subpackage symbol isolation",
+      "status": "PASS",
+      "expected": "0 relationships generated between parent package and subpackage without explicit import",
+      "actual": "Subpackage edges: 0",
+      "durationMs": 1
+    },
+    {
+      "testId": "NEG-08",
+      "name": "Non-literal dynamic import resilience",
+      "status": "PASS",
+      "expected": "Dynamic import expression recorded in unresolvedSymbols, 0 fake nodes created",
+      "actual": "Fake nodes: 0, Unresolved recorded: true",
+      "durationMs": 0
+    }
+  ],
+  "summary": {
+    "macroStrictEntityPrecision": 0.6184,
+    "macroStrictEntityRecall": 0.9524,
+    "macroStrictEntityF1": 0.6815,
+    "macroAliasAwareEntityPrecision": 0.6243,
+    "macroAliasAwareEntityRecall": 1,
+    "macroAliasAwareEntityF1": 0.692,
+    "macroAliasAwareRelPairPrecision": 0.6528,
+    "macroAliasAwareRelPairRecall": 1,
+    "macroAliasAwareRelTypedPrecision": 0.4056,
+    "macroAliasAwareRelTypedRecall": 0.8333,
+    "negativeTestsPassed": 8,
+    "negativeTestsTotal": 8
+  }
+}

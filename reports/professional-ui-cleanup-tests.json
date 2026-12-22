@@ -1,0 +1,105 @@
+{
+  "timestamp": "2026-10-08T12:19:53.165Z",
+  "testSuite": "TRACEIQ Professional UI Cleanup Test Suite",
+  "totalTests": 12,
+  "passed": 12,
+  "failed": 0,
+  "results": [
+    {
+      "id": "UI-01",
+      "name": "Sidebar brand removes PRO badge and keeps clean TRACEIQ title",
+      "component": "src/components/layout/Sidebar.tsx",
+      "labelVerifiedOrRemoved": "PRO badge removed; clean TRACEIQ & Architecture Intelligence retained",
+      "status": "PASS",
+      "durationMs": 0.96
+    },
+    {
+      "id": "UI-02",
+      "name": "TopHeader removes version tag from Source State pill and simplifies upload subtitle",
+      "component": "src/components/layout/TopHeader.tsx",
+      "labelVerifiedOrRemoved": "| v{version} removed; upload subtitle simplified",
+      "status": "PASS",
+      "durationMs": 0.58
+    },
+    {
+      "id": "UI-03",
+      "name": "Document title removes academic Objective 1 suffix",
+      "component": "index.html",
+      "labelVerifiedOrRemoved": "(Objective 1) removed from <title>",
+      "status": "PASS",
+      "durationMs": 0.68
+    },
+    {
+      "id": "UI-04",
+      "name": "Architecture page removes version badge and Level 2 semantic model terminology",
+      "component": "src/components/pages/ArchitecturePage.tsx",
+      "labelVerifiedOrRemoved": "v{model.version} badge and Level 2 semantic architecture model subtitle removed",
+      "status": "PASS",
+      "durationMs": 0.55
+    },
+    {
+      "id": "UI-05",
+      "name": "Risk Analysis page removes Objective 2 badge and streamlines title",
+      "component": "src/components/pages/RiskAnalysisPage.tsx",
+      "labelVerifiedOrRemoved": "Objective 2 badge removed; title streamlined to Architectural Risk Analysis",
+      "status": "PASS",
+      "durationMs": 0.63
+    },
+    {
+      "id": "UI-06",
+      "name": "Impact Analysis page removes Objective 2 badge and streamlines title",
+      "component": "src/components/pages/ImpactAnalysisPage.tsx",
+      "labelVerifiedOrRemoved": "Objective 2 badge removed; title streamlined to Impact Analysis",
+      "status": "PASS",
+      "durationMs": 0.46
+    },
+    {
+      "id": "UI-07",
+      "name": "Change Simulator removes Objective 3 badge and internal assessment phrasing",
+      "component": "src/components/pages/ChangeSimulatorPage.tsx",
+      "labelVerifiedOrRemoved": "Objective 3 badge and Objective 3 evaluated phrasing removed",
+      "status": "PASS",
+      "durationMs": 0.76
+    },
+    {
+      "id": "UI-08",
+      "name": "Repository Inventory page removes Level 1 terminology from title and footer",
+      "component": "src/components/pages/RepositoryInventoryPage.tsx",
+      "labelVerifiedOrRemoved": "Level 1 removed from title, subtitle, and footer",
+      "status": "PASS",
+      "durationMs": 0.43
+    },
+    {
+      "id": "UI-09",
+      "name": "Evidence page removes Objective 1 Ground Truth from footer and streamlines catalog header",
+      "component": "src/components/pages/EvidencePage.tsx",
+      "labelVerifiedOrRemoved": "Objective 1 Ground Truth replaced with Verified Source Evidence",
+      "status": "PASS",
+      "durationMs": 0.55
+    },
+    {
+      "id": "UI-10",
+      "name": "Reports page removes Objective 1 labels, version tags, and Level 1 section header",
+      "component": "src/components/pages/ReportsPage.tsx",
+      "labelVerifiedOrRemoved": "Objective 1 and Level 1 removed from report header, retention section, and footer",
+      "status": "PASS",
+      "durationMs": 0.5
+    },
+    {
+      "id": "UI-11",
+      "name": "DirectCompareView replaces Objective 2 Risk with Structural Risk and removes Level 1 labels",
+      "component": "src/components/compare/DirectCompareView.tsx",
+      "labelVerifiedOrRemoved": "Objective 2 Risk and Level 1 replaced with Structural Risk and clean inventory diff",
+      "status": "PASS",
+      "durationMs": 1.25
+    },
+    {
+      "id": "UI-12",
+      "name": "Workspace Card & Modals remove version badges, Level 1, and Primary Review Demo",
+      "component": "src/components/workspace/CurrentWorkspaceCard.tsx & modals",
+      "labelVerifiedOrRemoved": "v{model.version}, Level 1, and Primary Review Demo removed",
+      "status": "PASS",
+      "durationMs": 1.15
+    }
+  ]
+}

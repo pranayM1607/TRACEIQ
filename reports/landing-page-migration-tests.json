@@ -1,0 +1,128 @@
+{
+  "timestamp": "2026-10-12T06:43:19.617Z",
+  "total": 17,
+  "passed": 0,
+  "failed": 17,
+  "totalDurationMs": 4110,
+  "tests": [
+    {
+      "id": "LANDING-01",
+      "name": "Landing page loads at root URL without critical errors",
+      "status": "FAIL",
+      "details": "net::ERR_CONNECTION_REFUSED at http://127.0.0.1:5173/",
+      "durationMs": 15
+    },
+    {
+      "id": "LANDING-02",
+      "name": "Header renders brand TRACEIQ, anchors (ABOUT, DISCOVER, PRIVACY & TERMS, CONTACT)",
+      "status": "FAIL",
+      "details": "Unexpected brand: undefined",
+      "durationMs": 33
+    },
+    {
+      "id": "LANDING-03",
+      "name": "Hero renders headline and 3-layer topology canvas",
+      "status": "FAIL",
+      "details": "Hero h1 missing TraceIQ: undefined",
+      "durationMs": 27
+    },
+    {
+      "id": "LANDING-04",
+      "name": "Hero primary CTA button \"Go to Workspace\" is visible and interactive",
+      "status": "FAIL",
+      "details": "Unexpected CTA button: undefined",
+      "durationMs": 1
+    },
+    {
+      "id": "LANDING-05",
+      "name": "Discover section renders 6 architecture capabilities",
+      "status": "FAIL",
+      "details": "Missing feature: Architecture",
+      "durationMs": 1
+    },
+    {
+      "id": "LANDING-06",
+      "name": "Clicking features switches 3D viewport blueprint",
+      "status": "FAIL",
+      "details": "Expected Quality Scorecard badge, got undefined",
+      "durationMs": 413
+    },
+    {
+      "id": "LANDING-07",
+      "name": "Privacy & Terms section displays compliance cards and 3D security shield",
+      "status": "FAIL",
+      "details": "Unexpected section title: undefined",
+      "durationMs": 1
+    },
+    {
+      "id": "LANDING-08",
+      "name": "Privacy Policy modal opens with complete legal content and closes cleanly",
+      "status": "FAIL",
+      "details": "Privacy Policy modal content not found",
+      "durationMs": 404
+    },
+    {
+      "id": "LANDING-09",
+      "name": "Terms of Service modal opens with complete guidelines and closes cleanly",
+      "status": "FAIL",
+      "details": "Terms of Service modal content not found",
+      "durationMs": 405
+    },
+    {
+      "id": "LANDING-10",
+      "name": "Contact section renders CONTACT, FAQ, SUPPORT cards with interactive tilt",
+      "status": "FAIL",
+      "details": "Missing card: CONTACT",
+      "durationMs": 1
+    },
+    {
+      "id": "LANDING-11",
+      "name": "FAQ modal opens and displays interactive accordion questions",
+      "status": "FAIL",
+      "details": "FAQ modal content not found",
+      "durationMs": 407
+    },
+    {
+      "id": "LANDING-12",
+      "name": "Final CTA banner renders with rocket emblem and \"Ready to gain architecture clarity?\"",
+      "status": "FAIL",
+      "details": "Final CTA banner headline not found",
+      "durationMs": 1
+    },
+    {
+      "id": "LANDING-13",
+      "name": "Editorial minimal footer renders copyright and platform identity",
+      "status": "FAIL",
+      "details": "Unexpected footer: undefined",
+      "durationMs": 1
+    },
+    {
+      "id": "LANDING-14",
+      "name": "Clicking \"Go to Workspace\" transitions smoothly into TraceIQ workspace",
+      "status": "FAIL",
+      "details": "Did not transition to workspace (missing sidebar or header)",
+      "durationMs": 607
+    },
+    {
+      "id": "LANDING-15",
+      "name": "Clicking TRACEIQ brand logo in workspace sidebar returns smoothly to Landing Page",
+      "status": "FAIL",
+      "details": "Did not return to landing page from workspace",
+      "durationMs": 606
+    },
+    {
+      "id": "LANDING-16",
+      "name": "Theme toggle in user menu successfully switches between light and dark modes",
+      "status": "FAIL",
+      "details": "Theme class did not toggle on documentElement",
+      "durationMs": 418
+    },
+    {
+      "id": "LANDING-17",
+      "name": "Section anchors scroll to valid DOM sections (#hero, #discover, #privacy, #contact)",
+      "status": "FAIL",
+      "details": "Missing target sections: {\"hero\":false,\"discover\":false,\"privacy\":false,\"contact\":false}",
+      "durationMs": 1
+    }
+  ]
+}

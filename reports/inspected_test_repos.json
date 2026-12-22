@@ -1,0 +1,1509 @@
+{
+  "c": {
+    "archive": "CurdJavaDemo.zip",
+    "fileCount": 29,
+    "entities": [
+      {
+        "id": "studentservice",
+        "name": "StudentService",
+        "type": "Service",
+        "tech": "Java / Spring Boot Service"
+      },
+      {
+        "id": "studentrepo",
+        "name": "StudentRepo",
+        "type": "Service",
+        "tech": "Spring Data JPA Repository"
+      },
+      {
+        "id": "studentcontroller",
+        "name": "StudentController",
+        "type": "Service",
+        "tech": "Java / Spring Boot REST Controller"
+      },
+      {
+        "id": "mysql-database-student",
+        "name": "MySQL Database (student)",
+        "type": "Database",
+        "tech": "MySQL / Spring Data JPA"
+      },
+      {
+        "id": "curdjavademoapplication",
+        "name": "CurdJavaDemoApplication",
+        "type": "Service",
+        "tech": "Java CLASS"
+      },
+      {
+        "id": "student",
+        "name": "Student",
+        "type": "Service",
+        "tech": "Java CLASS"
+      },
+      {
+        "id": "api-post-api-student-create",
+        "name": "POST /api/student/create",
+        "type": "API",
+        "tech": "Spring MVC / REST Endpoint"
+      },
+      {
+        "id": "api-get-api-student-get",
+        "name": "GET /api/student/get",
+        "type": "API",
+        "tech": "Spring MVC / REST Endpoint"
+      },
+      {
+        "id": "api-get-api-student-getall",
+        "name": "GET /api/student/getAll",
+        "type": "API",
+        "tech": "Spring MVC / REST Endpoint"
+      },
+      {
+        "id": "api-delete-api-student-delete-id",
+        "name": "DELETE /api/student/delete/{id}",
+        "type": "API",
+        "tech": "Spring MVC / REST Endpoint"
+      },
+      {
+        "id": "api-delete-api-student-deleteall",
+        "name": "DELETE /api/student/deleteall",
+        "type": "API",
+        "tech": "Spring MVC / REST Endpoint"
+      },
+      {
+        "id": "api-put-api-student-update-id",
+        "name": "PUT /api/student/update/{id}",
+        "type": "API",
+        "tech": "Spring MVC / REST Endpoint"
+      },
+      {
+        "id": "api-patch-api-student-soft-delete-id",
+        "name": "PATCH /api/student/soft-delete/{id}",
+        "type": "API",
+        "tech": "Spring MVC / REST Endpoint"
+      },
+      {
+        "id": "api-post--api-student-create",
+        "name": "POST /api/student/create",
+        "type": "API",
+        "tech": "Spring MVC / REST Endpoint"
+      },
+      {
+        "id": "api-get--api-student-get",
+        "name": "GET /api/student/get",
+        "type": "API",
+        "tech": "Spring MVC / REST Endpoint"
+      },
+      {
+        "id": "api-get--api-student-getall",
+        "name": "GET /api/student/getAll",
+        "type": "API",
+        "tech": "Spring MVC / REST Endpoint"
+      },
+      {
+        "id": "api-delete--api-student-delete--id",
+        "name": "DELETE /api/student/delete/{id}",
+        "type": "API",
+        "tech": "Spring MVC / REST Endpoint"
+      },
+      {
+        "id": "api-delete--api-student-deleteall",
+        "name": "DELETE /api/student/deleteall",
+        "type": "API",
+        "tech": "Spring MVC / REST Endpoint"
+      },
+      {
+        "id": "api-put--api-student-update--id",
+        "name": "PUT /api/student/update/{id}",
+        "type": "API",
+        "tech": "Spring MVC / REST Endpoint"
+      },
+      {
+        "id": "api-patch--api-student-soft-delete--id",
+        "name": "PATCH /api/student/soft-delete/{id}",
+        "type": "API",
+        "tech": "Spring MVC / REST Endpoint"
+      }
+    ],
+    "relationships": [
+      {
+        "id": "rel-studentservice-studentrepo-USES",
+        "source": "studentservice",
+        "target": "studentrepo",
+        "type": "USES",
+        "protocol": "Spring Data JPA Injection"
+      },
+      {
+        "id": "rel-studentservice-student-CALLS",
+        "source": "studentservice",
+        "target": "student",
+        "type": "CALLS",
+        "protocol": "Java In-Process Method Call"
+      },
+      {
+        "id": "rel-studentservice-studentrepo-CALLS",
+        "source": "studentservice",
+        "target": "studentrepo",
+        "type": "CALLS",
+        "protocol": "Java In-Process Method Call"
+      },
+      {
+        "id": "rel-studentrepo-mysql-database-student-QUERIES",
+        "source": "studentrepo",
+        "target": "mysql-database-student",
+        "type": "QUERIES",
+        "protocol": "Spring Data JPA / Hibernate"
+      },
+      {
+        "id": "rel-studentcontroller-studentservice-CALLS",
+        "source": "studentcontroller",
+        "target": "studentservice",
+        "type": "CALLS",
+        "protocol": "Java Type Reference"
+      },
+      {
+        "id": "rel-studentcontroller-api-post-api-student-create-EXPOSES",
+        "source": "studentcontroller",
+        "target": "api-post-api-student-create",
+        "type": "EXPOSES",
+        "protocol": "HTTP Endpoint"
+      },
+      {
+        "id": "rel-studentcontroller-api-get-api-student-get-EXPOSES",
+        "source": "studentcontroller",
+        "target": "api-get-api-student-get",
+        "type": "EXPOSES",
+        "protocol": "HTTP Endpoint"
+      },
+      {
+        "id": "rel-studentcontroller-api-get-api-student-getall-EXPOSES",
+        "source": "studentcontroller",
+        "target": "api-get-api-student-getall",
+        "type": "EXPOSES",
+        "protocol": "HTTP Endpoint"
+      },
+      {
+        "id": "rel-studentcontroller-api-delete-api-student-delete-id-EXPOSES",
+        "source": "studentcontroller",
+        "target": "api-delete-api-student-delete-id",
+        "type": "EXPOSES",
+        "protocol": "HTTP Endpoint"
+      },
+      {
+        "id": "rel-studentcontroller-api-delete-api-student-deleteall-EXPOSES",
+        "source": "studentcontroller",
+        "target": "api-delete-api-student-deleteall",
+        "type": "EXPOSES",
+        "protocol": "HTTP Endpoint"
+      },
+      {
+        "id": "rel-studentcontroller-api-put-api-student-update-id-EXPOSES",
+        "source": "studentcontroller",
+        "target": "api-put-api-student-update-id",
+        "type": "EXPOSES",
+        "protocol": "HTTP Endpoint"
+      },
+      {
+        "id": "rel-studentcontroller-api-patch-api-student-soft-delete-id-EXPOSES",
+        "source": "studentcontroller",
+        "target": "api-patch-api-student-soft-delete-id",
+        "type": "EXPOSES",
+        "protocol": "HTTP Endpoint"
+      },
+      {
+        "id": "rel-studentrepo-student-CALLS",
+        "source": "studentrepo",
+        "target": "student",
+        "type": "CALLS",
+        "protocol": "Java Method Call"
+      },
+      {
+        "id": "rel-studentcontroller-api-post--api-student-create-EXPOSES",
+        "source": "studentcontroller",
+        "target": "api-post--api-student-create",
+        "type": "EXPOSES",
+        "protocol": "HTTP Endpoint"
+      },
+      {
+        "id": "rel-studentcontroller-student-CALLS",
+        "source": "studentcontroller",
+        "target": "student",
+        "type": "CALLS",
+        "protocol": "Spring @Autowired / Dependency Injection"
+      },
+      {
+        "id": "rel-studentcontroller-api-get--api-student-get-EXPOSES",
+        "source": "studentcontroller",
+        "target": "api-get--api-student-get",
+        "type": "EXPOSES",
+        "protocol": "HTTP Endpoint"
+      },
+      {
+        "id": "rel-studentcontroller-api-get--api-student-getall-EXPOSES",
+        "source": "studentcontroller",
+        "target": "api-get--api-student-getall",
+        "type": "EXPOSES",
+        "protocol": "HTTP Endpoint"
+      },
+      {
+        "id": "rel-studentcontroller-api-delete--api-student-delete--id-EXPOSES",
+        "source": "studentcontroller",
+        "target": "api-delete--api-student-delete--id",
+        "type": "EXPOSES",
+        "protocol": "HTTP Endpoint"
+      },
+      {
+        "id": "rel-studentcontroller-api-delete--api-student-deleteall-EXPOSES",
+        "source": "studentcontroller",
+        "target": "api-delete--api-student-deleteall",
+        "type": "EXPOSES",
+        "protocol": "HTTP Endpoint"
+      },
+      {
+        "id": "rel-studentcontroller-api-put--api-student-update--id-EXPOSES",
+        "source": "studentcontroller",
+        "target": "api-put--api-student-update--id",
+        "type": "EXPOSES",
+        "protocol": "HTTP Endpoint"
+      },
+      {
+        "id": "rel-studentcontroller-api-patch--api-student-soft-delete--id-EXPOSES",
+        "source": "studentcontroller",
+        "target": "api-patch--api-student-soft-delete--id",
+        "type": "EXPOSES",
+        "protocol": "HTTP Endpoint"
+      }
+    ]
+  },
+  "a": {
+    "archive": "AI-Customer-Feedback-Analyzer-main.zip",
+    "fileCount": 13,
+    "entities": [
+      {
+        "id": "streamlit-app",
+        "name": "Streamlit App",
+        "type": "Application",
+        "tech": "Python / Streamlit"
+      },
+      {
+        "id": "app-service",
+        "name": "App Service",
+        "type": "Service",
+        "tech": "Python"
+      },
+      {
+        "id": "google-gemini-api",
+        "name": "Google Gemini Generative AI API",
+        "type": "External System",
+        "tech": "Google Gemini API"
+      },
+      {
+        "id": "primary-dataset",
+        "name": "Google Paly Store Reviews Store",
+        "type": "Database",
+        "tech": "CSV / Tabular Dataset"
+      }
+    ],
+    "relationships": [
+      {
+        "id": "rel-streamlit-app-google-gemini-api-CALLS",
+        "source": "streamlit-app",
+        "target": "google-gemini-api",
+        "type": "CALLS",
+        "protocol": "HTTPS / REST"
+      },
+      {
+        "id": "rel-streamlit-app-primary-dataset-QUERIES",
+        "source": "streamlit-app",
+        "target": "primary-dataset",
+        "type": "QUERIES",
+        "protocol": "Pandas CSV Parser"
+      }
+    ]
+  },
+  "n": {
+    "archive": "nodejs_microservice-master.zip",
+    "fileCount": 84,
+    "entities": [
+      {
+        "id": "customer",
+        "name": "Customer",
+        "type": "Service",
+        "tech": "Node.js / Express"
+      },
+      {
+        "id": "rabbitmq",
+        "name": "RabbitMQ Message Broker",
+        "type": "Service",
+        "tech": "RabbitMQ / AMQP"
+      },
+      {
+        "id": "nosql-db",
+        "name": "MongoDB Database",
+        "type": "Database",
+        "tech": "MongoDB"
+      },
+      {
+        "id": "products",
+        "name": "Products",
+        "type": "Service",
+        "tech": "Docker Container"
+      },
+      {
+        "id": "shopping",
+        "name": "Shopping",
+        "type": "Service",
+        "tech": "Docker Container"
+      },
+      {
+        "id": "nginx-proxy",
+        "name": "Nginx Proxy",
+        "type": "Service",
+        "tech": "Docker Container"
+      },
+      {
+        "id": "gateway",
+        "name": "Gateway",
+        "type": "Service",
+        "tech": "Node.js / Express"
+      },
+      {
+        "id": "api-app-events-service",
+        "name": "App Events Service",
+        "type": "Service",
+        "tech": "JavaScript / Node.js"
+      },
+      {
+        "id": "api-customer-service",
+        "name": "Customer Service",
+        "type": "Service",
+        "tech": "Express.js Route Service"
+      },
+      {
+        "id": "api-post-signup",
+        "name": "POST /signup",
+        "type": "API",
+        "tech": "Express REST Endpoint"
+      },
+      {
+        "id": "api-post-login",
+        "name": "POST /login",
+        "type": "API",
+        "tech": "Express REST Endpoint"
+      },
+      {
+        "id": "api-post-address",
+        "name": "POST /address",
+        "type": "API",
+        "tech": "Express REST Endpoint"
+      },
+      {
+        "id": "api-get-profile",
+        "name": "GET /profile",
+        "type": "API",
+        "tech": "Express REST Endpoint"
+      },
+      {
+        "id": "api-get-shoping-details",
+        "name": "GET /shoping-details",
+        "type": "API",
+        "tech": "Express REST Endpoint"
+      },
+      {
+        "id": "api-get-wishlist",
+        "name": "GET /wishlist",
+        "type": "API",
+        "tech": "Express REST Endpoint"
+      },
+      {
+        "id": "api-get-whoami",
+        "name": "GET /whoami",
+        "type": "API",
+        "tech": "Express REST Endpoint"
+      },
+      {
+        "id": "api-module-service",
+        "name": "Api Module Service",
+        "type": "Service",
+        "tech": "JavaScript / Node.js"
+      },
+      {
+        "id": "middlewares-auth-service",
+        "name": "Auth Service",
+        "type": "Service",
+        "tech": "JavaScript / Node.js"
+      },
+      {
+        "id": "config-module-service",
+        "name": "Config Module Service",
+        "type": "Service",
+        "tech": "JavaScript / Node.js"
+      },
+      {
+        "id": "database-connection-service",
+        "name": "Connection Service",
+        "type": "Service",
+        "tech": "JavaScript / Node.js"
+      },
+      {
+        "id": "database-module-service",
+        "name": "Database Module Service",
+        "type": "Service",
+        "tech": "JavaScript / Node.js"
+      },
+      {
+        "id": "address-service",
+        "name": "Address Service",
+        "type": "Service",
+        "tech": "JavaScript / Node.js"
+      },
+      {
+        "id": "models-customer-service",
+        "name": "Customer Service",
+        "type": "Service",
+        "tech": "JavaScript / Node.js"
+      },
+      {
+        "id": "models-module-service",
+        "name": "Models Module Service",
+        "type": "Service",
+        "tech": "JavaScript / Node.js"
+      },
+      {
+        "id": "customer-repository-service",
+        "name": "Customer Repository Service",
+        "type": "Service",
+        "tech": "JavaScript / Node.js"
+      },
+      {
+        "id": "customer-express-app-service",
+        "name": "Express App Service",
+        "type": "Service",
+        "tech": "JavaScript / Node.js"
+      },
+      {
+        "id": "customer-module-service",
+        "name": "Customer Module Service",
+        "type": "Service",
+        "tech": "JavaScript / Node.js"
+      },
+      {
+        "id": "customer-service-service",
+        "name": "Customer Service",
+        "type": "Service",
+        "tech": "JavaScript / Node.js"
+      },
+      {
+        "id": "utils-app-errors-service",
+        "name": "App Errors Service",
+        "type": "Service",
+        "tech": "JavaScript / Node.js"
+      },
+      {
+        "id": "utils-error-handler-service",
+        "name": "Error Handler Service",
+        "type": "Service",
+        "tech": "JavaScript / Node.js"
+      },
+      {
+        "id": "utils-module-service",
+        "name": "Utils Module Service",
+        "type": "Service",
+        "tech": "JavaScript / Node.js"
+      },
+      {
+        "id": "gateway-module-service",
+        "name": "Gateway Module Service",
+        "type": "Service",
+        "tech": "JavaScript / Node.js"
+      },
+      {
+        "id": "products-module-service",
+        "name": "Products Module Service",
+        "type": "Service",
+        "tech": "JavaScript / Node.js"
+      },
+      {
+        "id": "products-service",
+        "name": "Products Service",
+        "type": "Service",
+        "tech": "Express.js Route Service"
+      },
+      {
+        "id": "api-post-product-create",
+        "name": "POST /product/create",
+        "type": "API",
+        "tech": "Express REST Endpoint"
+      },
+      {
+        "id": "api-get-category-type",
+        "name": "GET /category/:type",
+        "type": "API",
+        "tech": "Express REST Endpoint"
+      },
+      {
+        "id": "api-get-id",
+        "name": "GET /:id",
+        "type": "API",
+        "tech": "Express REST Endpoint"
+      },
+      {
+        "id": "api-post-ids",
+        "name": "POST /ids",
+        "type": "API",
+        "tech": "Express REST Endpoint"
+      },
+      {
+        "id": "api-put-wishlist",
+        "name": "PUT /wishlist",
+        "type": "API",
+        "tech": "Express REST Endpoint"
+      },
+      {
+        "id": "api-delete-wishlist-id",
+        "name": "DELETE /wishlist/:id",
+        "type": "API",
+        "tech": "Express REST Endpoint"
+      },
+      {
+        "id": "api-put-cart",
+        "name": "PUT /cart",
+        "type": "API",
+        "tech": "Express REST Endpoint"
+      },
+      {
+        "id": "api-delete-cart-id",
+        "name": "DELETE /cart/:id",
+        "type": "API",
+        "tech": "Express REST Endpoint"
+      },
+      {
+        "id": "api-get",
+        "name": "GET /",
+        "type": "API",
+        "tech": "Express REST Endpoint"
+      },
+      {
+        "id": "product-service",
+        "name": "Product Service",
+        "type": "Service",
+        "tech": "JavaScript / Node.js"
+      },
+      {
+        "id": "product-repository-service",
+        "name": "Product Repository Service",
+        "type": "Service",
+        "tech": "JavaScript / Node.js"
+      },
+      {
+        "id": "products-express-app-service",
+        "name": "Express App Service",
+        "type": "Service",
+        "tech": "JavaScript / Node.js"
+      },
+      {
+        "id": "product-service-service",
+        "name": "Product Service",
+        "type": "Service",
+        "tech": "JavaScript / Node.js"
+      },
+      {
+        "id": "shopping-module-service",
+        "name": "Shopping Module Service",
+        "type": "Service",
+        "tech": "JavaScript / Node.js"
+      },
+      {
+        "id": "shopping-service",
+        "name": "Shopping Service",
+        "type": "Service",
+        "tech": "Express.js Route Service"
+      },
+      {
+        "id": "api-post-order",
+        "name": "POST /order",
+        "type": "API",
+        "tech": "Express REST Endpoint"
+      },
+      {
+        "id": "api-get-orders",
+        "name": "GET /orders",
+        "type": "API",
+        "tech": "Express REST Endpoint"
+      },
+      {
+        "id": "api-get-cart",
+        "name": "GET /cart",
+        "type": "API",
+        "tech": "Express REST Endpoint"
+      },
+      {
+        "id": "cart-service",
+        "name": "Cart Service",
+        "type": "Service",
+        "tech": "JavaScript / Node.js"
+      },
+      {
+        "id": "order-service",
+        "name": "Order Service",
+        "type": "Service",
+        "tech": "JavaScript / Node.js"
+      },
+      {
+        "id": "shopping-repository-service",
+        "name": "Shopping Repository Service",
+        "type": "Service",
+        "tech": "JavaScript / Node.js"
+      },
+      {
+        "id": "shopping-express-app-service",
+        "name": "Express App Service",
+        "type": "Service",
+        "tech": "JavaScript / Node.js"
+      },
+      {
+        "id": "shopping-service-service",
+        "name": "Shopping Service",
+        "type": "Service",
+        "tech": "JavaScript / Node.js"
+      },
+      {
+        "id": "api-post--signup",
+        "name": "POST /signup",
+        "type": "API",
+        "tech": "REST API Route"
+      },
+      {
+        "id": "api-post--login",
+        "name": "POST /login",
+        "type": "API",
+        "tech": "REST API Route"
+      },
+      {
+        "id": "api-post--address",
+        "name": "POST /address",
+        "type": "API",
+        "tech": "REST API Route"
+      },
+      {
+        "id": "api-get--profile",
+        "name": "GET /profile",
+        "type": "API",
+        "tech": "REST API Route"
+      },
+      {
+        "id": "api-get--shoping-details",
+        "name": "GET /shoping-details",
+        "type": "API",
+        "tech": "REST API Route"
+      },
+      {
+        "id": "api-get--wishlist",
+        "name": "GET /wishlist",
+        "type": "API",
+        "tech": "REST API Route"
+      },
+      {
+        "id": "api-get--whoami",
+        "name": "GET /whoami",
+        "type": "API",
+        "tech": "REST API Route"
+      },
+      {
+        "id": "api-post--product-create",
+        "name": "POST /product/create",
+        "type": "API",
+        "tech": "REST API Route"
+      },
+      {
+        "id": "api-get--category--type",
+        "name": "GET /category/:type",
+        "type": "API",
+        "tech": "REST API Route"
+      },
+      {
+        "id": "api-get---id",
+        "name": "GET /:id",
+        "type": "API",
+        "tech": "REST API Route"
+      },
+      {
+        "id": "api-post--ids",
+        "name": "POST /ids",
+        "type": "API",
+        "tech": "REST API Route"
+      },
+      {
+        "id": "api-put--wishlist",
+        "name": "PUT /wishlist",
+        "type": "API",
+        "tech": "REST API Route"
+      },
+      {
+        "id": "api-delete--wishlist--id",
+        "name": "DELETE /wishlist/:id",
+        "type": "API",
+        "tech": "REST API Route"
+      },
+      {
+        "id": "api-put--cart",
+        "name": "PUT /cart",
+        "type": "API",
+        "tech": "REST API Route"
+      },
+      {
+        "id": "api-delete--cart--id",
+        "name": "DELETE /cart/:id",
+        "type": "API",
+        "tech": "REST API Route"
+      },
+      {
+        "id": "api-post--order",
+        "name": "POST /order",
+        "type": "API",
+        "tech": "REST API Route"
+      },
+      {
+        "id": "api-get--orders",
+        "name": "GET /orders",
+        "type": "API",
+        "tech": "REST API Route"
+      },
+      {
+        "id": "api-get--cart",
+        "name": "GET /cart",
+        "type": "API",
+        "tech": "REST API Route"
+      }
+    ],
+    "relationships": [
+      {
+        "id": "rel-customer-rabbitmq-CONNECTS_TO",
+        "source": "customer",
+        "target": "rabbitmq",
+        "type": "CONNECTS_TO",
+        "protocol": "AMQP Protocol"
+      },
+      {
+        "id": "rel-customer-nosql-db-QUERIES",
+        "source": "customer",
+        "target": "nosql-db",
+        "type": "QUERIES",
+        "protocol": "MongoDB Wire Protocol"
+      },
+      {
+        "id": "rel-products-nosql-db-DEPENDS_ON",
+        "source": "products",
+        "target": "nosql-db",
+        "type": "DEPENDS_ON",
+        "protocol": "Docker Network"
+      },
+      {
+        "id": "rel-products-rabbitmq-DEPENDS_ON",
+        "source": "products",
+        "target": "rabbitmq",
+        "type": "DEPENDS_ON",
+        "protocol": "Docker Network"
+      },
+      {
+        "id": "rel-shopping-nosql-db-DEPENDS_ON",
+        "source": "shopping",
+        "target": "nosql-db",
+        "type": "DEPENDS_ON",
+        "protocol": "Docker Network"
+      },
+      {
+        "id": "rel-shopping-rabbitmq-DEPENDS_ON",
+        "source": "shopping",
+        "target": "rabbitmq",
+        "type": "DEPENDS_ON",
+        "protocol": "Docker Network"
+      },
+      {
+        "id": "rel-customer-nosql-db-DEPENDS_ON",
+        "source": "customer",
+        "target": "nosql-db",
+        "type": "DEPENDS_ON",
+        "protocol": "Docker Network"
+      },
+      {
+        "id": "rel-customer-rabbitmq-DEPENDS_ON",
+        "source": "customer",
+        "target": "rabbitmq",
+        "type": "DEPENDS_ON",
+        "protocol": "Docker Network"
+      },
+      {
+        "id": "rel-nginx-proxy-products-DEPENDS_ON",
+        "source": "nginx-proxy",
+        "target": "products",
+        "type": "DEPENDS_ON",
+        "protocol": "Docker Network"
+      },
+      {
+        "id": "rel-nginx-proxy-shopping-DEPENDS_ON",
+        "source": "nginx-proxy",
+        "target": "shopping",
+        "type": "DEPENDS_ON",
+        "protocol": "Docker Network"
+      },
+      {
+        "id": "rel-nginx-proxy-customer-DEPENDS_ON",
+        "source": "nginx-proxy",
+        "target": "customer",
+        "type": "DEPENDS_ON",
+        "protocol": "Docker Network"
+      },
+      {
+        "id": "rel-products-rabbitmq-CONNECTS_TO",
+        "source": "products",
+        "target": "rabbitmq",
+        "type": "CONNECTS_TO",
+        "protocol": "AMQP Protocol"
+      },
+      {
+        "id": "rel-products-nosql-db-QUERIES",
+        "source": "products",
+        "target": "nosql-db",
+        "type": "QUERIES",
+        "protocol": "MongoDB Wire Protocol"
+      },
+      {
+        "id": "rel-shopping-rabbitmq-CONNECTS_TO",
+        "source": "shopping",
+        "target": "rabbitmq",
+        "type": "CONNECTS_TO",
+        "protocol": "AMQP Protocol"
+      },
+      {
+        "id": "rel-shopping-nosql-db-QUERIES",
+        "source": "shopping",
+        "target": "nosql-db",
+        "type": "QUERIES",
+        "protocol": "MongoDB Wire Protocol"
+      },
+      {
+        "id": "rel-api-customer-service-api-post-signup-EXPOSES",
+        "source": "api-customer-service",
+        "target": "api-post-signup",
+        "type": "EXPOSES",
+        "protocol": "HTTP Endpoint"
+      },
+      {
+        "id": "rel-api-customer-service-api-post-login-EXPOSES",
+        "source": "api-customer-service",
+        "target": "api-post-login",
+        "type": "EXPOSES",
+        "protocol": "HTTP Endpoint"
+      },
+      {
+        "id": "rel-api-customer-service-api-post-address-EXPOSES",
+        "source": "api-customer-service",
+        "target": "api-post-address",
+        "type": "EXPOSES",
+        "protocol": "HTTP Endpoint"
+      },
+      {
+        "id": "rel-api-customer-service-api-get-profile-EXPOSES",
+        "source": "api-customer-service",
+        "target": "api-get-profile",
+        "type": "EXPOSES",
+        "protocol": "HTTP Endpoint"
+      },
+      {
+        "id": "rel-api-customer-service-api-get-shoping-details-EXPOSES",
+        "source": "api-customer-service",
+        "target": "api-get-shoping-details",
+        "type": "EXPOSES",
+        "protocol": "HTTP Endpoint"
+      },
+      {
+        "id": "rel-api-customer-service-api-get-wishlist-EXPOSES",
+        "source": "api-customer-service",
+        "target": "api-get-wishlist",
+        "type": "EXPOSES",
+        "protocol": "HTTP Endpoint"
+      },
+      {
+        "id": "rel-api-customer-service-api-get-whoami-EXPOSES",
+        "source": "api-customer-service",
+        "target": "api-get-whoami",
+        "type": "EXPOSES",
+        "protocol": "HTTP Endpoint"
+      },
+      {
+        "id": "rel-products-service-api-post-product-create-EXPOSES",
+        "source": "products-service",
+        "target": "api-post-product-create",
+        "type": "EXPOSES",
+        "protocol": "HTTP Endpoint"
+      },
+      {
+        "id": "rel-products-service-api-get-category-type-EXPOSES",
+        "source": "products-service",
+        "target": "api-get-category-type",
+        "type": "EXPOSES",
+        "protocol": "HTTP Endpoint"
+      },
+      {
+        "id": "rel-products-service-api-get-id-EXPOSES",
+        "source": "products-service",
+        "target": "api-get-id",
+        "type": "EXPOSES",
+        "protocol": "HTTP Endpoint"
+      },
+      {
+        "id": "rel-products-service-api-post-ids-EXPOSES",
+        "source": "products-service",
+        "target": "api-post-ids",
+        "type": "EXPOSES",
+        "protocol": "HTTP Endpoint"
+      },
+      {
+        "id": "rel-products-service-api-put-wishlist-EXPOSES",
+        "source": "products-service",
+        "target": "api-put-wishlist",
+        "type": "EXPOSES",
+        "protocol": "HTTP Endpoint"
+      },
+      {
+        "id": "rel-products-service-api-delete-wishlist-id-EXPOSES",
+        "source": "products-service",
+        "target": "api-delete-wishlist-id",
+        "type": "EXPOSES",
+        "protocol": "HTTP Endpoint"
+      },
+      {
+        "id": "rel-products-service-api-put-cart-EXPOSES",
+        "source": "products-service",
+        "target": "api-put-cart",
+        "type": "EXPOSES",
+        "protocol": "HTTP Endpoint"
+      },
+      {
+        "id": "rel-products-service-api-delete-cart-id-EXPOSES",
+        "source": "products-service",
+        "target": "api-delete-cart-id",
+        "type": "EXPOSES",
+        "protocol": "HTTP Endpoint"
+      },
+      {
+        "id": "rel-products-service-api-get-whoami-EXPOSES",
+        "source": "products-service",
+        "target": "api-get-whoami",
+        "type": "EXPOSES",
+        "protocol": "HTTP Endpoint"
+      },
+      {
+        "id": "rel-products-service-api-get-EXPOSES",
+        "source": "products-service",
+        "target": "api-get",
+        "type": "EXPOSES",
+        "protocol": "HTTP Endpoint"
+      },
+      {
+        "id": "rel-shopping-service-api-post-order-EXPOSES",
+        "source": "shopping-service",
+        "target": "api-post-order",
+        "type": "EXPOSES",
+        "protocol": "HTTP Endpoint"
+      },
+      {
+        "id": "rel-shopping-service-api-get-orders-EXPOSES",
+        "source": "shopping-service",
+        "target": "api-get-orders",
+        "type": "EXPOSES",
+        "protocol": "HTTP Endpoint"
+      },
+      {
+        "id": "rel-shopping-service-api-put-cart-EXPOSES",
+        "source": "shopping-service",
+        "target": "api-put-cart",
+        "type": "EXPOSES",
+        "protocol": "HTTP Endpoint"
+      },
+      {
+        "id": "rel-shopping-service-api-delete-cart-id-EXPOSES",
+        "source": "shopping-service",
+        "target": "api-delete-cart-id",
+        "type": "EXPOSES",
+        "protocol": "HTTP Endpoint"
+      },
+      {
+        "id": "rel-shopping-service-api-get-cart-EXPOSES",
+        "source": "shopping-service",
+        "target": "api-get-cart",
+        "type": "EXPOSES",
+        "protocol": "HTTP Endpoint"
+      },
+      {
+        "id": "rel-shopping-service-api-get-whoami-EXPOSES",
+        "source": "shopping-service",
+        "target": "api-get-whoami",
+        "type": "EXPOSES",
+        "protocol": "HTTP Endpoint"
+      },
+      {
+        "id": "rel-api-app-events-service-customer-service-service-CALLS",
+        "source": "api-app-events-service",
+        "target": "customer-service-service",
+        "type": "CALLS",
+        "protocol": "ES Module / TypeScript Import"
+      },
+      {
+        "id": "rel-api-customer-service-customer-service-service-CALLS",
+        "source": "api-customer-service",
+        "target": "customer-service-service",
+        "type": "CALLS",
+        "protocol": "ES Module / TypeScript Import"
+      },
+      {
+        "id": "rel-api-customer-service-middlewares-auth-service-CALLS",
+        "source": "api-customer-service",
+        "target": "middlewares-auth-service",
+        "type": "CALLS",
+        "protocol": "ES Module / TypeScript Import"
+      },
+      {
+        "id": "rel-api-customer-service-utils-module-service-CALLS",
+        "source": "api-customer-service",
+        "target": "utils-module-service",
+        "type": "CALLS",
+        "protocol": "ES Module / TypeScript Import"
+      },
+      {
+        "id": "rel-middlewares-auth-service-utils-module-service-CALLS",
+        "source": "middlewares-auth-service",
+        "target": "utils-module-service",
+        "type": "CALLS",
+        "protocol": "ES Module / TypeScript Import"
+      },
+      {
+        "id": "rel-database-connection-service-config-module-service-CALLS",
+        "source": "database-connection-service",
+        "target": "config-module-service",
+        "type": "CALLS",
+        "protocol": "ES Module / TypeScript Import"
+      },
+      {
+        "id": "rel-customer-repository-service-models-module-service-CALLS",
+        "source": "customer-repository-service",
+        "target": "models-module-service",
+        "type": "CALLS",
+        "protocol": "ES Module / TypeScript Import"
+      },
+      {
+        "id": "rel-customer-express-app-service-api-module-service-CALLS",
+        "source": "customer-express-app-service",
+        "target": "api-module-service",
+        "type": "CALLS",
+        "protocol": "ES Module / TypeScript Import"
+      },
+      {
+        "id": "rel-customer-express-app-service-utils-module-service-CALLS",
+        "source": "customer-express-app-service",
+        "target": "utils-module-service",
+        "type": "CALLS",
+        "protocol": "ES Module / TypeScript Import"
+      },
+      {
+        "id": "rel-customer-module-service-config-module-service-CALLS",
+        "source": "customer-module-service",
+        "target": "config-module-service",
+        "type": "CALLS",
+        "protocol": "ES Module / TypeScript Import"
+      },
+      {
+        "id": "rel-customer-module-service-database-module-service-CALLS",
+        "source": "customer-module-service",
+        "target": "database-module-service",
+        "type": "CALLS",
+        "protocol": "ES Module / TypeScript Import"
+      },
+      {
+        "id": "rel-customer-module-service-customer-express-app-service-CALLS",
+        "source": "customer-module-service",
+        "target": "customer-express-app-service",
+        "type": "CALLS",
+        "protocol": "ES Module / TypeScript Import"
+      },
+      {
+        "id": "rel-customer-module-service-utils-module-service-CALLS",
+        "source": "customer-module-service",
+        "target": "utils-module-service",
+        "type": "CALLS",
+        "protocol": "ES Module / TypeScript Import"
+      },
+      {
+        "id": "rel-customer-service-service-database-module-service-CALLS",
+        "source": "customer-service-service",
+        "target": "database-module-service",
+        "type": "CALLS",
+        "protocol": "ES Module / TypeScript Import"
+      },
+      {
+        "id": "rel-customer-service-service-utils-module-service-CALLS",
+        "source": "customer-service-service",
+        "target": "utils-module-service",
+        "type": "CALLS",
+        "protocol": "ES Module / TypeScript Import"
+      },
+      {
+        "id": "rel-utils-error-handler-service-utils-app-errors-service-CALLS",
+        "source": "utils-error-handler-service",
+        "target": "utils-app-errors-service",
+        "type": "CALLS",
+        "protocol": "ES Module / TypeScript Import"
+      },
+      {
+        "id": "rel-products-service-config-module-service-CALLS",
+        "source": "products-service",
+        "target": "config-module-service",
+        "type": "CALLS",
+        "protocol": "ES Module / TypeScript Import"
+      },
+      {
+        "id": "rel-products-service-product-service-service-CALLS",
+        "source": "products-service",
+        "target": "product-service-service",
+        "type": "CALLS",
+        "protocol": "ES Module / TypeScript Import"
+      },
+      {
+        "id": "rel-products-service-middlewares-auth-service-CALLS",
+        "source": "products-service",
+        "target": "middlewares-auth-service",
+        "type": "CALLS",
+        "protocol": "ES Module / TypeScript Import"
+      },
+      {
+        "id": "rel-product-repository-service-models-module-service-CALLS",
+        "source": "product-repository-service",
+        "target": "models-module-service",
+        "type": "CALLS",
+        "protocol": "ES Module / TypeScript Import"
+      },
+      {
+        "id": "rel-products-express-app-service-api-module-service-CALLS",
+        "source": "products-express-app-service",
+        "target": "api-module-service",
+        "type": "CALLS",
+        "protocol": "ES Module / TypeScript Import"
+      },
+      {
+        "id": "rel-products-express-app-service-utils-module-service-CALLS",
+        "source": "products-express-app-service",
+        "target": "utils-module-service",
+        "type": "CALLS",
+        "protocol": "ES Module / TypeScript Import"
+      },
+      {
+        "id": "rel-products-module-service-config-module-service-CALLS",
+        "source": "products-module-service",
+        "target": "config-module-service",
+        "type": "CALLS",
+        "protocol": "ES Module / TypeScript Import"
+      },
+      {
+        "id": "rel-products-module-service-database-module-service-CALLS",
+        "source": "products-module-service",
+        "target": "database-module-service",
+        "type": "CALLS",
+        "protocol": "ES Module / TypeScript Import"
+      },
+      {
+        "id": "rel-products-module-service-products-express-app-service-CALLS",
+        "source": "products-module-service",
+        "target": "products-express-app-service",
+        "type": "CALLS",
+        "protocol": "ES Module / TypeScript Import"
+      },
+      {
+        "id": "rel-product-service-service-database-module-service-CALLS",
+        "source": "product-service-service",
+        "target": "database-module-service",
+        "type": "CALLS",
+        "protocol": "ES Module / TypeScript Import"
+      },
+      {
+        "id": "rel-product-service-service-utils-module-service-CALLS",
+        "source": "product-service-service",
+        "target": "utils-module-service",
+        "type": "CALLS",
+        "protocol": "ES Module / TypeScript Import"
+      },
+      {
+        "id": "rel-api-app-events-service-shopping-service-service-CALLS",
+        "source": "api-app-events-service",
+        "target": "shopping-service-service",
+        "type": "CALLS",
+        "protocol": "ES Module / TypeScript Import"
+      },
+      {
+        "id": "rel-shopping-service-shopping-service-service-CALLS",
+        "source": "shopping-service",
+        "target": "shopping-service-service",
+        "type": "CALLS",
+        "protocol": "ES Module / TypeScript Import"
+      },
+      {
+        "id": "rel-shopping-service-utils-module-service-CALLS",
+        "source": "shopping-service",
+        "target": "utils-module-service",
+        "type": "CALLS",
+        "protocol": "ES Module / TypeScript Import"
+      },
+      {
+        "id": "rel-shopping-service-middlewares-auth-service-CALLS",
+        "source": "shopping-service",
+        "target": "middlewares-auth-service",
+        "type": "CALLS",
+        "protocol": "ES Module / TypeScript Import"
+      },
+      {
+        "id": "rel-shopping-service-config-module-service-CALLS",
+        "source": "shopping-service",
+        "target": "config-module-service",
+        "type": "CALLS",
+        "protocol": "ES Module / TypeScript Import"
+      },
+      {
+        "id": "rel-shopping-repository-service-models-module-service-CALLS",
+        "source": "shopping-repository-service",
+        "target": "models-module-service",
+        "type": "CALLS",
+        "protocol": "ES Module / TypeScript Import"
+      },
+      {
+        "id": "rel-shopping-express-app-service-api-module-service-CALLS",
+        "source": "shopping-express-app-service",
+        "target": "api-module-service",
+        "type": "CALLS",
+        "protocol": "ES Module / TypeScript Import"
+      },
+      {
+        "id": "rel-shopping-express-app-service-utils-module-service-CALLS",
+        "source": "shopping-express-app-service",
+        "target": "utils-module-service",
+        "type": "CALLS",
+        "protocol": "ES Module / TypeScript Import"
+      },
+      {
+        "id": "rel-shopping-module-service-config-module-service-CALLS",
+        "source": "shopping-module-service",
+        "target": "config-module-service",
+        "type": "CALLS",
+        "protocol": "ES Module / TypeScript Import"
+      },
+      {
+        "id": "rel-shopping-module-service-database-module-service-CALLS",
+        "source": "shopping-module-service",
+        "target": "database-module-service",
+        "type": "CALLS",
+        "protocol": "ES Module / TypeScript Import"
+      },
+      {
+        "id": "rel-shopping-module-service-shopping-express-app-service-CALLS",
+        "source": "shopping-module-service",
+        "target": "shopping-express-app-service",
+        "type": "CALLS",
+        "protocol": "ES Module / TypeScript Import"
+      },
+      {
+        "id": "rel-shopping-service-service-database-module-service-CALLS",
+        "source": "shopping-service-service",
+        "target": "database-module-service",
+        "type": "CALLS",
+        "protocol": "ES Module / TypeScript Import"
+      },
+      {
+        "id": "rel-shopping-service-service-utils-module-service-CALLS",
+        "source": "shopping-service-service",
+        "target": "utils-module-service",
+        "type": "CALLS",
+        "protocol": "ES Module / TypeScript Import"
+      },
+      {
+        "id": "rel-customer-api-post--signup-EXPOSES",
+        "source": "customer",
+        "target": "api-post--signup",
+        "type": "EXPOSES",
+        "protocol": "Internal Route"
+      },
+      {
+        "id": "rel-customer-api-post--login-EXPOSES",
+        "source": "customer",
+        "target": "api-post--login",
+        "type": "EXPOSES",
+        "protocol": "Internal Route"
+      },
+      {
+        "id": "rel-customer-api-post--address-EXPOSES",
+        "source": "customer",
+        "target": "api-post--address",
+        "type": "EXPOSES",
+        "protocol": "Internal Route"
+      },
+      {
+        "id": "rel-customer-api-get--profile-EXPOSES",
+        "source": "customer",
+        "target": "api-get--profile",
+        "type": "EXPOSES",
+        "protocol": "Internal Route"
+      },
+      {
+        "id": "rel-customer-api-get--shoping-details-EXPOSES",
+        "source": "customer",
+        "target": "api-get--shoping-details",
+        "type": "EXPOSES",
+        "protocol": "Internal Route"
+      },
+      {
+        "id": "rel-customer-api-get--wishlist-EXPOSES",
+        "source": "customer",
+        "target": "api-get--wishlist",
+        "type": "EXPOSES",
+        "protocol": "Internal Route"
+      },
+      {
+        "id": "rel-customer-api-get--whoami-EXPOSES",
+        "source": "customer",
+        "target": "api-get--whoami",
+        "type": "EXPOSES",
+        "protocol": "Internal Route"
+      },
+      {
+        "id": "rel-gateway-customer-CALLS",
+        "source": "gateway",
+        "target": "customer",
+        "type": "CALLS",
+        "protocol": "HTTP :8001"
+      },
+      {
+        "id": "rel-products-api-post--product-create-EXPOSES",
+        "source": "products",
+        "target": "api-post--product-create",
+        "type": "EXPOSES",
+        "protocol": "Internal Route"
+      },
+      {
+        "id": "rel-products-api-get--category--type-EXPOSES",
+        "source": "products",
+        "target": "api-get--category--type",
+        "type": "EXPOSES",
+        "protocol": "Internal Route"
+      },
+      {
+        "id": "rel-products-api-get---id-EXPOSES",
+        "source": "products",
+        "target": "api-get---id",
+        "type": "EXPOSES",
+        "protocol": "Internal Route"
+      },
+      {
+        "id": "rel-products-api-post--ids-EXPOSES",
+        "source": "products",
+        "target": "api-post--ids",
+        "type": "EXPOSES",
+        "protocol": "Internal Route"
+      },
+      {
+        "id": "rel-products-api-put--wishlist-EXPOSES",
+        "source": "products",
+        "target": "api-put--wishlist",
+        "type": "EXPOSES",
+        "protocol": "Internal Route"
+      },
+      {
+        "id": "rel-products-api-delete--wishlist--id-EXPOSES",
+        "source": "products",
+        "target": "api-delete--wishlist--id",
+        "type": "EXPOSES",
+        "protocol": "Internal Route"
+      },
+      {
+        "id": "rel-products-api-put--cart-EXPOSES",
+        "source": "products",
+        "target": "api-put--cart",
+        "type": "EXPOSES",
+        "protocol": "Internal Route"
+      },
+      {
+        "id": "rel-products-api-delete--cart--id-EXPOSES",
+        "source": "products",
+        "target": "api-delete--cart--id",
+        "type": "EXPOSES",
+        "protocol": "Internal Route"
+      },
+      {
+        "id": "rel-products-api-get--whoami-EXPOSES",
+        "source": "products",
+        "target": "api-get--whoami",
+        "type": "EXPOSES",
+        "protocol": "Internal Route"
+      },
+      {
+        "id": "rel-products-api-get-EXPOSES",
+        "source": "products",
+        "target": "api-get",
+        "type": "EXPOSES",
+        "protocol": "Internal Route"
+      },
+      {
+        "id": "rel-products-customer-CALLS",
+        "source": "products",
+        "target": "customer",
+        "type": "CALLS",
+        "protocol": "HTTP / REST"
+      },
+      {
+        "id": "rel-products-shopping-CALLS",
+        "source": "products",
+        "target": "shopping",
+        "type": "CALLS",
+        "protocol": "HTTP / REST"
+      },
+      {
+        "id": "rel-shopping-api-post--order-EXPOSES",
+        "source": "shopping",
+        "target": "api-post--order",
+        "type": "EXPOSES",
+        "protocol": "Internal Route"
+      },
+      {
+        "id": "rel-shopping-api-get--orders-EXPOSES",
+        "source": "shopping",
+        "target": "api-get--orders",
+        "type": "EXPOSES",
+        "protocol": "Internal Route"
+      },
+      {
+        "id": "rel-shopping-api-put--cart-EXPOSES",
+        "source": "shopping",
+        "target": "api-put--cart",
+        "type": "EXPOSES",
+        "protocol": "Internal Route"
+      },
+      {
+        "id": "rel-shopping-api-delete--cart--id-EXPOSES",
+        "source": "shopping",
+        "target": "api-delete--cart--id",
+        "type": "EXPOSES",
+        "protocol": "Internal Route"
+      },
+      {
+        "id": "rel-shopping-api-get--cart-EXPOSES",
+        "source": "shopping",
+        "target": "api-get--cart",
+        "type": "EXPOSES",
+        "protocol": "Internal Route"
+      },
+      {
+        "id": "rel-shopping-api-get--whoami-EXPOSES",
+        "source": "shopping",
+        "target": "api-get--whoami",
+        "type": "EXPOSES",
+        "protocol": "Internal Route"
+      }
+    ]
+  }
+}

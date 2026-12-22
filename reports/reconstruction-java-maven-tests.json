@@ -1,0 +1,186 @@
+[
+  {
+    "testId": "JAVA-01",
+    "name": "Multi-module parent/child Maven pom.xml dependency resolution",
+    "status": "PASS",
+    "durationMs": 9,
+    "expected": "parent CONTAINS core-service, api-gateway DEPENDS_ON core-service",
+    "actual": "parentContainsCore: true, gatewayDependsCore: true"
+  },
+  {
+    "testId": "JAVA-02",
+    "name": "Explicit single-class import resolution",
+    "status": "PASS",
+    "durationMs": 6,
+    "expected": "ordercontroller -[CALLS]-> orderservice resolved via explicit import",
+    "actual": "Resolved edge: true"
+  },
+  {
+    "testId": "JAVA-03",
+    "name": "Wildcard import resolution",
+    "status": "PASS",
+    "durationMs": 0,
+    "expected": "productcontroller -[CALLS]-> productservice resolved via wildcard import com.example.service.*",
+    "actual": "Resolved edge: true"
+  },
+  {
+    "testId": "JAVA-04",
+    "name": "Interface implementation (implements)",
+    "status": "PASS",
+    "durationMs": 1,
+    "expected": "stripepaymentprocessor -[IMPLEMENTS]-> paymentprocessor",
+    "actual": "Resolved IMPLEMENTS edge: true"
+  },
+  {
+    "testId": "JAVA-05",
+    "name": "Class inheritance (extends)",
+    "status": "PASS",
+    "durationMs": 1,
+    "expected": "customerservice -[EXTENDS]-> baseservice",
+    "actual": "Resolved EXTENDS edge: true"
+  },
+  {
+    "testId": "JAVA-06",
+    "name": "Spring @Autowired injection",
+    "status": "PASS",
+    "durationMs": 1,
+    "expected": "invoiceservice linked to invoicerepository via @Autowired field injection",
+    "actual": "Found relationship: true"
+  },
+  {
+    "testId": "JAVA-07",
+    "name": "Class name collision across packages",
+    "status": "PASS",
+    "durationMs": 0,
+    "expected": "2 distinct UserService entities (auth-userservice, billing-userservice), caller links to auth-userservice only",
+    "actual": "auth: true, billing: true, correct edge: true"
+  },
+  {
+    "testId": "JAVA-08",
+    "name": "Method overload call-site resolution",
+    "status": "PASS",
+    "durationMs": 2,
+    "expected": "App calls CalculatorService with exact overload matched by 2 arguments, confidence HIGH",
+    "actual": "Call rel: true, confidence: HIGH"
+  },
+  {
+    "testId": "JAVA-09",
+    "name": "Static method call resolution",
+    "status": "PASS",
+    "durationMs": 1,
+    "expected": "processor calls mathutils with protocol \"Java Static Method Call\"",
+    "actual": "Found: true, protocol: Java Static Method Call"
+  },
+  {
+    "testId": "JAVA-10",
+    "name": "Spring REST endpoint extraction",
+    "status": "PASS",
+    "durationMs": 1,
+    "expected": "Extracted GET and POST endpoints with EXPOSES edges",
+    "actual": "getApi: true, postApi: true, exposesGet: true, exposesPost: true"
+  },
+  {
+    "testId": "JAVA-11",
+    "name": "External third-party dependency separation",
+    "status": "PASS",
+    "durationMs": 1,
+    "expected": "Guava in externalDependencies, 0 fake internal nodes",
+    "actual": "hasExternalDep: true, fakeInternalNode: none"
+  },
+  {
+    "testId": "JAVA-12",
+    "name": "Spring Data JPA repository interface detection",
+    "status": "PASS",
+    "durationMs": 0,
+    "expected": "userrepository detected with role \"repository\"",
+    "actual": "repoEnt: true, role: repository"
+  },
+  {
+    "testId": "JAVA-13",
+    "name": "Nested inner class resolution",
+    "status": "PASS",
+    "durationMs": 0,
+    "expected": "InnerItem recognized and linked by Client",
+    "actual": "hasInner: true, clientCallsInner: true"
+  },
+  {
+    "testId": "JAVA-14",
+    "name": "Lombok-generated method references",
+    "status": "PASS",
+    "durationMs": 1,
+    "expected": "userservice calls userdto.getName() resolved with HIGH confidence via @Data Lombok",
+    "actual": "Call rel: true, confidence: HIGH"
+  },
+  {
+    "testId": "JAVA-15",
+    "name": "Circular dependency between services",
+    "status": "PASS",
+    "durationMs": 0,
+    "expected": "Both servicea -> serviceb and serviceb -> servicea CALLS edges reconstructed",
+    "actual": "aCallsB: true, bCallsA: true"
+  },
+  {
+    "testId": "NEG-01",
+    "name": "Same class name in different packages does not merge",
+    "status": "PASS",
+    "durationMs": 0,
+    "expected": "2 separate entities with distinct IDs (e.g. pkg1-manager, pkg2-manager)",
+    "actual": "Found 2 entities: pkg1-manager, pkg2-manager"
+  },
+  {
+    "testId": "NEG-02",
+    "name": "External library class does not become an internal node",
+    "status": "PASS",
+    "durationMs": 0,
+    "expected": "StringUtils not registered as internal ArchitectureEntity",
+    "actual": "fakeNode: none"
+  },
+  {
+    "testId": "NEG-03",
+    "name": "String literal containing class name does not produce an edge",
+    "status": "PASS",
+    "durationMs": 1,
+    "expected": "0 relationships between ServiceA and TargetService",
+    "actual": "Edge found: false"
+  },
+  {
+    "testId": "NEG-04",
+    "name": "Comment containing class name does not produce an edge",
+    "status": "PASS",
+    "durationMs": 0,
+    "expected": "0 relationships between ServiceA and TargetService",
+    "actual": "Edge found: false"
+  },
+  {
+    "testId": "NEG-05",
+    "name": "Dead / unused import does not create a CALLS edge",
+    "status": "PASS",
+    "durationMs": 0,
+    "expected": "No CALLS edge generated from unused import",
+    "actual": "CALLS edge found: false"
+  },
+  {
+    "testId": "NEG-06",
+    "name": "Subpackage does not automatically inherit symbols",
+    "status": "PASS",
+    "durationMs": 0,
+    "expected": "No relationship without explicit import across subpackages",
+    "actual": "Edge found: false"
+  },
+  {
+    "testId": "NEG-07",
+    "name": "Broken / invalid import does not crash or create fake node",
+    "status": "PASS",
+    "durationMs": 1,
+    "expected": "No crash, 0 fake nodes for GhostService",
+    "actual": "crashed: false, fakeNode: none"
+  },
+  {
+    "testId": "NEG-08",
+    "name": "Non-Java files in src/main/java do not produce Java class nodes",
+    "status": "PASS",
+    "durationMs": 0,
+    "expected": "Only App recognized as entity, non-Java files excluded",
+    "actual": "Entities: App"
+  }
+]

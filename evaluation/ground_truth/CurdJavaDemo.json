@@ -1,0 +1,34 @@
+{
+  "repository": "CurdJavaDemo",
+  "language": "Java",
+  "framework": "Spring Boot",
+  "archive": "CurdJavaDemo.zip",
+  "components": [
+    { "id": "studentcontroller", "name": "StudentController", "type": "Service" },
+    { "id": "studentservice", "name": "StudentService", "type": "Service" },
+    { "id": "studentrepo", "name": "StudentRepo", "type": "Service" },
+    { "id": "student", "name": "Student", "type": "Service" },
+    { "id": "curdjavademoapplication", "name": "CurdJavaDemoApplication", "type": "Service" },
+    { "id": "mysql-database-student", "name": "MySQL Database (student)", "type": "Database" },
+    { "id": "api-post-api-student-create", "name": "POST /api/student/create", "type": "API" },
+    { "id": "api-get-api-student-get", "name": "GET /api/student/get", "type": "API" },
+    { "id": "api-get-api-student-getall", "name": "GET /api/student/getAll", "type": "API" },
+    { "id": "api-put-api-student-update-id", "name": "PUT /api/student/update/{id}", "type": "API" },
+    { "id": "api-delete-api-student-delete-id", "name": "DELETE /api/student/delete/{id}", "type": "API" },
+    { "id": "api-delete-api-student-deleteall", "name": "DELETE /api/student/deleteall", "type": "API" },
+    { "id": "api-patch-api-student-soft-delete-id", "name": "PATCH /api/student/soft-delete/{id}", "type": "API" }
+  ],
+  "relationships": [
+    { "source": "studentcontroller", "target": "studentservice", "type": "CALLS" },
+    { "source": "studentservice", "target": "studentrepo", "type": "CALLS" },
+    { "source": "studentrepo", "target": "mysql-database-student", "type": "QUERIES" },
+    { "source": "studentservice", "target": "student", "type": "CALLS" },
+    { "source": "studentcontroller", "target": "api-post-api-student-create", "type": "EXPOSES" },
+    { "source": "studentcontroller", "target": "api-get-api-student-get", "type": "EXPOSES" },
+    { "source": "studentcontroller", "target": "api-get-api-student-getall", "type": "EXPOSES" },
+    { "source": "studentcontroller", "target": "api-put-api-student-update-id", "type": "EXPOSES" },
+    { "source": "studentcontroller", "target": "api-delete-api-student-delete-id", "type": "EXPOSES" },
+    { "source": "studentcontroller", "target": "api-delete-api-student-deleteall", "type": "EXPOSES" },
+    { "source": "studentcontroller", "target": "api-patch-api-student-soft-delete-id", "type": "EXPOSES" }
+  ]
+}

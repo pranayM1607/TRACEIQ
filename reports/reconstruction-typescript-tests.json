@@ -1,0 +1,98 @@
+[
+  {
+    "testId": "TS-01",
+    "name": "Named import resolution",
+    "status": "PASS",
+    "durationMs": 3,
+    "expected": "userController -> userService CALLS edge extracted from named import",
+    "actual": "Resolved edge: true"
+  },
+  {
+    "testId": "TS-02",
+    "name": "Default import resolution",
+    "status": "PASS",
+    "durationMs": 0,
+    "expected": "authMiddleware -> authService CALLS edge extracted from default import",
+    "actual": "Resolved edge: true"
+  },
+  {
+    "testId": "TS-03",
+    "name": "Import alias resolution",
+    "status": "PASS",
+    "durationMs": 0,
+    "expected": "calcHandler -> heavyCalc CALLS edge resolved via alias HC",
+    "actual": "Resolved edge: true"
+  },
+  {
+    "testId": "TS-04",
+    "name": "Barrel re-export resolution",
+    "status": "PASS",
+    "durationMs": 1,
+    "expected": "app -> orderSubService CALLS edge resolved through index barrel",
+    "actual": "Resolved direct target: true"
+  },
+  {
+    "testId": "TS-05",
+    "name": "Dynamic import resolution and resilience",
+    "status": "PASS",
+    "durationMs": 0,
+    "expected": "Static dynamic import creates CALLS edge, dynamic expression recorded in unresolvedSymbols, 0 fake nodes",
+    "actual": "Static call: true, Unresolved recorded: true, Fake nodes: 0"
+  },
+  {
+    "testId": "TS-06",
+    "name": "Express route and EXPOSES relationship",
+    "status": "PASS",
+    "durationMs": 0,
+    "expected": "Entities for GET and POST endpoints created with EXPOSES edges",
+    "actual": "Found GET: true, POST: true, Exposes edges: 2"
+  },
+  {
+    "testId": "TS-07",
+    "name": "NestJS dependency injection resolution",
+    "status": "PASS",
+    "durationMs": 0,
+    "expected": "orderController -> orderService CALLS edge extracted via NestJS constructor injection",
+    "actual": "Resolved DI call: true"
+  },
+  {
+    "testId": "TS-08",
+    "name": "React JSX component hierarchy and USES relationship",
+    "status": "PASS",
+    "durationMs": 1,
+    "expected": "ProfilePage -> UserCard USES relationship extracted from JSX tree",
+    "actual": "Resolved USES relationship: true"
+  },
+  {
+    "testId": "TS-09",
+    "name": "Monorepo workspace package resolution",
+    "status": "PASS",
+    "durationMs": 0,
+    "expected": "web -> core-utils CALLS edge resolved via @acme/core-utils package specifier",
+    "actual": "Resolved workspace edge: true"
+  },
+  {
+    "testId": "TS-10",
+    "name": "Node.js built-ins filtering",
+    "status": "PASS",
+    "durationMs": 0,
+    "expected": "0 fake internal architecture entities created for Node built-in modules",
+    "actual": "Fake entities: 0"
+  },
+  {
+    "testId": "TS-11",
+    "name": "External npm package filtering",
+    "status": "PASS",
+    "durationMs": 0,
+    "expected": "npm packages cataloged in externalDependencies with 0 fake internal entities",
+    "actual": "Fake entities: 0, Recorded in dependencies: lodash, axios"
+  },
+  {
+    "testId": "TS-12",
+    "name": "Circular dependency resolution",
+    "status": "PASS",
+    "durationMs": 0,
+    "expected": "Both moduleA -> moduleB and moduleB -> moduleA CALLS edges extracted without deadlock",
+    "actual": "aCallsB: true, bCallsA: true"
+  }
+]

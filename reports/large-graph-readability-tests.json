@@ -1,0 +1,121 @@
+{
+  "timestamp": "2026-10-07T09:23:31.138Z",
+  "suiteStatus": "PASSED",
+  "totalTests": 12,
+  "passedTests": 12,
+  "failedTests": 0,
+  "tests": [
+    {
+      "id": "GRAPH-01",
+      "name": "Small graph (<30 nodes) keeps compact spacing",
+      "status": "PASS",
+      "tier": "small",
+      "nodeCount": 20,
+      "edgeCount": 25,
+      "durationMs": 7.29,
+      "details": "Tier=small, laneGap=75px, bounds=1855x504px, overlaps=0"
+    },
+    {
+      "id": "GRAPH-02",
+      "name": "Medium graph (30-60 nodes) gets balanced spacing",
+      "status": "PASS",
+      "tier": "medium",
+      "nodeCount": 45,
+      "edgeCount": 55,
+      "durationMs": 0.68,
+      "details": "Tier=medium, rankGap=85px, nodeGap=38px, laneGap=100px, overlaps=0"
+    },
+    {
+      "id": "GRAPH-03",
+      "name": "Large graph (60-100 nodes) gets spacious layout with zero overlaps",
+      "status": "PASS",
+      "tier": "large",
+      "nodeCount": 80,
+      "edgeCount": 110,
+      "durationMs": 2.68,
+      "details": "Tier=large, rankGap=105px, nodeGap=48px, laneGap=125px, overlaps=0"
+    },
+    {
+      "id": "GRAPH-04",
+      "name": "Very large graph (>100 nodes) gets expansive spacing and distinct lanes",
+      "status": "PASS",
+      "tier": "very-large",
+      "nodeCount": 160,
+      "edgeCount": 220,
+      "durationMs": 2.5,
+      "details": "Tier=very-large, rankGap=125px, nodeGap=60px, laneGap=150px, overlaps=0"
+    },
+    {
+      "id": "GRAPH-05",
+      "name": "Semantic lane preservation (Application -> Service -> API -> DB -> External -> Library)",
+      "status": "PASS",
+      "nodeCount": 60,
+      "edgeCount": 70,
+      "durationMs": 0.39,
+      "details": "All 6 semantic lanes flow strictly along the architecture axis without lane interleaving"
+    },
+    {
+      "id": "GRAPH-06",
+      "name": "Disconnected nodes remain in assigned semantic lanes (no satellite exiling)",
+      "status": "PASS",
+      "nodeCount": 5,
+      "edgeCount": 1,
+      "durationMs": 0.14,
+      "details": "Disconnected App placed at (0, 133) in App lane; Disconnected Svc at (335, 133) in Svc lane; Disconnected DB at (670, 67) in DB lane"
+    },
+    {
+      "id": "GRAPH-07",
+      "name": "Invariant preservation: node count strictly identical (before == after)",
+      "status": "PASS",
+      "nodeCount": 90,
+      "edgeCount": 120,
+      "durationMs": 1.44,
+      "details": "Input entities: 90, layout positions: 90, visual nodes: 90"
+    },
+    {
+      "id": "GRAPH-08",
+      "name": "Invariant preservation: edge count strictly identical (before == after)",
+      "status": "PASS",
+      "nodeCount": 75,
+      "edgeCount": 105,
+      "durationMs": 0.97,
+      "details": "Input relationships: 105, visual edges: 105"
+    },
+    {
+      "id": "GRAPH-09",
+      "name": "Invariant preservation: node IDs, types, and edge directions intact",
+      "status": "PASS",
+      "nodeCount": 50,
+      "edgeCount": 60,
+      "durationMs": 0.74,
+      "details": "Node data integrity: 100%, Edge direction integrity: 100%"
+    },
+    {
+      "id": "GRAPH-10",
+      "name": "Zero bounding-box collisions across 120 nodes with guaranteed separation",
+      "status": "PASS",
+      "nodeCount": 120,
+      "edgeCount": 150,
+      "durationMs": 1.08,
+      "details": "Checked all 7140 node pairs: 0 collisions detected"
+    },
+    {
+      "id": "GRAPH-11",
+      "name": "Edge routing readability: clear paths with minimum distance separation",
+      "status": "PASS",
+      "nodeCount": 40,
+      "edgeCount": 50,
+      "durationMs": 0.21,
+      "details": "Min node center-to-center distance across all edges: 335.0px (threshold: 50px)"
+    },
+    {
+      "id": "GRAPH-12",
+      "name": "Performance: 200 nodes & 280 edges layout execution (< 500ms SLA)",
+      "status": "PASS",
+      "nodeCount": 200,
+      "edgeCount": 280,
+      "durationMs": 2.12,
+      "details": "Layout completed in 2.12ms (SLA: < 500ms) with 0 overlaps across 200 nodes"
+    }
+  ]
+}

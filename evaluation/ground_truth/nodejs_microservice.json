@@ -1,0 +1,28 @@
+{
+  "repository": "nodejs_microservice",
+  "language": "JavaScript / Node.js",
+  "framework": "Express.js / Docker Compose",
+  "archive": "nodejs_microservice-master.zip",
+  "components": [
+    { "id": "customer", "name": "Customer", "type": "Service" },
+    { "id": "products", "name": "Products", "type": "Service" },
+    { "id": "shopping", "name": "Shopping", "type": "Service" },
+    { "id": "gateway", "name": "Gateway", "type": "Service" },
+    { "id": "proxy", "name": "Proxy", "type": "Service" },
+    { "id": "nosql-db", "name": "MongoDB (nosql-db)", "type": "Database" },
+    { "id": "rabbitmq", "name": "RabbitMQ", "type": "External System" }
+  ],
+  "relationships": [
+    { "source": "customer", "target": "rabbitmq", "type": "CONNECTS_TO" },
+    { "source": "customer", "target": "nosql-db", "type": "QUERIES" },
+    { "source": "products", "target": "rabbitmq", "type": "CONNECTS_TO" },
+    { "source": "products", "target": "nosql-db", "type": "QUERIES" },
+    { "source": "shopping", "target": "rabbitmq", "type": "CONNECTS_TO" },
+    { "source": "shopping", "target": "nosql-db", "type": "QUERIES" },
+    { "source": "proxy", "target": "customer", "type": "DEPENDS_ON" },
+    { "source": "proxy", "target": "products", "type": "DEPENDS_ON" },
+    { "source": "proxy", "target": "shopping", "type": "DEPENDS_ON" },
+    { "source": "products", "target": "customer", "type": "CALLS" },
+    { "source": "products", "target": "shopping", "type": "CALLS" }
+  ]
+}

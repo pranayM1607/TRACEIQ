@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-display: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'Plus Jakarta Sans', sans-serif;
+
+  --color-lavender-light: #E5E1F2;
+  --color-lavender: #C9C0E5;
+  --color-purple: #8C78C0;
+  --color-purple-deep: #40355F;
+
+  --color-canvas: #F8F8F8;
+  --color-surface-1: #FFFFFF;
+  --color-surface-2: #FAFAFC;
+  --color-surface-3: #F2EFF9;
+
+  --color-border-subtle: #E5E1F2;
+  --color-border-default: #E5E1F2;
+  --color-border-strong: #C9C0E5;
+
+  --color-text-primary: #40355F;
+  --color-text-secondary: #635B7D;
+  --color-text-muted: #8E87A5;
+}
+
+@layer base {
+  *, ::before, ::after {
+    border-color: #E5E1F2;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+  }
+
+  body {
+    background-color: #F8F8F8;
+    color: #40355F;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    letter-spacing: -0.01em;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Custom subtle scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #F8F8F8;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #C9C0E5;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #8C78C0;
+  }
+}
+
+/* Typography Utility Classes - Enforcing Plus Jakarta Sans */
+.font-display-headline,
+.font-tech-mono,
+.font-mono {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  letter-spacing: 0.02em;
+}
+
+/* Subtle Technical Grid Background in light theme */
+.bg-tech-grid {
+  background-size: 32px 32px;
+  background-image: 
+    linear-gradient(to right, rgba(140, 120, 192, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(140, 120, 192, 0.04) 1px, transparent 1px);
+}
+
+.bg-tech-dots {
+  background-size: 24px 24px;
+  background-image: radial-gradient(rgba(140, 120, 192, 0.07) 1px, transparent 1px);
+}
+
+/* Micro-interaction Button States */
+.btn-interaction {
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.btn-interaction:hover {
+  transform: translateY(-1.5px);
+}
+
+.btn-interaction:active {
+  transform: scale(0.98);
+}
+
+/* React Flow custom light engineering theme */
+.react-flow__node {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+.react-flow__edge-path {
+  stroke: #8C78C0 !important;
+  stroke-width: 1.75px !important;
+}
+
+.react-flow__edge.animated path {
+  stroke: #8C78C0 !important;
+  stroke-dasharray: 6 !important;
+  animation: flowEdge 1.2s linear infinite !important;
+}
+
+.react-flow__controls {
+  background: #FFFFFF !important;
+  border: 1px solid #E5E1F2 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 14px rgba(64, 53, 95, 0.08) !important;
+  overflow: hidden !important;
+}
+
+.react-flow__controls-button {
+  background: #FFFFFF !important;
+  border-bottom: 1px solid #E5E1F2 !important;
+  fill: #635B7D !important;
+  color: #635B7D !important;
+}
+
+.react-flow__controls-button:hover {
+  background: #F2EFF9 !important;
+  fill: #40355F !important;
+}
+
+.react-flow__attribution {
+  display: none !important;
+}
+
+@keyframes flowEdge {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Section entrance & fade */
+@keyframes sectionFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-section-fade {
+  animation: sectionFadeUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Tabular Numbers */
+.tabular-nums {
+  font-feature-settings: "tnum";
+  font-variant-numeric: tabular-nums;
+}
+
+/* Prefers Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  .btn-interaction:hover {
+    transform: none !important;
+  }
+  
+  .btn-interaction:active {
+    transform: none !important;
+  }
+}

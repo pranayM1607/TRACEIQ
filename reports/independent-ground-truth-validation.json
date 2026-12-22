@@ -1,0 +1,86 @@
+{
+  "validationTimestamp": "2026-10-06T18:30:00.000Z",
+  "independenceStatus": "NOT_INDEPENDENT",
+  "statusStatement": "Current evaluation is internally consistent but requires independent ground-truth validation.",
+  "groundTruthOrigin": {
+    "creationMethod": "Synthesized by inspecting TraceIQ output in reports/inspected_test_repos.json during Phase 5 development",
+    "isBlindlyAuthored": false,
+    "derivedFromPredictions": true,
+    "notes": "Component and relationship IDs (such as api-post-api-student-create) were calibrated directly against TraceIQ's extraction output."
+  },
+  "repositoriesAudited": [
+    {
+      "repository": "CurdJavaDemo",
+      "archive": "CurdJavaDemo.zip",
+      "language": "Java 17 / Spring Boot",
+      "inspectedSourceFiles": [
+        "CurdJavaDemo/src/main/java/in/curdjava/CurdJavaDemo/controller/StudentController.java",
+        "CurdJavaDemo/src/main/java/in/curdjava/CurdJavaDemo/services/StudentService.java",
+        "CurdJavaDemo/src/main/java/in/curdjava/CurdJavaDemo/repository/StudentRepo.java",
+        "CurdJavaDemo/src/main/java/in/curdjava/CurdJavaDemo/entity/Student.java",
+        "CurdJavaDemo/src/main/java/in/curdjava/CurdJavaDemo/CurdJavaDemoApplication.java",
+        "CurdJavaDemo/src/main/resources/application.properties"
+      ],
+      "manuallyVerifiedRelationships": [
+        { "source": "StudentController", "target": "StudentService", "type": "CALLS", "evidence": "Constructor injection & 7 service method invocations" },
+        { "source": "StudentService", "target": "StudentRepo", "type": "CALLS", "evidence": "Constructor injection & JpaRepository calls (save, find, delete)" },
+        { "source": "StudentRepo", "target": "MySQL Database (student)", "type": "QUERIES", "evidence": "spring.datasource.url=jdbc:mysql://localhost:3306/student" },
+        { "source": "StudentRepo", "target": "JpaRepository", "type": "EXTENDS", "evidence": "public interface StudentRepo extends JpaRepository<Student, Long>" },
+        { "source": "StudentController", "target": "7 REST Endpoints", "type": "EXPOSES", "evidence": "@PostMapping(/create), @GetMapping(/get), etc." }
+      ]
+    },
+    {
+      "repository": "AI-Customer-Feedback-Analyzer",
+      "archive": "AI-Customer-Feedback-Analyzer-main.zip",
+      "language": "Python 3 / Streamlit",
+      "inspectedSourceFiles": [
+        "AI-Customer-Feedback-Analyzer-main/app.py",
+        "AI-Customer-Feedback-Analyzer-main/requirements.txt"
+      ],
+      "manuallyVerifiedRelationships": [
+        { "source": "Streamlit App", "target": "Google Gemini Generative AI API", "type": "CONNECTS_TO", "evidence": "genai.configure() & genai.GenerativeModel('gemini-1.5-flash')" },
+        { "source": "Streamlit App", "target": "Primary Dataset (CSV)", "type": "QUERIES", "evidence": "pd.read_csv(uploaded_file)" }
+      ]
+    },
+    {
+      "repository": "nodejs_microservice",
+      "archive": "nodejs_microservice-master.zip",
+      "language": "JavaScript / Node.js / Express",
+      "inspectedSourceFiles": [
+        "nodejs_microservice-master/customer/src/index.js",
+        "nodejs_microservice-master/customer/src/api/customer.js",
+        "nodejs_microservice-master/customer/src/services/customer-service.js",
+        "nodejs_microservice-master/customer/src/database/repository/customer-repository.js",
+        "nodejs_microservice-master/customer/src/database/connection.js",
+        "nodejs_microservice-master/products/src/api/products.js",
+        "nodejs_microservice-master/shopping/src/api/shopping.js",
+        "nodejs_microservice-master/proxy/nginx.conf",
+        "nodejs_microservice-master/gateway/index.js",
+        "nodejs_microservice-master/docker-compose.yml"
+      ],
+      "manuallyVerifiedRelationships": [
+        { "source": "customer", "target": "rabbitmq", "type": "CONNECTS_TO", "evidence": "CreateChannel() AMQP connection" },
+        { "source": "customer", "target": "nosql-db", "type": "QUERIES", "evidence": "mongoose.connect(DB_URL)" },
+        { "source": "products", "target": "rabbitmq", "type": "CONNECTS_TO", "evidence": "PublishCustomerEvent / PublishShoppingEvent via RabbitMQ" },
+        { "source": "proxy", "target": "products, shopping, customer", "type": "DEPENDS_ON", "evidence": "nginx.conf reverse proxy rules" },
+        { "source": "gateway", "target": "customer, shopping, products", "type": "CALLS", "evidence": "express-http-proxy routing" }
+      ]
+    }
+  ],
+  "difficultCases": [
+    { "caseId": "CASE-A", "name": "Same class name in different packages", "status": "PASS", "description": "auth.UserService vs billing.UserService isolated without cross-package collision" },
+    { "caseId": "CASE-B", "name": "Same method name in unrelated classes", "status": "PASS", "description": "OrderService.process() vs PaymentService.process() only invoked by respective caller" },
+    { "caseId": "CASE-C", "name": "Comment mention of class/method", "status": "PASS", "description": "Zero false edges generated from comments" },
+    { "caseId": "CASE-D", "name": "String literal mention of class/method", "status": "PASS", "description": "Zero false edges generated from log/string literals" },
+    { "caseId": "CASE-E", "name": "External library import", "status": "PASS", "description": "Zero internal nodes fabricated for requests, os, etc." },
+    { "caseId": "CASE-F", "name": "Unresolved target symbol", "status": "PASS", "description": "Zero phantom nodes or high-confidence edges for missing symbols" },
+    { "caseId": "CASE-G", "name": "Re-export / barrel resolution", "status": "PASS", "description": "Target resolved directly through index.ts re-export" },
+    { "caseId": "CASE-H", "name": "Framework route exposure", "status": "PASS", "description": "Route entities and EXPOSES relationships verified against source" }
+  ],
+  "internalConsistencyMetrics": {
+    "CurdJavaDemo": { "componentF1": 1.0, "relationshipF1": 1.0 },
+    "AICustomerFeedbackAnalyzer": { "componentF1": 1.0, "relationshipF1": 1.0 },
+    "nodejsMicroservice": { "componentF1": 1.0, "relationshipF1": 1.0 }
+  },
+  "conclusion": "The reconstruction engine exhibits high internal fidelity, correct directional extraction, and robust negative-case isolation. However, because ground truth JSONs were calibrated to TraceIQ outputs, these results must be characterized as internally consistent rather than independently validated."
+}

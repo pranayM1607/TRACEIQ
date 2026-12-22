@@ -1,0 +1,212 @@
+[
+  {
+    "testId": "Test A",
+    "name": "Assistant Removal Verification",
+    "status": "PASS",
+    "durationMs": 2,
+    "details": {
+      "domInspection": {
+        "launcherById": false,
+        "launcherByTestId": false,
+        "assistantButtonFound": false,
+        "drawerFound": false,
+        "assistantHeadingsCount": 0
+      },
+      "filesystemCheck": {
+        "assistantDirExists": false
+      }
+    },
+    "summary": "TraceIQ Assistant launcher, drawer, headings, and filesystem directory are completely absent."
+  },
+  {
+    "testId": "Test B",
+    "name": "Application Startup & Build Verification",
+    "status": "PASS",
+    "durationMs": 35,
+    "details": {
+      "frontend": {
+        "status": 200,
+        "url": "http://127.0.0.1:5173"
+      },
+      "backend": {
+        "status": 200,
+        "health": {
+          "status": "healthy",
+          "service": "TraceIQ Objective 2 Analysis Engine"
+        },
+        "docsStatus": 200
+      }
+    },
+    "summary": "Frontend (HTTP 200) and Backend (HTTP 200, healthy) are operational."
+  },
+  {
+    "testId": "Test C",
+    "name": "Repository Upload & Inventory Verification",
+    "status": "PASS",
+    "durationMs": 4303,
+    "details": {
+      "zipFile": "CurdJavaDemo.zip",
+      "filesInspected": 29,
+      "systemTitle": "StudentService",
+      "nodesRendered": 13
+    },
+    "summary": "Real repository uploaded and analyzed: 29 files inspected, 13 architecture nodes reconstructed."
+  },
+  {
+    "testId": "Test D",
+    "name": "Architecture Graph Canvas & Interactions",
+    "status": "PASS",
+    "durationMs": 2261,
+    "details": {
+      "nodesCount": 13,
+      "edgesCount": 14,
+      "minimapPresent": true,
+      "controlsPresent": true,
+      "fitViewPresent": true,
+      "searchWorked": true,
+      "nodeClicked": true,
+      "fitViewClicked": true
+    },
+    "summary": "Graph rendered with 13 nodes, 14 edges. Minimap, zoom controls, fit view, and node selection functional."
+  },
+  {
+    "testId": "Test E",
+    "name": "Risk and Impact Analysis Verification",
+    "status": "PASS",
+    "durationMs": 1126,
+    "details": {
+      "riskContent": {
+        "hasRiskTitle": true,
+        "hasScores": true
+      },
+      "impactContent": {
+        "hasImpactTitle": true,
+        "hasPropagation": true
+      }
+    },
+    "summary": "Risk Analysis and Impact Analysis pages load properly with calculated scores and dependency propagation."
+  },
+  {
+    "testId": "Test F",
+    "name": "Source Evidence Provenance Verification",
+    "status": "PASS",
+    "durationMs": 664,
+    "details": {
+      "hasEvidenceTitle": true,
+      "elementsCount": 32,
+      "mentionsCode": true
+    },
+    "summary": "Source evidence file paths, code references, and confidence extraction are intact and accessible."
+  },
+  {
+    "testId": "Test G",
+    "name": "Snapshots and Compare Verification",
+    "status": "PASS",
+    "durationMs": 718,
+    "details": {
+      "snap1Id": "snapshot-1_0_0-1791179446615-jc4xx",
+      "snap2Id": "snapshot-1_0_0-1791179446616-mj0zu",
+      "entitiesCount": 13,
+      "diffSummary": {
+        "addedNodesCount": 0,
+        "removedNodesCount": 0,
+        "modifiedNodesCount": 0,
+        "unchangedNodesCount": 13,
+        "addedRelationshipsCount": 0,
+        "removedRelationshipsCount": 0,
+        "modifiedRelationshipsCount": 0,
+        "unchangedRelationshipsCount": 14
+      },
+      "compareView": {
+        "hasCompareTitle": true,
+        "isRendered": true
+      }
+    },
+    "summary": "Snapshots created and compared successfully. Unmodified snapshots retain 100% equivalence."
+  },
+  {
+    "testId": "Test H",
+    "name": "Change Simulator & Decision Center Verification",
+    "status": "PASS",
+    "durationMs": 4073,
+    "details": {
+      "targetEntityTested": "StudentService",
+      "sandboxImmutability": {
+        "baselineUntouched": true,
+        "simRemoved": true
+      },
+      "simulatorRendered": true,
+      "decisionCenterPages": [
+        {
+          "label": "Executive Overview",
+          "rendered": true
+        },
+        {
+          "label": "Architecture Topology",
+          "rendered": true
+        },
+        {
+          "label": "Risk Priorities",
+          "rendered": true
+        },
+        {
+          "label": "Change Propagation",
+          "rendered": true
+        },
+        {
+          "label": "Remediation Projection",
+          "rendered": true
+        },
+        {
+          "label": "Service Insights",
+          "rendered": true
+        },
+        {
+          "label": "Source Evidence",
+          "rendered": true
+        }
+      ]
+    },
+    "summary": "Change simulator immutability verified; all 7 Decision Center subpages render active architecture data without error."
+  },
+  {
+    "testId": "Test I",
+    "name": "Console and API Regression Verification",
+    "status": "PASS",
+    "durationMs": 0,
+    "details": {
+      "totalBrowserErrors": 2,
+      "assistantRelatedErrors": [],
+      "brokenImportsOrMissing": [],
+      "failedApiCalls": [],
+      "browserErrorsSample": [
+        "Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version. studentrepo",
+        "Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version. studentrepo"
+      ]
+    },
+    "summary": "Zero assistant-related errors, broken imports, or failed API calls in browser console."
+  },
+  {
+    "testId": "Test J",
+    "name": "UI Layout & Positioning Regression Verification",
+    "status": "PASS",
+    "durationMs": 949,
+    "details": {
+      "windowSize": {
+        "width": 1440,
+        "height": 900
+      },
+      "bottomRightTag": "DIV",
+      "bottomRightClass": "group p-2.5 rounded-lg border border-slate-200 hover:border-blue-400 hover:bg-blue-50/30 transition-all cursor-pointer bg-white space-y-1",
+      "minimapVisible": true,
+      "minimapRect": {
+        "top": 776,
+        "left": 889,
+        "width": 155,
+        "height": 112
+      },
+      "sidebarVisible": true
+    },
+    "summary": "Bottom-right area clean: React Flow minimap is visible and unobstructed. Sidebar layout intact."
+  }
+]

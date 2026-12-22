@@ -1,0 +1,223 @@
+{
+  "generatedAt": "2026-10-06T05:22:17.521Z",
+  "engine": "TraceIQ Architecture Reconstruction Engine (Baseline Audit)",
+  "supportedLanguages": [
+    "Java",
+    "Python",
+    "TypeScript",
+    "JavaScript",
+    "Go",
+    "Dart",
+    "C#",
+    "Rust",
+    "PHP",
+    "Ruby",
+    "C/C++"
+  ],
+  "supportedRelationshipTypes": [
+    "CALLS",
+    "USES",
+    "CONNECTS_TO",
+    "IMPORTS",
+    "CONTAINS",
+    "EXPOSES",
+    "QUERIES",
+    "LOADS",
+    "WRITES",
+    "REFERENCES_TYPE",
+    "CONSTRUCTS",
+    "EXTENDS",
+    "IMPLEMENTS",
+    "DEPENDS_ON_MODULE",
+    "EXPOSES_ROUTE",
+    "QUERIES_DATABASE"
+  ],
+  "phase1Tests": [
+    {
+      "testId": "TEST-1A",
+      "name": "Complete repository inventory retention",
+      "status": "PASS",
+      "durationMs": 24,
+      "expected": "6 files retained in inventory (100%), no fake architecture entities from docs/images",
+      "actual": "Retained: 6/6 files, fake entities: 0",
+      "evidence": {
+        "inventoryFiles": [
+          "src/main/java/com/example/App.java",
+          "README.md",
+          "tests/AppTest.java",
+          "config/application.yml",
+          "requirements.txt",
+          "images/architecture.png"
+        ],
+        "entities": [
+          "Python Service (Service)",
+          "App (Service)",
+          "AppTest (Service)"
+        ]
+      }
+    },
+    {
+      "testId": "TEST-1B",
+      "name": "Simple dependency resolution with source evidence",
+      "status": "PASS",
+      "durationMs": 10,
+      "expected": "A -> B dependency extracted with concrete source evidence file and line",
+      "actual": "Extracted: a -[REFERENCES_TYPE]-> b (src/main/java/com/example/A.java:L4)",
+      "evidence": {
+        "file": "src/main/java/com/example/A.java",
+        "line": 4,
+        "lineEnd": 4,
+        "lineRange": "4",
+        "snippet": "private B b;",
+        "description": "a REFERENCES_TYPE b via Java Type Reference",
+        "method": "Java Field AST Analyzer",
+        "confidence": "HIGH",
+        "statement": "private B b;",
+        "type": "REFERENCES_TYPE"
+      }
+    },
+    {
+      "testId": "TEST-1C",
+      "name": "Unresolved reference does not fabricate entity or high-confidence edge",
+      "status": "PASS",
+      "durationMs": 13,
+      "expected": "No imaginary UnknownService entity or high-confidence edge created",
+      "actual": "Fake entity created: false, Fake edge created: false",
+      "evidence": {
+        "entities": [
+          "A"
+        ],
+        "relationships": []
+      }
+    },
+    {
+      "testId": "TEST-1D",
+      "name": "Repeatability across consecutive analyses",
+      "status": "PASS",
+      "durationMs": 25,
+      "expected": "Identical entities, IDs, relationships, and evidence on repeated execution",
+      "actual": "Entities match: true, Relationships match: true",
+      "evidence": {
+        "run1Entities": 2,
+        "run2Entities": 2
+      }
+    }
+  ],
+  "archiveBaselines": [
+    {
+      "archiveName": "CurdJavaDemo.zip",
+      "sizeBytes": 29345,
+      "inventoryFilesCount": 29,
+      "entitiesCount": 13,
+      "entitiesByType": {
+        "Service": 5,
+        "Database": 1,
+        "API": 7
+      },
+      "relationshipsCount": 14,
+      "relationshipsByType": {
+        "USES": 1,
+        "CALLS": 5,
+        "QUERIES": 1,
+        "EXPOSES": 7
+      },
+      "durationMs": 18
+    },
+    {
+      "archiveName": "AI-Customer-Feedback-Analyzer-main.zip",
+      "sizeBytes": 1201688,
+      "inventoryFilesCount": 13,
+      "entitiesCount": 3,
+      "entitiesByType": {
+        "Application": 1,
+        "External System": 1,
+        "Database": 1
+      },
+      "relationshipsCount": 2,
+      "relationshipsByType": {
+        "CALLS": 1,
+        "QUERIES": 1
+      },
+      "durationMs": 88
+    },
+    {
+      "archiveName": "nodejs_microservice-master.zip",
+      "sizeBytes": 1331052,
+      "inventoryFilesCount": 84,
+      "entitiesCount": 26,
+      "entitiesByType": {
+        "Service": 6,
+        "Database": 1,
+        "API": 19
+      },
+      "relationshipsCount": 41,
+      "relationshipsByType": {
+        "CONNECTS_TO": 3,
+        "QUERIES": 3,
+        "DEPENDS_ON": 9,
+        "EXPOSES": 23,
+        "CALLS": 3
+      },
+      "durationMs": 69
+    },
+    {
+      "archiveName": "microservices-demo-main.zip",
+      "sizeBytes": 11153620,
+      "inventoryFilesCount": 364,
+      "entitiesCount": 14,
+      "entitiesByType": {
+        "Service": 13,
+        "Database": 1
+      },
+      "relationshipsCount": 19,
+      "relationshipsByType": {
+        "USES": 1,
+        "CALLS": 17,
+        "CONSTRUCTS": 1
+      },
+      "durationMs": 192
+    },
+    {
+      "archiveName": "Test2-main.zip",
+      "sizeBytes": 3544721,
+      "inventoryFilesCount": 69,
+      "entitiesCount": 25,
+      "entitiesByType": {
+        "Application": 1,
+        "Service": 14,
+        "External System": 5,
+        "API": 4,
+        "Database": 1
+      },
+      "relationshipsCount": 21,
+      "relationshipsByType": {
+        "CALLS": 14,
+        "USES": 2,
+        "EXPOSES": 4,
+        "QUERIES": 1
+      },
+      "durationMs": 83
+    },
+    {
+      "archiveName": "startupsense-main.zip",
+      "sizeBytes": 137889,
+      "inventoryFilesCount": 27,
+      "entitiesCount": 21,
+      "entitiesByType": {
+        "Application": 1,
+        "External System": 4,
+        "Service": 2,
+        "Database": 1,
+        "API": 12,
+        "Module": 1
+      },
+      "relationshipsCount": 20,
+      "relationshipsByType": {
+        "CALLS": 10,
+        "WRITES": 1,
+        "EXPOSES": 9
+      },
+      "durationMs": 21
+    }
+  ]
+}

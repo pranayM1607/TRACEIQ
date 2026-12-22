@@ -1,0 +1,9 @@
+{
+  "name": "frontend-service",
+  "version": "1.0.0",
+  "description": "A React frontend service",
+  "dependencies": {
+    "react": "^18.2.0",
+    "axios": "^1.6.0"
+  }
+}

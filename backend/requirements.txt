@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+pydantic
+pydantic-settings
+networkx
+ollama
+pytest
+httpx
+python-multipart
+pyyaml

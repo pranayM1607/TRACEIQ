@@ -1,0 +1,231 @@
+{
+  "testSuite": "TRACEIQ — Flow Trace Clean Removal & Platform Regression Suite",
+  "executedAt": "2026-10-06T05:05:19.660Z",
+  "totalTests": 17,
+  "passedCount": 17,
+  "failedCount": 0,
+  "results": [
+    {
+      "testId": "F1",
+      "name": "Flow Trace navigation item removed from Sidebar",
+      "status": "PASS",
+      "durationMs": 4,
+      "details": {
+        "hasFlowTraceInSidebar": false,
+        "sidebarContains": false
+      },
+      "summary": "Verified: Sidebar has NO \"Flow Trace\" navigation item."
+    },
+    {
+      "testId": "F2",
+      "name": "Flow Trace page eliminated from routes and views",
+      "status": "PASS",
+      "durationMs": 1,
+      "details": {
+        "hasFlowTraceHeader": false
+      },
+      "summary": "Verified: Flow Trace page component and route are completely eliminated."
+    },
+    {
+      "testId": "F3",
+      "name": "Architecture Details Panel has NO \"Trace Flow\" button",
+      "status": "PASS",
+      "durationMs": 1700,
+      "details": {
+        "panelButtons": [
+          "",
+          "Analyze",
+          "Compare",
+          "",
+          "Architecture Graph\n12 nodes",
+          "Dependencies",
+          "Repository Inventory\n10",
+          "",
+          "Risk Analysis\n2 High",
+          "Impact Analysis",
+          "Evidence",
+          "",
+          "Change Simulator",
+          "",
+          "Executive Overview",
+          "Architecture Topology",
+          "Risk Priorities",
+          "Change Propagation",
+          "Remediation Projection",
+          "Service Insights",
+          "Source Evidence",
+          "Reports"
+        ],
+        "hasTraceFlowButton": false
+      },
+      "summary": "Verified: Architecture details panel contains no \"Trace Flow\" button."
+    },
+    {
+      "testId": "F4",
+      "name": "Dependencies page has NO \"Flow\" button in rows or details modal",
+      "status": "PASS",
+      "durationMs": 1605,
+      "details": {
+        "hasFlowButton": false,
+        "hasModalTraceFlow": false,
+        "dependencyActionButtons": [
+          "Graph",
+          "Graph",
+          "Graph",
+          "Graph",
+          "Graph",
+          "Graph",
+          "Graph",
+          "Graph",
+          "Graph",
+          "Graph"
+        ]
+      },
+      "summary": "Verified: No \"Flow\" or \"Trace Flow\" buttons in Dependencies table or modal."
+    },
+    {
+      "testId": "F5",
+      "name": "Backend endpoint POST /api/v1/flow-trace is removed (HTTP 404)",
+      "status": "PASS",
+      "durationMs": 27,
+      "details": {
+        "returnedStatus": 404,
+        "expectedStatus": 404
+      },
+      "summary": "Verified: POST /api/v1/flow-trace returns HTTP 404 Not Found."
+    },
+    {
+      "testId": "F6",
+      "name": "Zero leftover references in src/ codebase",
+      "status": "PASS",
+      "durationMs": 137,
+      "details": {
+        "matchingFilesCount": 0
+      },
+      "summary": "Verified: Exactly 0 occurrences of Flow Trace found in src/ codebase."
+    },
+    {
+      "testId": "F7",
+      "name": "TypeScript compilation and production build (npm run build)",
+      "status": "PASS",
+      "durationMs": 5560,
+      "details": {
+        "buildSuccess": true,
+        "buildError": ""
+      },
+      "summary": "Verified: `npm run build` succeeds cleanly with 0 TypeScript or bundler errors."
+    },
+    {
+      "testId": "Test A",
+      "name": "Analyze Workspace Landing Page",
+      "status": "PASS",
+      "durationMs": 836,
+      "details": {
+        "title": "Analyze Workspace",
+        "hasDropzone": true
+      },
+      "summary": "Verified: Analyze workspace landing page renders with upload interface."
+    },
+    {
+      "testId": "Test B",
+      "name": "Architecture Graph Canvas Rendering",
+      "status": "PASS",
+      "durationMs": 1307,
+      "details": {
+        "nodeCount": 12,
+        "hasMinimapOrControls": true
+      },
+      "summary": "Verified: Architecture Graph Canvas rendered 12 interactive components with ReactFlow canvas."
+    },
+    {
+      "testId": "Test C",
+      "name": "Dual-version Compare Page & Diff Engine",
+      "status": "PASS",
+      "durationMs": 1028,
+      "details": {
+        "compareHeading": true
+      },
+      "summary": "Verified: Compare page renders with dual-version inspection."
+    },
+    {
+      "testId": "Test D",
+      "name": "Repository Inventory (100% File Retention Audit)",
+      "status": "PASS",
+      "durationMs": 1039,
+      "details": {
+        "hasInventoryTable": true
+      },
+      "summary": "Verified: Repository Inventory page renders table with file retention audit."
+    },
+    {
+      "testId": "Test E",
+      "name": "Dependencies & Protocols Inspection",
+      "status": "PASS",
+      "durationMs": 1059,
+      "details": {
+        "rowsCount": 17
+      },
+      "summary": "Verified: Dependencies page renders 17 dependency relationships."
+    },
+    {
+      "testId": "Test F",
+      "name": "Architecture Risk Analysis & SPOF Detection",
+      "status": "PASS",
+      "durationMs": 1032,
+      "details": {
+        "hasRiskMetrics": true
+      },
+      "summary": "Verified: Risk Analysis page renders architectural risks and SPOFs correctly."
+    },
+    {
+      "testId": "Test G",
+      "name": "Impact Analysis & Blast Radius Traversal",
+      "status": "PASS",
+      "durationMs": 1039,
+      "details": {
+        "hasImpactContent": true
+      },
+      "summary": "Verified: Impact Analysis page renders blast radius and affected components."
+    },
+    {
+      "testId": "Test H",
+      "name": "Evidence Page & Source Code Provenance",
+      "status": "PASS",
+      "durationMs": 1041,
+      "details": {
+        "hasEvidenceCitations": true
+      },
+      "summary": "Verified: Source Evidence page renders citations and code provenance."
+    },
+    {
+      "testId": "Test I",
+      "name": "Change Simulator & Causal Risk Ledger",
+      "status": "PASS",
+      "durationMs": 1193,
+      "details": {
+        "hasSimulatorControls": true
+      },
+      "summary": "Verified: Change Simulator page renders simulation controls and risk delta projection."
+    },
+    {
+      "testId": "Test J",
+      "name": "Decision Center (All 7 Sub-sections Navigation)",
+      "status": "PASS",
+      "durationMs": 4510,
+      "details": {
+        "expectedSections": 7,
+        "loadedSectionsCount": 7,
+        "loadedSections": [
+          "Executive Overview",
+          "Architecture Topology",
+          "Risk Priorities",
+          "Change Propagation",
+          "Remediation Projection",
+          "Service Insights",
+          "Source Evidence"
+        ]
+      },
+      "summary": "Verified: All 7 Decision Center sub-sections render and transition properly (7/7)."
+    }
+  ]
+}

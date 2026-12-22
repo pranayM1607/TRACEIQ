@@ -1,0 +1,128 @@
+{
+  "timestamp": "2026-10-12T06:44:52.676Z",
+  "total": 17,
+  "passed": 17,
+  "failed": 0,
+  "totalDurationMs": 9396,
+  "tests": [
+    {
+      "id": "LANDING-CONTENT-01",
+      "name": "Open landing page; visible content describes current TraceIQ",
+      "status": "PASS",
+      "details": "All current TraceIQ pillars verified in page text",
+      "durationMs": 1746
+    },
+    {
+      "id": "LANDING-CONTENT-02",
+      "name": "Hero describes TraceIQ architecture intelligence with Open Workspace CTA",
+      "status": "PASS",
+      "details": "Headline: \"Understand your architecture before you change it.\", Badge: \"EVIDENCE-BASED ARCHITECTURE RECONSTRUCTION\", CTA: \"Open Workspace\"",
+      "durationMs": 1
+    },
+    {
+      "id": "LANDING-CONTENT-03",
+      "name": "Every Discover feature corresponds to an actual TraceIQ capability",
+      "status": "PASS",
+      "details": "Features verified: Reconstruction, Architecture Graph, Dependencies, Risk Analysis, Change Simulator, Decision Center",
+      "durationMs": 1
+    },
+    {
+      "id": "LANDING-CONTENT-04",
+      "name": "No old project or repository names remain in visible content",
+      "status": "PASS",
+      "details": "Zero occurrences of old project names found in page text",
+      "durationMs": 1
+    },
+    {
+      "id": "LANDING-CONTENT-05",
+      "name": "No misleading old terminology or fabricated marketing metrics remain",
+      "status": "PASS",
+      "details": "Zero occurrences of misleading old terminology or fabricated metrics",
+      "durationMs": 1
+    },
+    {
+      "id": "LANDING-AUTH-01",
+      "name": "Inspect header; verify no username, avatar, profile, or account dropdown",
+      "status": "PASS",
+      "details": "Header completely free of all user account and authentication elements",
+      "durationMs": 1
+    },
+    {
+      "id": "LANDING-AUTH-02",
+      "name": "Landing page source code has no login, auth, or user database dependencies",
+      "status": "PASS",
+      "details": "Verified source files: 0 auth/user dependencies in landing services and components",
+      "durationMs": 1
+    },
+    {
+      "id": "LANDING-AUTH-03",
+      "name": "Fresh browser session with cleared storage loads cleanly without auth gate",
+      "status": "PASS",
+      "details": "Clean loading in isolated context with no session credentials",
+      "durationMs": 1235
+    },
+    {
+      "id": "LANDING-AUTH-04",
+      "name": "Landing page operates completely without backend database calls",
+      "status": "PASS",
+      "details": "Landing page loaded with 0 API calls (static/client-side isolated)",
+      "durationMs": 823
+    },
+    {
+      "id": "LANDING-NAV-01",
+      "name": "Click primary CTA opens active TraceIQ workspace",
+      "status": "PASS",
+      "details": "Workspace loaded cleanly with Sidebar and TopHeader",
+      "durationMs": 1172
+    },
+    {
+      "id": "LANDING-NAV-02",
+      "name": "From workspace, clicking Home returns to landing page",
+      "status": "PASS",
+      "details": "Successfully returned to landing page from workspace",
+      "durationMs": 451
+    },
+    {
+      "id": "LANDING-SCROLL-01",
+      "name": "Scroll from top to bottom reaches every section",
+      "status": "PASS",
+      "details": "Successfully scrolled through #hero, #discover, #privacy, #contact to footer",
+      "durationMs": 3
+    },
+    {
+      "id": "LANDING-SCROLL-02",
+      "name": "Scroll from bottom to top returns cleanly to hero",
+      "status": "PASS",
+      "details": "Returned to top (0px) smoothly",
+      "durationMs": 1571
+    },
+    {
+      "id": "LANDING-DISCOVER-CLICK",
+      "name": "Clicking Discover feature tabs switches viewport content",
+      "status": "PASS",
+      "details": "Switched to feature viewport: Structural Risk",
+      "durationMs": 422
+    },
+    {
+      "id": "LANDING-THEME-TOGGLE",
+      "name": "Header theme toggle switches between light and dark modes",
+      "status": "PASS",
+      "details": "Theme toggle inverted class: false -> true -> false",
+      "durationMs": 273
+    },
+    {
+      "id": "LANDING-POLICY-MODAL",
+      "name": "Privacy Policy modal opens and closes cleanly",
+      "status": "PASS",
+      "details": "Modal opened with local confidentiality terms and closed cleanly",
+      "durationMs": 550
+    },
+    {
+      "id": "LANDING-FAQ-MODAL",
+      "name": "FAQ modal displays accurate TraceIQ reconstruction information",
+      "status": "PASS",
+      "details": "FAQ modal displays accurate reconstruction and simulation explanations",
+      "durationMs": 531
+    }
+  ]
+}

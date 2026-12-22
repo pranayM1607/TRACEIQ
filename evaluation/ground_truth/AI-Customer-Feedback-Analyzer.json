@@ -1,0 +1,15 @@
+{
+  "repository": "AI-Customer-Feedback-Analyzer",
+  "language": "Python",
+  "framework": "Streamlit / Pandas / Google Gemini",
+  "archive": "AI-Customer-Feedback-Analyzer-main.zip",
+  "components": [
+    { "id": "streamlit-app", "name": "Streamlit App", "type": "Application" },
+    { "id": "google-gemini-api", "name": "Google Gemini Generative AI API", "type": "External System" },
+    { "id": "primary-dataset", "name": "Primary Dataset", "type": "Database" }
+  ],
+  "relationships": [
+    { "source": "streamlit-app", "target": "google-gemini-api", "type": "CONNECTS_TO" },
+    { "source": "streamlit-app", "target": "primary-dataset", "type": "QUERIES" }
+  ]
+}

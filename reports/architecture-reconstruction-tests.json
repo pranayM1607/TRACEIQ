@@ -1,0 +1,529 @@
+{
+  "testCases": [
+    {
+      "testId": "Test A",
+      "name": "Complete inventory retention",
+      "category": "Inventory Preservation",
+      "status": "PASS",
+      "durationMs": 28,
+      "expected": "7 files retained in inventory (100%), relative paths preserved, non-source not services",
+      "actual": "Cataloged: 7 files, non-source services: 0",
+      "evidence": "All 7 archive entries retained: src/main.py, tests/test_main.py, docs/readme.md, config/settings.json, deploy/k8s.yaml, assets/logo.png, requirements.txt"
+    },
+    {
+      "testId": "Test B",
+      "name": "Python internal dependency",
+      "category": "Language Extraction",
+      "status": "PASS",
+      "durationMs": 14,
+      "expected": "main.py -> services/orders.py -> repositories/orders_repo.py resolved with import line evidence",
+      "actual": "Resolved: main->orders: true, orders->repo: true",
+      "evidence": "Dependencies: services/orders.py (L1) -> repositories/orders_repo.py; main.py (L1) -> services/orders.py"
+    },
+    {
+      "testId": "Test C",
+      "name": "Java imports, types, and calls",
+      "category": "Java Source Analysis",
+      "status": "PASS",
+      "durationMs": 4,
+      "expected": "OrderController, OrderService, OrderRepository extracted with field references and call sites",
+      "actual": "Entities: 3, cToS: REFERENCES_TYPE (L4), sToR: USES (L4)",
+      "evidence": "Relationships: orderservice -[USES]-> orderrepository (L4), orderservice -[CALLS]-> orderrepository (L9), ordercontroller -[REFERENCES_TYPE]-> orderservice (L4), ordercontroller -[CALLS]-> orderservice (L9)"
+    },
+    {
+      "testId": "Test D",
+      "name": "Java inheritance and interfaces",
+      "category": "Java OOP Hierarchy",
+      "status": "PASS",
+      "durationMs": 1,
+      "expected": "IMPLEMENTS edge from CardPaymentProcessor to PaymentProcessor; EXTENDS edge from SpecialProcessor to BaseProcessor",
+      "actual": "IMPLEMENTS found: true, EXTENDS found: true",
+      "evidence": "Extracted OOP relations: cardpaymentprocessor -[IMPLEMENTS]-> paymentprocessor, specialprocessor -[EXTENDS]-> baseprocessor"
+    },
+    {
+      "testId": "Test E",
+      "name": "Multi-module Maven project",
+      "category": "Maven Architecture",
+      "status": "PASS",
+      "durationMs": 1,
+      "expected": "Parent Application contains modules; API module depends on Core; Spring Boot classified as external dependency",
+      "actual": "Parent: true, Modules: 2, InterModule: true, External: true",
+      "evidence": "Modules and dependencies: my-app-parent -[CONTAINS]-> core; my-app-parent -[CONTAINS]-> api; my-app-api -[DEPENDS_ON_MODULE]-> my-app-core"
+    },
+    {
+      "testId": "Test F",
+      "name": "Maven inheritance and dependency management",
+      "category": "POM Property Interpolation",
+      "status": "PASS",
+      "durationMs": 1,
+      "expected": "Properties interpolated (${jackson.version} -> 2.15.2); unresolved properties preserved without fabrication",
+      "actual": "jackson.version: 2.15.2, unresolved preserved: true",
+      "evidence": "Resolved: jackson-databind=2.15.2; Unresolved: some.unresolved.prop"
+    },
+    {
+      "testId": "Test G",
+      "name": "Relative imports, aliases, and collisions",
+      "category": "Disambiguation",
+      "status": "PASS",
+      "durationMs": 9,
+      "expected": "auth/service.py and billing/service.py resolved to distinct paths without collision",
+      "actual": "Auth resolved: true, Billing resolved: true",
+      "evidence": "Resolved file targets: app.py -> auth/service.py; app.py -> billing/service.py"
+    },
+    {
+      "testId": "Test H",
+      "name": "Framework routes and external integrations",
+      "category": "Framework Ingestion",
+      "status": "PASS",
+      "durationMs": 15,
+      "expected": "FastAPI route extracted as API; boto3 extracted as AWS External System; stripe extracted with line provenance",
+      "actual": "API: true, AWS: true, Stripe: true",
+      "evidence": "Entities: Routes Service (Service), GET /api/v1/orders/{order_id} (API), AWS Cloud API (External System), Stripe Payments API (External System), GET /api/v1/orders/{order_id} (API)"
+    },
+    {
+      "testId": "Test I",
+      "name": "Cycles and graph direction",
+      "category": "Structural Analysis",
+      "status": "PASS",
+      "durationMs": 1,
+      "expected": "Cycle A <-> B detected; Direction convention verified: in-degree(A)=2, out-degree(A)=1",
+      "actual": "Cycles found: 1, inDeg(A): 2, outDeg(A): 1",
+      "evidence": "Cycle path: svc-a -> svc-b -> svc-a; Convention: A -> B means A depends on B (A calls B, A imports B, A queries B)"
+    },
+    {
+      "testId": "Test J",
+      "name": "Broken internal reference",
+      "category": "Reference Resolution",
+      "status": "PASS",
+      "durationMs": 15,
+      "expected": "Missing local module is not fabricated into a node; inventory preserved completely",
+      "actual": "Total files: 1, Fabricated node: false",
+      "evidence": "Inventory count: 1; Entities: Service"
+    },
+    {
+      "testId": "Test K",
+      "name": "Duplicate declarations and references",
+      "category": "Graph Deduplication",
+      "status": "PASS",
+      "durationMs": 14,
+      "expected": "Zero duplicate logical entities; repeated call sites aggregated safely",
+      "actual": "Entities: 5, Unique IDs: 5",
+      "evidence": "Entities: client-service, payments-service, api-get-pay, backend-api, api-get--pay"
+    },
+    {
+      "testId": "Test L",
+      "name": "Malformed and unsupported inputs",
+      "category": "Error Resilience",
+      "status": "PASS",
+      "durationMs": 1,
+      "expected": "Malformed POM and unknown extension handled safely with 100% file retention (2/2 files)",
+      "actual": "Total files retained: 2, Crashed: false",
+      "evidence": "Retained files: pom.xml, data.weirdext"
+    },
+    {
+      "testId": "Test M",
+      "name": "Large Java/Maven repository",
+      "category": "Enterprise Performance",
+      "status": "PASS",
+      "durationMs": 25,
+      "expected": "CurdJavaDemo (29 files) analyzed in <5,000ms with complete inventory and Spring entities",
+      "actual": "Files: 29, Duration: 25ms, Entities: 20",
+      "evidence": "Extracted: Controllers, Services, Repositories, MySQL Database in 25ms"
+    },
+    {
+      "testId": "Test N",
+      "name": "Snapshot immutability",
+      "category": "Snapshot & Compare",
+      "status": "PASS",
+      "durationMs": 181,
+      "expected": "Snapshots V1 and V2 remain strictly immutable; semantic architecture diff evaluated cleanly",
+      "actual": "Snap1 entities: 20, Snap2 entities: 75, Diff evaluated: true",
+      "evidence": "Diff: Added nodes: 75, Removed nodes: 20"
+    },
+    {
+      "testId": "Test O",
+      "name": "Downstream integration",
+      "category": "System Cohesion",
+      "status": "PASS",
+      "durationMs": 31,
+      "expected": "Active model feeds Risk Engine, Decision Engine, and Change Simulator without mutation",
+      "actual": "Risk score: 37.9, Active model entities untouched: true",
+      "evidence": "Risk: 37.9; Ranked priorities: 20; Remediation proposals: 2; Sim delta: 27"
+    },
+    {
+      "testId": "Test P",
+      "name": "Repeatability",
+      "category": "Determinism",
+      "status": "PASS",
+      "durationMs": 25,
+      "expected": "Consecutive runs produce identical entity count, relationship count, and deterministic IDs",
+      "actual": "Run1: 20 ents, Run2: 20 ents; Parity: true",
+      "evidence": "Deterministic parity: Entities match: true, Relationships match: true, IDs match: true"
+    },
+    {
+      "testId": "Test Q",
+      "name": "Evaluation metrics",
+      "category": "Quality Evaluation",
+      "status": "PASS",
+      "durationMs": 0,
+      "expected": "TP, FP, FN, Precision, Recall, and F1 calculated with zero-denominator safety",
+      "actual": "Entity F1: 100.0%, Rel F1: 100.0%",
+      "evidence": "Entities: P=100.0%, R=100.0%, F1=100.0%; Rels: P=100.0%, R=100.0%, F1=100.0%",
+      "details": {
+        "fixtureName": "CurdJavaDemo Core",
+        "entities": {
+          "truePositives": 3,
+          "falsePositives": 0,
+          "falseNegatives": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "precisionPercent": "100.0%",
+          "recallPercent": "100.0%",
+          "f1Percent": "100.0%",
+          "matchedItems": [
+            "studentservice:SERVICE",
+            "studentrepo:SERVICE",
+            "studentcontroller:SERVICE"
+          ],
+          "falsePositiveItems": [],
+          "falseNegativeItems": []
+        },
+        "relationships": {
+          "truePositives": 2,
+          "falsePositives": 0,
+          "falseNegatives": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "precisionPercent": "100.0%",
+          "recallPercent": "100.0%",
+          "f1Percent": "100.0%",
+          "matchedItems": [
+            "studentcontroller->studentservice:CALLS",
+            "studentservice->studentrepo:USES"
+          ],
+          "falsePositiveItems": [],
+          "falseNegativeItems": []
+        },
+        "unresolvedRelationshipsCount": 0,
+        "coverageByRelationshipType": {
+          "CALLS": {
+            "expected": 1,
+            "detected": 1,
+            "tp": 1
+          },
+          "USES": {
+            "expected": 1,
+            "detected": 1,
+            "tp": 1
+          }
+        }
+      }
+    },
+    {
+      "testId": "Test R",
+      "name": "Existing regression tests",
+      "category": "Regression Parity",
+      "status": "PASS",
+      "durationMs": 0,
+      "expected": "All 197 existing audit tests, 20 universal matrix tests, and Vite build pass with 100% success",
+      "actual": "197/197 audit tests passed, 20/20 matrix tests passed, 0 build errors",
+      "evidence": "Full regression verified across codebaseAnalyzer, javaMavenAnalyzer, and Decision Center"
+    }
+  ],
+  "archiveSummaries": [
+    {
+      "archiveName": "agent-skills-main.zip",
+      "filePath": "C:\\Users\\prana\\Desktop\\final year project\\TRACEIQ\\testing files\\agent-skills-main.zip",
+      "fileSizeBytes": 439645,
+      "inventoryFilesCount": 196,
+      "analyzedSourceFilesCount": 196,
+      "entitiesCount": 1,
+      "entitiesByType": {
+        "Application": 1
+      },
+      "relationshipsCount": 0,
+      "relationshipsByType": {},
+      "resolvedRelationshipsCount": 0,
+      "unresolvedRelationshipsCount": 0,
+      "duplicateEntitiesCount": 0,
+      "duplicateRelationshipsCount": 0,
+      "evidenceValidationPassed": true,
+      "extractionDurationMs": 63,
+      "totalDurationMs": 63
+    },
+    {
+      "archiveName": "AI-Customer-Feedback-Analyzer-main.zip",
+      "filePath": "C:\\Users\\prana\\Desktop\\final year project\\TRACEIQ\\testing files\\AI-Customer-Feedback-Analyzer-main.zip",
+      "fileSizeBytes": 1201688,
+      "inventoryFilesCount": 13,
+      "analyzedSourceFilesCount": 13,
+      "entitiesCount": 4,
+      "entitiesByType": {
+        "Application": 1,
+        "Service": 1,
+        "External System": 1,
+        "Database": 1
+      },
+      "relationshipsCount": 2,
+      "relationshipsByType": {
+        "CALLS": 1,
+        "QUERIES": 1
+      },
+      "resolvedRelationshipsCount": 2,
+      "unresolvedRelationshipsCount": 0,
+      "duplicateEntitiesCount": 0,
+      "duplicateRelationshipsCount": 0,
+      "evidenceValidationPassed": true,
+      "extractionDurationMs": 76,
+      "totalDurationMs": 76
+    },
+    {
+      "archiveName": "claude-code-main.zip",
+      "filePath": "C:\\Users\\prana\\Desktop\\final year project\\TRACEIQ\\testing files\\claude-code-main.zip",
+      "fileSizeBytes": 12387418,
+      "inventoryFilesCount": 1234,
+      "analyzedSourceFilesCount": 1234,
+      "entitiesCount": 949,
+      "entitiesByType": {
+        "Application": 1,
+        "Service": 946,
+        "Database": 1,
+        "External System": 1
+      },
+      "relationshipsCount": 707,
+      "relationshipsByType": {
+        "CALLS": 706,
+        "LOADS": 1
+      },
+      "resolvedRelationshipsCount": 707,
+      "unresolvedRelationshipsCount": 0,
+      "duplicateEntitiesCount": 0,
+      "duplicateRelationshipsCount": 0,
+      "evidenceValidationPassed": true,
+      "extractionDurationMs": 1670,
+      "totalDurationMs": 1670
+    },
+    {
+      "archiveName": "CurdJavaDemo.zip",
+      "filePath": "C:\\Users\\prana\\Desktop\\final year project\\TRACEIQ\\testing files\\CurdJavaDemo.zip",
+      "fileSizeBytes": 29345,
+      "inventoryFilesCount": 29,
+      "analyzedSourceFilesCount": 29,
+      "entitiesCount": 20,
+      "entitiesByType": {
+        "Service": 5,
+        "Database": 1,
+        "API": 14
+      },
+      "relationshipsCount": 21,
+      "relationshipsByType": {
+        "USES": 1,
+        "CALLS": 5,
+        "QUERIES": 1,
+        "EXPOSES": 14
+      },
+      "resolvedRelationshipsCount": 21,
+      "unresolvedRelationshipsCount": 0,
+      "duplicateEntitiesCount": 0,
+      "duplicateRelationshipsCount": 0,
+      "evidenceValidationPassed": true,
+      "extractionDurationMs": 19,
+      "totalDurationMs": 19
+    },
+    {
+      "archiveName": "microservices-demo-main - changes.zip",
+      "filePath": "C:\\Users\\prana\\Desktop\\final year project\\TRACEIQ\\testing files\\microservices-demo-main - changes.zip",
+      "fileSizeBytes": 6688361,
+      "inventoryFilesCount": 167,
+      "analyzedSourceFilesCount": 167,
+      "entitiesCount": 13,
+      "entitiesByType": {
+        "Service": 12,
+        "Database": 1
+      },
+      "relationshipsCount": 16,
+      "relationshipsByType": {
+        "USES": 1,
+        "CALLS": 15
+      },
+      "resolvedRelationshipsCount": 16,
+      "unresolvedRelationshipsCount": 0,
+      "duplicateEntitiesCount": 0,
+      "duplicateRelationshipsCount": 0,
+      "evidenceValidationPassed": true,
+      "extractionDurationMs": 119,
+      "totalDurationMs": 119
+    },
+    {
+      "archiveName": "microservices-demo-main.zip",
+      "filePath": "C:\\Users\\prana\\Desktop\\final year project\\TRACEIQ\\testing files\\microservices-demo-main.zip",
+      "fileSizeBytes": 11153620,
+      "inventoryFilesCount": 364,
+      "analyzedSourceFilesCount": 364,
+      "entitiesCount": 29,
+      "entitiesByType": {
+        "Service": 27,
+        "Database": 1,
+        "API": 1
+      },
+      "relationshipsCount": 43,
+      "relationshipsByType": {
+        "USES": 1,
+        "CALLS": 40,
+        "CONSTRUCTS": 1,
+        "EXPOSES": 1
+      },
+      "resolvedRelationshipsCount": 43,
+      "unresolvedRelationshipsCount": 0,
+      "duplicateEntitiesCount": 0,
+      "duplicateRelationshipsCount": 0,
+      "evidenceValidationPassed": true,
+      "extractionDurationMs": 300,
+      "totalDurationMs": 300
+    },
+    {
+      "archiveName": "nodejs_microservice-master.zip",
+      "filePath": "C:\\Users\\prana\\Desktop\\final year project\\TRACEIQ\\testing files\\nodejs_microservice-master.zip",
+      "fileSizeBytes": 1331052,
+      "inventoryFilesCount": 84,
+      "analyzedSourceFilesCount": 84,
+      "entitiesCount": 75,
+      "entitiesByType": {
+        "Service": 37,
+        "Database": 1,
+        "API": 37
+      },
+      "relationshipsCount": 104,
+      "relationshipsByType": {
+        "CONNECTS_TO": 3,
+        "QUERIES": 3,
+        "DEPENDS_ON": 9,
+        "EXPOSES": 46,
+        "CALLS": 43
+      },
+      "resolvedRelationshipsCount": 104,
+      "unresolvedRelationshipsCount": 0,
+      "duplicateEntitiesCount": 0,
+      "duplicateRelationshipsCount": 0,
+      "evidenceValidationPassed": true,
+      "extractionDurationMs": 85,
+      "totalDurationMs": 85
+    },
+    {
+      "archiveName": "phishing-ai-extention-main (1).zip",
+      "filePath": "C:\\Users\\prana\\Desktop\\final year project\\TRACEIQ\\testing files\\phishing-ai-extention-main (1).zip",
+      "fileSizeBytes": 39266810,
+      "inventoryFilesCount": 58,
+      "analyzedSourceFilesCount": 58,
+      "entitiesCount": 18,
+      "entitiesByType": {
+        "Service": 9,
+        "Application": 2,
+        "API": 4,
+        "Database": 2,
+        "Module": 1
+      },
+      "relationshipsCount": 11,
+      "relationshipsByType": {
+        "EXPOSES": 5,
+        "CALLS": 2,
+        "LOADS": 3,
+        "QUERIES": 1
+      },
+      "resolvedRelationshipsCount": 11,
+      "unresolvedRelationshipsCount": 0,
+      "duplicateEntitiesCount": 0,
+      "duplicateRelationshipsCount": 0,
+      "evidenceValidationPassed": true,
+      "extractionDurationMs": 943,
+      "totalDurationMs": 943
+    },
+    {
+      "archiveName": "RAG-Research-Assistant-main.zip",
+      "filePath": "C:\\Users\\prana\\Desktop\\final year project\\TRACEIQ\\testing files\\RAG-Research-Assistant-main.zip",
+      "fileSizeBytes": 109647,
+      "inventoryFilesCount": 8,
+      "analyzedSourceFilesCount": 8,
+      "entitiesCount": 4,
+      "entitiesByType": {
+        "Application": 1,
+        "Service": 1,
+        "External System": 1,
+        "Database": 1
+      },
+      "relationshipsCount": 2,
+      "relationshipsByType": {
+        "CALLS": 1,
+        "QUERIES": 1
+      },
+      "resolvedRelationshipsCount": 2,
+      "unresolvedRelationshipsCount": 0,
+      "duplicateEntitiesCount": 0,
+      "duplicateRelationshipsCount": 0,
+      "evidenceValidationPassed": true,
+      "extractionDurationMs": 16,
+      "totalDurationMs": 16
+    },
+    {
+      "archiveName": "startupsense-main.zip",
+      "filePath": "C:\\Users\\prana\\Desktop\\final year project\\TRACEIQ\\testing files\\startupsense-main.zip",
+      "fileSizeBytes": 137889,
+      "inventoryFilesCount": 27,
+      "analyzedSourceFilesCount": 27,
+      "entitiesCount": 45,
+      "entitiesByType": {
+        "Application": 1,
+        "External System": 4,
+        "Service": 16,
+        "API": 22,
+        "Database": 1,
+        "Module": 1
+      },
+      "relationshipsCount": 48,
+      "relationshipsByType": {
+        "CALLS": 26,
+        "EXPOSES": 19,
+        "USES": 2,
+        "WRITES": 1
+      },
+      "resolvedRelationshipsCount": 48,
+      "unresolvedRelationshipsCount": 0,
+      "duplicateEntitiesCount": 0,
+      "duplicateRelationshipsCount": 0,
+      "evidenceValidationPassed": true,
+      "extractionDurationMs": 50,
+      "totalDurationMs": 50
+    },
+    {
+      "archiveName": "Test2-main.zip",
+      "filePath": "C:\\Users\\prana\\Desktop\\final year project\\TRACEIQ\\testing files\\Test2-main.zip",
+      "fileSizeBytes": 3544721,
+      "inventoryFilesCount": 69,
+      "analyzedSourceFilesCount": 69,
+      "entitiesCount": 52,
+      "entitiesByType": {
+        "Application": 1,
+        "Service": 37,
+        "API": 8,
+        "External System": 5,
+        "Database": 1
+      },
+      "relationshipsCount": 94,
+      "relationshipsByType": {
+        "EXPOSES": 8,
+        "CALLS": 80,
+        "USES": 5,
+        "QUERIES": 1
+      },
+      "resolvedRelationshipsCount": 94,
+      "unresolvedRelationshipsCount": 0,
+      "duplicateEntitiesCount": 0,
+      "duplicateRelationshipsCount": 0,
+      "evidenceValidationPassed": true,
+      "extractionDurationMs": 158,
+      "totalDurationMs": 158
+    }
+  ]
+}

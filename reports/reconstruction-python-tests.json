@@ -1,0 +1,98 @@
+[
+  {
+    "testId": "PY-01",
+    "name": "Multi-line import resolution",
+    "status": "PASS",
+    "durationMs": 10,
+    "expected": "order -> inventory CALLS edge extracted from multi-line parenthesized import",
+    "actual": "Resolved edge: true"
+  },
+  {
+    "testId": "PY-02",
+    "name": "Aliased import resolution",
+    "status": "PASS",
+    "durationMs": 2,
+    "expected": "billing -> payment CALLS edge resolved via alias PP",
+    "actual": "Resolved edge: true"
+  },
+  {
+    "testId": "PY-03",
+    "name": "Relative import resolution (single dot)",
+    "status": "PASS",
+    "durationMs": 1,
+    "expected": "users -> models edge resolved via relative import from .models",
+    "actual": "Resolved edge: true"
+  },
+  {
+    "testId": "PY-04",
+    "name": "Multi-level relative import (double dot)",
+    "status": "PASS",
+    "durationMs": 1,
+    "expected": "handler -> utils edge resolved via from ..common.utils",
+    "actual": "Resolved edge: true"
+  },
+  {
+    "testId": "PY-05",
+    "name": "FastAPI route decorator extraction",
+    "status": "PASS",
+    "durationMs": 2,
+    "expected": "Both GET /items/list and POST /items/create extracted as API entities with EXPOSES edges",
+    "actual": "getApi: true, postApi: true, exposesCount: 2"
+  },
+  {
+    "testId": "PY-06",
+    "name": "Flask route decorator extraction",
+    "status": "PASS",
+    "durationMs": 0,
+    "expected": "Flask GET /api/health and POST /api/data extracted with EXPOSES edges",
+    "actual": "health: true, data: true, exposesCount: 2"
+  },
+  {
+    "testId": "PY-07",
+    "name": "SQLAlchemy model extraction",
+    "status": "PASS",
+    "durationMs": 0,
+    "expected": "SQLAlchemy table \"users\" registered as Database entity with QUERIES edge",
+    "actual": "tableEnt: true, queriesRel: true"
+  },
+  {
+    "testId": "PY-08",
+    "name": "Celery task queue producer extraction",
+    "status": "PASS",
+    "durationMs": 1,
+    "expected": "Logical default queue (celery-queue-celery) linked via PUBLISHES from delay() site with 0 false CALLS/SUBSCRIBES",
+    "actual": "queueEnt: true, publishesRel: true, syncCalls: 0, falseSubscribes: 0"
+  },
+  {
+    "testId": "PY-09",
+    "name": "External vs internal package disambiguation",
+    "status": "PASS",
+    "durationMs": 1,
+    "expected": "Standard library (os, sys) and pip dependencies (requests, pandas) ignored for internal entities; internal_logic resolved",
+    "actual": "fakeNodes count: 0, internalRel: true"
+  },
+  {
+    "testId": "PY-10",
+    "name": "__init__.py re-export resolution",
+    "status": "PASS",
+    "durationMs": 0,
+    "expected": "caller links directly to sub_service.py through __init__.py re-export",
+    "actual": "Resolved to sub_service: true"
+  },
+  {
+    "testId": "PY-11",
+    "name": "Dynamic importlib resilience",
+    "status": "PASS",
+    "durationMs": 0,
+    "expected": "Recorded in unresolvedSymbols with explanation, 0 hallucinated target nodes",
+    "actual": "Recorded: true, reason: Dynamic module or symbol resolution via importlib/getattr cannot be statically determined"
+  },
+  {
+    "testId": "PY-12",
+    "name": "Circular import detection",
+    "status": "PASS",
+    "durationMs": 0,
+    "expected": "Both module_a -> module_b and module_b -> module_a edges extracted",
+    "actual": "aCallsB: true, bCallsA: true"
+  }
+]
