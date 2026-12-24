@@ -3,8 +3,8 @@
 **Date:** October 1, 2026  
 **Platform:** TraceIQ — Architecture Intelligence Platform  
 **Target:** Semantic-Lane Architecture Graph Layout Engine  
-**Primary Engine File:** [`src/engine/graphLayout.ts`](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/src/engine/graphLayout.ts)  
-**Verification Suite:** [`scripts/verify_semantic_lane_tests.ts`](file:///c:/Users/prana/Desktop/final%20year project/TRACEIQ/scripts/verify_semantic_lane_tests.ts)  
+**Primary Engine File:** [`src/engine/graphLayout.ts`](../src/engine/graphLayout.ts)  
+**Verification Suite:** [`scripts/verify_semantic_lane_tests.ts`](../scripts/verify_semantic_lane_tests.ts)  
 
 ---
 
@@ -27,7 +27,7 @@ With the new layout engine:
 
 ### 1. Identification of Previous Flawed Logic
 
-The previous layout logic was located in [`src/engine/graphLayout.ts`](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/src/engine/graphLayout.ts) under `computeConnectedComponentLayout` and legacy Dagre passes:
+The previous layout logic was located in [`src/engine/graphLayout.ts`](../src/engine/graphLayout.ts) under `computeConnectedComponentLayout` and legacy Dagre passes:
 
 ```typescript
 // PREVIOUS DEFECTIVE LOGIC (Excerpt):
@@ -58,7 +58,7 @@ for (const node of isolatedNodes) {
 
 ## Section B: Implementation Details
 
-The rewritten engine in [`src/engine/graphLayout.ts`](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/src/engine/graphLayout.ts) implements a two-tier strategy: **Semantic Classification $\to$ Dependency-Aware Intra-Lane Layout $\to$ Inter-Lane Spatial Flow**.
+The rewritten engine in [`src/engine/graphLayout.ts`](../src/engine/graphLayout.ts) implements a two-tier strategy: **Semantic Classification $\to$ Dependency-Aware Intra-Lane Layout $\to$ Inter-Lane Spatial Flow**.
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────────────────────┐
@@ -170,7 +170,7 @@ The semantic-lane layout engine is strictly a **pure projection** over the archi
 ## Section E: Known Limitations and Edge Cases
 
 1. **NATS Platform Fixture Absence:**
-   - Extensive recursive scanning of `c:\Users\prana\Desktop\final year project\TRACEIQ\Testing Files` confirmed that no NATS Platform repository archive (`nats-server.zip`, `nats.zip`, etc.) is present on the filesystem.
+   - Extensive recursive scanning of `C:\Users\<username>\TRACEIQ\Testing Files` confirmed that no NATS Platform repository archive (`nats-server.zip`, `nats.zip`, etc.) is present on the filesystem.
    - Rather than fabricating synthetic mock data and pretending it was the real fixture, Test 7 explicitly and truthfully records the absence of this fixture.
    - The engine was independently verified against 36-node multi-lane architectures and 1,000-node stress graphs to guarantee identical handling of complex distributed topologies.
 2. **Dense Cyclic Graphs:**
@@ -195,7 +195,7 @@ Headless Chrome browser automation was executed via Puppeteer against the live r
   - API Endpoints: `translate(1310px, ...)`
   - MySQL Database: `translate(1625px, 364px)`
 - **Result:** `CurdJavaDemoApplication` is positioned directly in column 0 of the Services lane, right beneath `StudentController`, instead of being pushed to the bottom of the canvas.
-- **Screenshot Path:** [`reports/screenshots/curd_java_demo_semantic_lanes.png`](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/reports/screenshots/curd_java_demo_semantic_lanes.png)
+- **Screenshot Path:** [`reports/screenshots/curd_java_demo_semantic_lanes.png`](screenshots/curd_java_demo_semantic_lanes.png)
 
 ### 2. Online Boutique Repository (`microservices-demo-main.zip`)
 - **Rendered Nodes:** 14 nodes (all Services).
@@ -205,7 +205,7 @@ Headless Chrome browser automation was executed via Puppeteer against the live r
   - `frontend`: `translate(325px, 0px)`
   - Core backend services (`cartservice`, `recommendationservice`, etc.): `translate(650px, ...)` and `translate(975px, ...)`
 - **Result:** `AdServiceClient` is positioned neatly in column 0 of the Services lane directly below `loadgenerator`, completely eliminating the distant satellite gap.
-- **Screenshot Path:** [`reports/screenshots/online_boutique_semantic_lanes.png`](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/reports/screenshots/online_boutique_semantic_lanes.png)
+- **Screenshot Path:** [`reports/screenshots/online_boutique_semantic_lanes.png`](screenshots/online_boutique_semantic_lanes.png)
 
 ---
 

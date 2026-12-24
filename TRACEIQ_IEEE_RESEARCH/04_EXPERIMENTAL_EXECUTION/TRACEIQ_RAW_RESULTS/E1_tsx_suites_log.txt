@@ -1,0 +1,77 @@
+=== SUITE: scripts/test-cross-engine-parity.ts | EXIT=0 | MS=28206 ===
+│ 6       │ 'Sim_OrderA_ExtAndCycle'                       │ 'PASS' │ 'VALID'                             │ '15.4/15.4'   │ '3/3' │ 0          │
+│ 7       │ 'Sim_OrderB_CycleThenExt'                      │ 'PASS' │ 'VALID'                             │ '15.4/15.4'   │ '3/3' │ 0          │
+│ 8       │ 'Sim_NonCommutative_ValidOrder'                │ 'PASS' │ 'VALID'                             │ '1.1/1.1'     │ '2/2' │ 0          │
+│ 9       │ 'Sim_NonCommutative_ReversedInvalid'           │ 'PASS' │ 'validation_error/validation_error' │ 'N/A'         │ 0     │ 0          │
+│ 10      │ 'Sim_Invalid_RemovedEarlierTarget'             │ 'PASS' │ 'validation_error/validation_error' │ 'N/A'         │ 0     │ 0          │
+└─────────┴────────────────────────────────────────────────┴────────┴─────────────────────────────────────┴───────────────┴───────┴────────────┘
+=== SUITE: scripts/test-phase6-metrics.ts | EXIT=0 | MS=10130 ===
+[PASS] Parallel Case B (duplicate same-type records on same pair): E_dir=1, E_undir=1 (depRels=2)
+[PASS] Boundary A (V=16, E_dir=1 -> 2/16=0.125): TS/PY avgTotal=0.13/0.13, avgDeg=0.13/0.13, avgOut=0.06/0.06
+[PASS] Boundary B (V=8, E_dir=1 -> 1/8=0.125): TS/PY avgOut=0.13/0.13, avgTotal=0.25/0.25
+[PASS] Objective4DecisionEngine metric explanations verified.
+
+ALL PHASE 6 COMPLEXITY & DEGREE TERMINOLOGY TESTS PASSED!
+=== SUITE: scripts/test-phase5-simulation.ts | EXIT=0 | MS=2226 ===
+[PASS] 6. Intermediate snapshot isolation & deterministic ID repeatability
+[PASS] 7. Exact Decimal ROUND_HALF_UP boundaries verified
+[PASS] 8. Canonical risk vs caller-breakage exposure separation & trajectory match verified
+[PASS] 9. Dimension interactions & order-dependent intermediate trajectories verified
+
+ALL 9/9 PHASE 5 TYPESCRIPT SIMULATION SUITES PASSED!
+=== SUITE: scripts/test-phase2-unified-risk.ts | EXIT=0 | MS=3256 ===
+│ 2       │ 'startupsense'       │ 59.4          │ 25            │ 'MEDIUM' │ 'COMPLETE' │ '100%'       │ 3.57     │ 2.27        │ 9.5   │ 0      │ 5.84              │ 3.83              │ 0              │ 24.1            │ 25.9            │ 0.9       │
+└─────────┴──────────────────────┴───────────────┴───────────────┴──────────┴────────────┴──────────────┴──────────┴─────────────┴───────┴────────┴───────────────────┴───────────────────┴────────────────┴─────────────────┴─────────────────┴───────────┘
+Baseline Repo Risk Ordering (High -> Low): microservices-demo > startupsense > CurdJavaDemo
+Maximum single-dimension +/-20% weight perturbation drift: +/-2.10 pts
+
+[PASS] ALL PHASE 2 UNIFIED RISK ENGINE VALIDATION & SENSITIVITY CHECKS PASSED.
+=== SUITE: scripts/test-phase2-springboot.ts | EXIT=0 | MS=4055 ===
+[PASS] SB-08: Malformed & incomplete Java / Spring Boot files handled without crash or fabricated edges (0ms) — Resiliently parsed with 1 entities, 0 rels, 0 crashes
+[PASS] SB-09: Full IR integration via codebaseAnalyzer & real CurdJavaDemo.zip Spring Boot repo (94ms) — Synthetic IR + CurdJavaDemo.zip (13 entities, 18 rels, framework=Spring Boot) verified
+
+===================================================================
+PHASE 2 SPRING BOOT TEST SUMMARY: 9/9 PASSED, 0 FAILED
+===================================================================
+=== SUITE: scripts/test-phase3-execution-flow.ts | EXIT=0 | MS=2815 ===
+[PASS] EF-13: Real CurdJavaDemo.zip Spring Boot end-to-end trace (49ms) — CurdJavaDemo POST /api/student/create traced through Controller->Service->Repo->MySQL (100% evidence)
+[PASS] EF-14: Graph visual overlay styling & Blueprint inferred fallback (2ms) — Graph overlay dims unrelated nodes and distinguishes static_flow vs async_flow
+
+===================================================================
+PHASE 3 EXECUTION FLOW TEST SUMMARY: 13/13 PASSED, 0 FAILED
+===================================================================
+=== SUITE: scripts/test-phase7-csharp.ts | EXIT=0 | MS=9533 ===
+[PASS] CS-20/21/22: Line evidence, comment/string immunity, nested classes & multiline signatures (1ms) — Nested Order.AuditEntry, multiline CreateOrder, line citations & 0 comment/string false positives
+[PASS] CS-23/24: Execution-flow reconstruction (Controller->Service->Repo->DbContext & async branch) (26ms) — POST /api/orders traced 10 steps + async consumer branch (10C/0I/0U)
+[PASS] CS-25/26: End-to-end ZIP pipeline, .csproj/.sln/.slnx parsing, Risk & Phase 6 Report integration (177ms) — ZIP entities=46, rels=45, risk=27.2/100, report languages=[C#]
+[PASS] CS-BROWSER: Live browser C# ZIP upload -> Graph, Execution Path, Decision Center & Phase 6 Report (5406ms) — Live browser uploaded C# ZIP, rendered OrdersController/OrderService graph & Report Section 2 C# profile with 0 errors
+
+SUMMARY: 10 passed, 0 failed
+=== SUITE: scripts/test-phase8-go.ts | EXIT=0 | MS=9310 ===
+[PASS] GO-23..25: Goroutines, buffered channels, select, WaitGroup & context cancellation (0ms) — Buffered channel PUBLISHES/SUBSCRIBES + select/WaitGroup/context cancellation verified
+[PASS] GO-26..28: Execution flow (Controller->Service->Repo->DB + async goroutine/channel) & trap immunity (13ms) — POST /api/v1/orders traced 7 steps + async goroutine worker branch (7C/0I/0U)
+[PASS] GO-29: Mixed-language (Go + Java Spring Boot) preserves both language graphs cleanly (144ms) — Polyglot Go+Java preserved (Go + Java, 31 entities)
+[PASS] GO-30/31: Live browser Go ZIP upload -> Graph, Execution Path, Decision Center & Phase 6 Report (5080ms) — Live browser uploaded Go ZIP (risk=32.5/100), rendered OrderHandler/OrderServiceImpl graph & Report Section 2 Go profile with 0 errors
+
+SUMMARY: 10 passed, 0 failed
+=== SUITE: scripts/test-phase8-celery.ts | EXIT=0 | MS=3699 ===
+[PASS] B-20: Two .apply_async() calls on one line preserve separate explicit queues
+[PASS] B-21: Same-line send_task()+.delay() and .delay()+send_task() both extract all expected relationships
+[PASS] B-22: Multiple same-line send_task() calls extract all distinct queues & deduplicate identical edges
+[PASS] B-23: Same-line strings/escaped quotes/comments ignored while both executable dispatches extract cleanly
+
+>>> ALL PHASE 8 WORKSTREAM B CELERY TESTS PASSED <<<
+=== SUITE: scripts/test-phase8-java-overloads.ts | EXIT=0 | MS=3365 ===
+[PASS] A-21: Two String arguments resolve String... in Phase 3 with HIGH confidence
+[PASS] A-22: Fixed-arity process(String) preferred in Phase 1 over varargs process(String...)
+[PASS] A-23: Zero-argument varargs selects String... over Object... (Phase 3, HIGH) & marks String... vs Integer... AMBIGUOUS (LOW)
+[PASS] A-24: Array supertypes (Object/Cloneable/Serializable), reference covariance, & primitive-array invariance verified
+
+>>> ALL 24/24 PHASE 8 WORKSTREAM A JAVA OVERLOAD TESTS PASSED <<<
+=== SUITE: scripts/evaluate_accuracy.ts | EXIT=0 | MS=1726 ===
+===================================================================
+NEGATIVE SUITE SUMMARY: 8/8 PASSED
+ALL NEGATIVE TESTS PASSED: true
+===================================================================
+
+Results successfully saved to: C:\Users\prana\AppData\Local\Temp\traceiq-live-runtime\reports\reconstruction-accuracy-results.json

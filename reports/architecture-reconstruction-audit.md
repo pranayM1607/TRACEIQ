@@ -2,7 +2,7 @@
 
 **Project**: TraceIQ — Software Architecture Analysis & Reconstruction Pipeline  
 **Execution Timestamp**: 2026-09-29T11:00:00+05:30  
-**Target Repository**: `C:\Users\prana\Desktop\final year project\TRACEIQ`  
+**Target Repository**: `C:\Users\<username>\TRACEIQ`  
 **Test Archive Directory**: `testing files` (11 active zip archives)  
 **Authoritative Pipeline**: Single Canonical Architecture Model (`ArchitectureModel`) feeding Architecture Graph, Inventory, Dependencies, Risk, Impact, Evidence, Snapshots, Compare/Diff, Change Simulator, Decision Center, and Assistant.
 

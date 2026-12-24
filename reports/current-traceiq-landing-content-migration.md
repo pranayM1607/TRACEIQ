@@ -87,11 +87,11 @@ $$\text{Repository} \longrightarrow \text{Reconstruction} \longrightarrow \text{
 
 ## 7. User/Account Elements & Dependencies Removed
 
-- Removed interface `LandingUser`, function `getUser`, function `setUser`, function `logout`, and key `USER_KEY` from [`src/services/landingSession.ts`](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/src/services/landingSession.ts).
-- Cleaned [`src/components/landing/LandingPage.tsx`](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/src/components/landing/LandingPage.tsx) to only manage `theme` and `scrollY`.
-- Cleaned [`src/components/landing/HomeHeader.tsx`](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/src/components/landing/HomeHeader.tsx) to provide direct Theme Toggle and "Open Workspace" controls.
-- Removed all "account" mentions in [`src/components/landing/HomeContact.tsx`](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/src/components/landing/HomeContact.tsx).
-- Removed all "database" persistence references in [`src/components/landing/HomePolicyModal.tsx`](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/src/components/landing/HomePolicyModal.tsx).
+- Removed interface `LandingUser`, function `getUser`, function `setUser`, function `logout`, and key `USER_KEY` from [`src/services/landingSession.ts`](../src/services/landingSession.ts).
+- Cleaned [`src/components/landing/LandingPage.tsx`](../src/components/landing/LandingPage.tsx) to only manage `theme` and `scrollY`.
+- Cleaned [`src/components/landing/HomeHeader.tsx`](../src/components/landing/HomeHeader.tsx) to provide direct Theme Toggle and "Open Workspace" controls.
+- Removed all "account" mentions in [`src/components/landing/HomeContact.tsx`](../src/components/landing/HomeContact.tsx).
+- Removed all "database" persistence references in [`src/components/landing/HomePolicyModal.tsx`](../src/components/landing/HomePolicyModal.tsx).
 
 ---
 
@@ -113,7 +113,7 @@ $$\text{Repository} \longrightarrow \text{Reconstruction} \longrightarrow \text{
 
 ## 10. Automated Test Results
 
-The test suite [`scripts/test_current_traceiq_landing_content.ts`](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/scripts/test_current_traceiq_landing_content.ts) ran 17 automated tests against the live application:
+The test suite [`scripts/test_current_traceiq_landing_content.ts`](../scripts/test_current_traceiq_landing_content.ts) ran 17 automated tests against the live application:
 
 ```json
 {
@@ -145,7 +145,7 @@ The test suite [`scripts/test_current_traceiq_landing_content.ts`](file:///c:/Us
 | **LANDING-POLICY-MODAL** | Privacy Policy modal opens and closes cleanly | **PASS** | Modal opened with local confidentiality terms and closed cleanly |
 | **LANDING-FAQ-MODAL** | FAQ modal displays accurate TraceIQ reconstruction information | **PASS** | FAQ modal displays accurate reconstruction and simulation explanations |
 
-Additionally, the scroll & navigation regression suite ([`scripts/verify_scroll_and_nav_fixes.ts`](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/scripts/verify_scroll_and_nav_fixes.ts)) achieved **20/20 PASS**.
+Additionally, the scroll & navigation regression suite ([`scripts/verify_scroll_and_nav_fixes.ts`](../scripts/verify_scroll_and_nav_fixes.ts)) achieved **20/20 PASS**.
 
 ---
 
@@ -177,9 +177,9 @@ Additionally, the scroll & navigation regression suite ([`scripts/verify_scroll_
 ## 12. Visual Evidence
 
 - **Updated Full Landing Page**:
-  [`current_traceiq_landing_full.png`](file:///C:/Users/prana/.gemini/antigravity/brain/4c9022f2-fd9a-4c1a-a145-36900b84d7b8/current_traceiq_landing_full.png)
+  [`current_traceiq_landing_full.png`](current_traceiq_landing_full.png)
 - **Updated Hero Section**:
-  [`current_traceiq_landing_hero.png`](file:///C:/Users/prana/.gemini/antigravity/brain/4c9022f2-fd9a-4c1a-a145-36900b84d7b8/current_traceiq_landing_hero.png)
+  [`current_traceiq_landing_hero.png`](current_traceiq_landing_hero.png)
 
 ---
 

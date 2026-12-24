@@ -1,0 +1,528 @@
+{
+  "repository": "Test2-main",
+  "elapsedMs": 179.44,
+  "inventory": {
+    "totalFiles": 69,
+    "totalLines": 8152,
+    "languages": {
+      "Markdown": 3,
+      "Python": 34,
+      "JSON": 7,
+      "HTML": 1,
+      "JavaScript": 2,
+      "CSS": 2,
+      "TypeScript (React)": 5,
+      "TypeScript": 2
+    },
+    "frameworks": [
+      "React",
+      "FastAPI",
+      "Google Gemini",
+      "LangChain",
+      "Express"
+    ]
+  },
+  "extractedCounts": {
+    "entities": 48,
+    "rawRelationships": 94,
+    "uniquePairs": 94,
+    "unresolved": 0
+  },
+  "gtCounts": {
+    "components": 25,
+    "relationships": 24
+  },
+  "entityMetrics": {
+    "tp": 21,
+    "fp": 27,
+    "fn": 4,
+    "precision": 0.4375,
+    "recall": 0.84,
+    "f1": 0.5753
+  },
+  "pairMetrics": {
+    "tp": 13,
+    "fp": 81,
+    "fn": 11,
+    "precision": 0.1383,
+    "recall": 0.5417,
+    "f1": 0.2203
+  },
+  "typedMetrics": {
+    "tp": 12,
+    "fp": 82,
+    "fn": 12,
+    "precision": 0.1277,
+    "recall": 0.5,
+    "f1": 0.2034
+  },
+  "directionAccuracy": 1,
+  "typeAccuracy": 0.9231,
+  "dirBreakdown": {
+    "dirFwd": 13,
+    "dirRev": 0,
+    "dirMiss": 11
+  },
+  "typeBreakdown": {
+    "typeHit": 12,
+    "typeMiss": 1
+  },
+  "matchLog": [
+    {
+      "gtId": "frontend",
+      "gtName": "Frontend (React)",
+      "extId": "frontend",
+      "rule": "ID_OR_NAME"
+    },
+    {
+      "gtId": "api-ts",
+      "gtName": "Frontend API Client (api.ts)",
+      "extId": "api-service",
+      "rule": "EXACT_SOURCE_FILE"
+    },
+    {
+      "gtId": "app-main",
+      "gtName": "FastAPI Main App",
+      "extId": "main-service",
+      "rule": "EXACT_SOURCE_FILE"
+    },
+    {
+      "gtId": "api-get-health",
+      "gtName": "GET /health",
+      "extId": "api-get-health",
+      "rule": "ID_OR_NAME"
+    },
+    {
+      "gtId": "api-post-plan",
+      "gtName": "POST /plan",
+      "extId": "api-post-plan",
+      "rule": "ID_OR_NAME"
+    },
+    {
+      "gtId": "api-post-chat-init",
+      "gtName": "POST /chat/init",
+      "extId": "api-post-chat-init",
+      "rule": "ID_OR_NAME"
+    },
+    {
+      "gtId": "api-post-chat-query",
+      "gtName": "POST /chat/query",
+      "extId": "api-post-chat-query",
+      "rule": "ID_OR_NAME"
+    },
+    {
+      "gtId": "travel-planner-graph",
+      "gtName": "TravelPlannerGraph (app/graph.py)",
+      "extId": "graph-service",
+      "rule": "EXACT_SOURCE_FILE"
+    },
+    {
+      "gtId": "rag-service",
+      "gtName": "RAG Service (app/rag_service.py)",
+      "extId": "rag-service",
+      "rule": "ID_OR_NAME"
+    },
+    {
+      "gtId": "orchestrator-agent",
+      "gtName": "OrchestratorAgent",
+      "extId": "orchestrator-service",
+      "rule": "EXACT_SOURCE_FILE"
+    },
+    {
+      "gtId": "flight-agent",
+      "gtName": "FlightSearchAgent",
+      "extId": "flight_agent",
+      "rule": "ID_OR_NAME"
+    },
+    {
+      "gtId": "hotel-agent",
+      "gtName": "HotelSearchAgent",
+      "extId": "hotel_agent",
+      "rule": "ID_OR_NAME"
+    },
+    {
+      "gtId": "itinerary-agent",
+      "gtName": "ItineraryAgent",
+      "extId": "itinerary_agent",
+      "rule": "ID_OR_NAME"
+    },
+    {
+      "gtId": "research-agent",
+      "gtName": "ResearchAgent",
+      "extId": "research_agent",
+      "rule": "ID_OR_NAME"
+    },
+    {
+      "gtId": "weather-agent",
+      "gtName": "WeatherAgent",
+      "extId": "weather_agent",
+      "rule": "ID_OR_NAME"
+    },
+    {
+      "gtId": "gemini-service",
+      "gtName": "Gemini LLM Service (app/services/gemini.py)",
+      "extId": "gemini-service",
+      "rule": "ID_OR_NAME"
+    },
+    {
+      "gtId": "flight-api-service",
+      "gtName": "FlightApiService",
+      "extId": "flight_api-service",
+      "rule": "ID_OR_NAME"
+    },
+    {
+      "gtId": "airport-service",
+      "gtName": "AirportService",
+      "extId": "airport-service",
+      "rule": "ID_OR_NAME"
+    },
+    {
+      "gtId": "hotel-api-service",
+      "gtName": "HotelApiService",
+      "extId": "hotel_api-service",
+      "rule": "ID_OR_NAME"
+    },
+    {
+      "gtId": "tavily-service",
+      "gtName": "TavilyService",
+      "extId": "tavily-service",
+      "rule": "ID_OR_NAME"
+    },
+    {
+      "gtId": "openweather-service",
+      "gtName": "OpenWeatherService",
+      "extId": "openweather-service",
+      "rule": "ID_OR_NAME"
+    },
+    {
+      "gtId": "openweather-ext",
+      "gtName": "OpenWeatherMap API",
+      "extId": null,
+      "rule": "MISSED"
+    },
+    {
+      "gtId": "tavily-ext",
+      "gtName": "Tavily API",
+      "extId": null,
+      "rule": "MISSED"
+    },
+    {
+      "gtId": "gemini-ext",
+      "gtName": "Google Gemini API",
+      "extId": null,
+      "rule": "MISSED"
+    },
+    {
+      "gtId": "groq-ext",
+      "gtName": "Groq API",
+      "extId": null,
+      "rule": "MISSED"
+    }
+  ],
+  "relDetails": [
+    {
+      "gt": "app-main -[EXPOSES]-> api-get-health",
+      "ext": "main-service -[EXPOSES]-> api-get-health",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "gt": "app-main -[EXPOSES]-> api-post-plan",
+      "ext": "main-service -[EXPOSES]-> api-post-plan",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "gt": "app-main -[EXPOSES]-> api-post-chat-init",
+      "ext": "main-service -[EXPOSES]-> api-post-chat-init",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "gt": "app-main -[EXPOSES]-> api-post-chat-query",
+      "ext": "main-service -[EXPOSES]-> api-post-chat-query",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "gt": "app-main -[IMPORTS]-> travel-planner-graph",
+      "ext": "main-service -[CALLS]-> graph-service",
+      "status": "PAIR_ONLY_TYPE_MISMATCH"
+    },
+    {
+      "gt": "app-main -[IMPORTS]-> rag-service",
+      "status": "MISSED_EDGE"
+    },
+    {
+      "gt": "travel-planner-graph -[CALLS]-> orchestrator-agent",
+      "ext": "graph-service -[CALLS]-> orchestrator-service",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "gt": "travel-planner-graph -[CALLS]-> flight-agent",
+      "status": "MISSED_EDGE"
+    },
+    {
+      "gt": "travel-planner-graph -[CALLS]-> hotel-agent",
+      "status": "MISSED_EDGE"
+    },
+    {
+      "gt": "travel-planner-graph -[CALLS]-> itinerary-agent",
+      "status": "MISSED_EDGE"
+    },
+    {
+      "gt": "travel-planner-graph -[CALLS]-> research-agent",
+      "status": "MISSED_EDGE"
+    },
+    {
+      "gt": "travel-planner-graph -[CALLS]-> weather-agent",
+      "status": "MISSED_EDGE"
+    },
+    {
+      "gt": "orchestrator-agent -[CALLS]-> gemini-service",
+      "ext": "orchestrator-service -[CALLS]-> gemini-service",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "gt": "itinerary-agent -[CALLS]-> gemini-service",
+      "ext": "itinerary_agent -[CALLS]-> gemini-service",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "gt": "flight-agent -[CALLS]-> airport-service",
+      "ext": "flight_agent -[CALLS]-> airport-service",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "gt": "flight-agent -[CALLS]-> flight-api-service",
+      "ext": "flight_agent -[CALLS]-> flight_api-service",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "gt": "hotel-agent -[CALLS]-> hotel-api-service",
+      "ext": "hotel_agent -[CALLS]-> hotel_api-service",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "gt": "research-agent -[CALLS]-> tavily-service",
+      "ext": "research_agent -[CALLS]-> tavily-service",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "gt": "weather-agent -[CALLS]-> openweather-service",
+      "ext": "weather_agent -[CALLS]-> openweather-service",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "gt": "gemini-service -[CALLS]-> gemini-ext",
+      "status": "ENDPOINT_UNMATCHED"
+    },
+    {
+      "gt": "gemini-service -[CALLS]-> groq-ext",
+      "status": "ENDPOINT_UNMATCHED"
+    },
+    {
+      "gt": "tavily-service -[CALLS]-> tavily-ext",
+      "status": "ENDPOINT_UNMATCHED"
+    },
+    {
+      "gt": "openweather-service -[CALLS]-> openweather-ext",
+      "status": "ENDPOINT_UNMATCHED"
+    },
+    {
+      "gt": "rag-service -[CALLS]-> groq-ext",
+      "status": "ENDPOINT_UNMATCHED"
+    }
+  ],
+  "unmatchedExtractedEntities": [
+    {
+      "id": "__init__-service",
+      "name": "Init Service",
+      "type": "Service",
+      "category": "RUNTIME_SERVICE",
+      "file": "app/__init__.py"
+    },
+    {
+      "id": "flight_agent-service",
+      "name": "Flight Agent Service",
+      "type": "Service",
+      "category": "RUNTIME_SERVICE",
+      "file": "app/agents/flight_agent.py"
+    },
+    {
+      "id": "hotel_agent-service",
+      "name": "Hotel Agent Service",
+      "type": "Service",
+      "category": "RUNTIME_SERVICE",
+      "file": "app/agents/hotel_agent.py"
+    },
+    {
+      "id": "itinerary_agent-service",
+      "name": "Itinerary Agent Service",
+      "type": "Service",
+      "category": "RUNTIME_SERVICE",
+      "file": "app/agents/itinerary_agent.py"
+    },
+    {
+      "id": "research_agent-service",
+      "name": "Research Agent Service",
+      "type": "Service",
+      "category": "RUNTIME_SERVICE",
+      "file": "app/agents/research_agent.py"
+    },
+    {
+      "id": "weather_agent-service",
+      "name": "Weather Agent Service",
+      "type": "Service",
+      "category": "RUNTIME_SERVICE",
+      "file": "app/agents/weather_agent.py"
+    },
+    {
+      "id": "config-service",
+      "name": "Config Service",
+      "type": "Service",
+      "category": "RUNTIME_SERVICE",
+      "file": "app/config.py"
+    },
+    {
+      "id": "models-service",
+      "name": "Models Service",
+      "type": "Service",
+      "category": "RUNTIME_SERVICE",
+      "file": "app/models.py"
+    },
+    {
+      "id": "rag_service-service",
+      "name": "Rag Service",
+      "type": "Service",
+      "category": "RUNTIME_SERVICE",
+      "file": "app/rag_service.py"
+    },
+    {
+      "id": "state-service",
+      "name": "State Service",
+      "type": "Service",
+      "category": "RUNTIME_SERVICE",
+      "file": "app/state.py"
+    },
+    {
+      "id": "cli-service",
+      "name": "Cli Service",
+      "type": "Service",
+      "category": "RUNTIME_SERVICE",
+      "file": "cli.py"
+    },
+    {
+      "id": "list_models-service",
+      "name": "List Models Service",
+      "type": "Service",
+      "category": "RUNTIME_SERVICE",
+      "file": "list_models.py"
+    },
+    {
+      "id": "postcss-config-service",
+      "name": "Postcss Config Service",
+      "type": "Service",
+      "category": "RUNTIME_SERVICE",
+      "file": "frontend/postcss.config.js"
+    },
+    {
+      "id": "app-service",
+      "name": "App",
+      "type": "Module",
+      "category": "UI_COMPONENT",
+      "file": "frontend/src/App.tsx"
+    },
+    {
+      "id": "hero-service",
+      "name": "Hero",
+      "type": "Module",
+      "category": "UI_COMPONENT",
+      "file": "frontend/src/components/Hero.tsx"
+    },
+    {
+      "id": "login-service",
+      "name": "Login",
+      "type": "Module",
+      "category": "UI_COMPONENT",
+      "file": "frontend/src/components/Login.tsx"
+    },
+    {
+      "id": "results-service",
+      "name": "Results",
+      "type": "Module",
+      "category": "UI_COMPONENT",
+      "file": "frontend/src/components/Results.tsx"
+    },
+    {
+      "id": "tailwind-config-service",
+      "name": "Tailwind Config Service",
+      "type": "Service",
+      "category": "RUNTIME_SERVICE",
+      "file": "frontend/tailwind.config.js"
+    },
+    {
+      "id": "vite-config-service",
+      "name": "Vite Config Service",
+      "type": "Module",
+      "category": "SOURCE_MODULE",
+      "file": "frontend/vite.config.ts"
+    },
+    {
+      "id": "flight-api",
+      "name": "SerpAPI / Google Flights API",
+      "type": "External System",
+      "category": "EXTERNAL_SYSTEM",
+      "file": "app/agents/flight_agent.py"
+    },
+    {
+      "id": "hotel-api",
+      "name": "SerpAPI / Google Hotels API",
+      "type": "External System",
+      "category": "EXTERNAL_SYSTEM",
+      "file": "app/agents/hotel_agent.py"
+    },
+    {
+      "id": "google-gemini-api",
+      "name": "Google Gemini Generative AI API",
+      "type": "External System",
+      "category": "EXTERNAL_SYSTEM"
+    },
+    {
+      "id": "multi-agent-orchestrator",
+      "name": "Multi-Agent Orchestrator",
+      "type": "Service",
+      "category": "RUNTIME_SERVICE",
+      "file": "app/agents/orchestrator.py"
+    },
+    {
+      "id": "tavily-api",
+      "name": "Tavily Search API",
+      "type": "External System",
+      "category": "EXTERNAL_SYSTEM",
+      "file": "app/agents/research_agent.py"
+    },
+    {
+      "id": "openweather-api",
+      "name": "OpenWeather API",
+      "type": "External System",
+      "category": "EXTERNAL_SYSTEM",
+      "file": "app/agents/weather_agent.py"
+    },
+    {
+      "id": "backend-api",
+      "name": "FastAPI Backend Service",
+      "type": "Service",
+      "category": "RUNTIME_SERVICE",
+      "file": "app/main.py"
+    },
+    {
+      "id": "chroma-vector-store",
+      "name": "ChromaDB Vector Store",
+      "type": "Database",
+      "category": "DATASTORE",
+      "file": "app/rag_service.py"
+    }
+  ],
+  "riskSummary": {
+    "score": 48.6,
+    "level": "MEDIUM",
+    "status": "COMPLETE"
+  }
+}

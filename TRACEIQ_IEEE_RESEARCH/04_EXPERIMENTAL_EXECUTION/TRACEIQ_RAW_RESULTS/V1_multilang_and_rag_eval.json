@@ -1,0 +1,2484 @@
+{
+  "sourceFirstHeldOut": {
+    "reviewerStatus": "SINGLE_REVIEWER_SOURCE_FIRST (Dual-annotator Cohen kappa PENDING_EXTERNAL_HUMAN_ANNOTATION)",
+    "cohensKappaDualReviewerAgreement": "PENDING_EXTERNAL_HUMAN_ANNOTATION",
+    "repositories": [
+      {
+        "repository": "Test2-main",
+        "language": "Python (polyglot FastAPI+React)",
+        "framework": "FastAPI + LangGraph + React",
+        "independenceStatus": "SOURCE_FIRST_SINGLE_REVIEWER",
+        "counts": {
+          "gtComponents": 25,
+          "gtRelationships": 24,
+          "extractedEntities": 48,
+          "rawRelationships": 94,
+          "uniquePairs": 94,
+          "unresolvedSymbols": 0
+        },
+        "entityMetrics": {
+          "tp": 21,
+          "fp": 27,
+          "fn": 4,
+          "precision": 0.4375,
+          "recall": 0.84,
+          "f1": 0.5753
+        },
+        "pairMetrics": {
+          "tp": 13,
+          "fp": 81,
+          "fn": 11,
+          "precision": 0.1383,
+          "recall": 0.5417,
+          "f1": 0.2203
+        },
+        "typedMetrics": {
+          "tp": 12,
+          "fp": 82,
+          "fn": 12,
+          "precision": 0.1277,
+          "recall": 0.5,
+          "f1": 0.2034
+        },
+        "directionAccuracy": 1,
+        "typeAccuracy": 0.9231,
+        "componentClassificationAccuracy": 0.9524,
+        "sourceEvidenceCorrectness": {
+          "totalRels": 94,
+          "withFile": 94,
+          "fileExistsInArchiveCount": 94,
+          "fileExistsRate": 1,
+          "positiveLineCount": 94,
+          "positiveLineRate": 1
+        },
+        "extractedEntitySample": [
+          {
+            "id": "frontend",
+            "name": "Frontend",
+            "type": "Application",
+            "cat": "RUNTIME_SERVICE"
+          },
+          {
+            "id": "__init__-service",
+            "name": "Init Service",
+            "type": "Service",
+            "cat": "RUNTIME_SERVICE",
+            "file": "app/__init__.py"
+          },
+          {
+            "id": "flight_agent-service",
+            "name": "Flight Agent Service",
+            "type": "Service",
+            "cat": "RUNTIME_SERVICE",
+            "file": "app/agents/flight_agent.py"
+          },
+          {
+            "id": "hotel_agent-service",
+            "name": "Hotel Agent Service",
+            "type": "Service",
+            "cat": "RUNTIME_SERVICE",
+            "file": "app/agents/hotel_agent.py"
+          },
+          {
+            "id": "itinerary_agent-service",
+            "name": "Itinerary Agent Service",
+            "type": "Service",
+            "cat": "RUNTIME_SERVICE",
+            "file": "app/agents/itinerary_agent.py"
+          },
+          {
+            "id": "orchestrator-service",
+            "name": "Orchestrator Service",
+            "type": "Service",
+            "cat": "RUNTIME_SERVICE",
+            "file": "app/agents/orchestrator.py"
+          },
+          {
+            "id": "research_agent-service",
+            "name": "Research Agent Service",
+            "type": "Service",
+            "cat": "RUNTIME_SERVICE",
+            "file": "app/agents/research_agent.py"
+          },
+          {
+            "id": "weather_agent-service",
+            "name": "Weather Agent Service",
+            "type": "Service",
+            "cat": "RUNTIME_SERVICE",
+            "file": "app/agents/weather_agent.py"
+          },
+          {
+            "id": "config-service",
+            "name": "Config Service",
+            "type": "Service",
+            "cat": "RUNTIME_SERVICE",
+            "file": "app/config.py"
+          },
+          {
+            "id": "graph-service",
+            "name": "Graph Service",
+            "type": "Service",
+            "cat": "RUNTIME_SERVICE",
+            "file": "app/graph.py"
+          },
+          {
+            "id": "main-service",
+            "name": "Main Service",
+            "type": "Service",
+            "cat": "RUNTIME_SERVICE",
+            "file": "app/main.py"
+          },
+          {
+            "id": "api-get-health",
+            "name": "GET /health",
+            "type": "API",
+            "cat": "API_ENDPOINT",
+            "file": "app/main.py"
+          },
+          {
+            "id": "api-post-plan",
+            "name": "POST /plan",
+            "type": "API",
+            "cat": "API_ENDPOINT",
+            "file": "app/main.py"
+          },
+          {
+            "id": "api-post-chat-init",
+            "name": "POST /chat/init",
+            "type": "API",
+            "cat": "API_ENDPOINT",
+            "file": "app/main.py"
+          },
+          {
+            "id": "api-post-chat-query",
+            "name": "POST /chat/query",
+            "type": "API",
+            "cat": "API_ENDPOINT",
+            "file": "app/main.py"
+          },
+          {
+            "id": "models-service",
+            "name": "Models Service",
+            "type": "Service",
+            "cat": "RUNTIME_SERVICE",
+            "file": "app/models.py"
+          },
+          {
+            "id": "rag_service-service",
+            "name": "Rag Service",
+            "type": "Service",
+            "cat": "RUNTIME_SERVICE",
+            "file": "app/rag_service.py"
+          },
+          {
+            "id": "airport-service",
+            "name": "Airport Service",
+            "type": "Service",
+            "cat": "RUNTIME_SERVICE",
+            "file": "app/services/airport.py"
+          },
+          {
+            "id": "flight_api-service",
+            "name": "Flight Api Service",
+            "type": "Service",
+            "cat": "RUNTIME_SERVICE",
+            "file": "app/services/flight_api.py"
+          },
+          {
+            "id": "gemini-service",
+            "name": "Gemini Service",
+            "type": "Service",
+            "cat": "RUNTIME_SERVICE",
+            "file": "app/services/gemini.py"
+          },
+          {
+            "id": "hotel_api-service",
+            "name": "Hotel Api Service",
+            "type": "Service",
+            "cat": "RUNTIME_SERVICE",
+            "file": "app/services/hotel_api.py"
+          },
+          {
+            "id": "openweather-service",
+            "name": "Openweather Service",
+            "type": "Service",
+            "cat": "RUNTIME_SERVICE",
+            "file": "app/services/openweather.py"
+          },
+          {
+            "id": "tavily-service",
+            "name": "Tavily Service",
+            "type": "Service",
+            "cat": "RUNTIME_SERVICE",
+            "file": "app/services/tavily.py"
+          },
+          {
+            "id": "state-service",
+            "name": "State Service",
+            "type": "Service",
+            "cat": "RUNTIME_SERVICE",
+            "file": "app/state.py"
+          },
+          {
+            "id": "cli-service",
+            "name": "Cli Service",
+            "type": "Service",
+            "cat": "RUNTIME_SERVICE",
+            "file": "cli.py"
+          },
+          {
+            "id": "list_models-service",
+            "name": "List Models Service",
+            "type": "Service",
+            "cat": "RUNTIME_SERVICE",
+            "file": "list_models.py"
+          },
+          {
+            "id": "postcss-config-service",
+            "name": "Postcss Config Service",
+            "type": "Service",
+            "cat": "RUNTIME_SERVICE",
+            "file": "frontend/postcss.config.js"
+          },
+          {
+            "id": "app-service",
+            "name": "App",
+            "type": "Module",
+            "cat": "UI_COMPONENT",
+            "file": "frontend/src/App.tsx"
+          },
+          {
+            "id": "api-service",
+            "name": "Api Service",
+            "type": "Module",
+            "cat": "SOURCE_MODULE",
+            "file": "frontend/src/api.ts"
+          },
+          {
+            "id": "hero-service",
+            "name": "Hero",
+            "type": "Module",
+            "cat": "UI_COMPONENT",
+            "file": "frontend/src/components/Hero.tsx"
+          },
+          {
+            "id": "login-service",
+            "name": "Login",
+            "type": "Module",
+            "cat": "UI_COMPONENT",
+            "file": "frontend/src/components/Login.tsx"
+          },
+          {
+            "id": "results-service",
+            "name": "Results",
+            "type": "Module",
+            "cat": "UI_COMPONENT",
+            "file": "frontend/src/components/Results.tsx"
+          },
+          {
+            "id": "tailwind-config-service",
+            "name": "Tailwind Config Service",
+            "type": "Service",
+            "cat": "RUNTIME_SERVICE",
+            "file": "frontend/tailwind.config.js"
+          },
+          {
+            "id": "vite-config-service",
+            "name": "Vite Config Service",
+            "type": "Module",
+            "cat": "SOURCE_MODULE",
+            "file": "frontend/vite.config.ts"
+          },
+          {
+            "id": "flight_agent",
+            "name": "Flight Agent",
+            "type": "Service",
+            "cat": "RUNTIME_SERVICE"
+          },
+          {
+            "id": "flight-api",
+            "name": "SerpAPI / Google Flights API",
+            "type": "External System",
+            "cat": "EXTERNAL_SYSTEM"
+          },
+          {
+            "id": "hotel_agent",
+            "name": "Hotel Agent",
+            "type": "Service",
+            "cat": "RUNTIME_SERVICE"
+          },
+          {
+            "id": "hotel-api",
+            "name": "SerpAPI / Google Hotels API",
+            "type": "External System",
+            "cat": "EXTERNAL_SYSTEM"
+          },
+          {
+            "id": "itinerary_agent",
+            "name": "Itinerary Agent",
+            "type": "Service",
+            "cat": "RUNTIME_SERVICE"
+          },
+          {
+            "id": "google-gemini-api",
+            "name": "Google Gemini Generative AI API",
+            "type": "External System",
+            "cat": "EXTERNAL_SYSTEM"
+          },
+          {
+            "id": "multi-agent-orchestrator",
+            "name": "Multi-Agent Orchestrator",
+            "type": "Service",
+            "cat": "RUNTIME_SERVICE"
+          },
+          {
+            "id": "research_agent",
+            "name": "Research Agent",
+            "type": "Service",
+            "cat": "RUNTIME_SERVICE"
+          },
+          {
+            "id": "tavily-api",
+            "name": "Tavily Search API",
+            "type": "External System",
+            "cat": "EXTERNAL_SYSTEM"
+          },
+          {
+            "id": "weather_agent",
+            "name": "Weather Agent",
+            "type": "Service",
+            "cat": "RUNTIME_SERVICE"
+          },
+          {
+            "id": "openweather-api",
+            "name": "OpenWeather API",
+            "type": "External System",
+            "cat": "EXTERNAL_SYSTEM"
+          },
+          {
+            "id": "backend-api",
+            "name": "FastAPI Backend Service",
+            "type": "Service",
+            "cat": "RUNTIME_SERVICE"
+          },
+          {
+            "id": "rag-service",
+            "name": "RAG Service",
+            "type": "Service",
+            "cat": "RUNTIME_SERVICE"
+          },
+          {
+            "id": "chroma-vector-store",
+            "name": "ChromaDB Vector Store",
+            "type": "Database",
+            "cat": "DATASTORE"
+          }
+        ],
+        "extractedRelsSample": [
+          {
+            "source": "main-service",
+            "target": "api-get-health",
+            "type": "EXPOSES",
+            "file": "app/main.py",
+            "line": 39
+          },
+          {
+            "source": "main-service",
+            "target": "api-post-plan",
+            "type": "EXPOSES",
+            "file": "app/main.py",
+            "line": 52
+          },
+          {
+            "source": "main-service",
+            "target": "api-post-chat-init",
+            "type": "EXPOSES",
+            "file": "app/main.py",
+            "line": 68
+          },
+          {
+            "source": "main-service",
+            "target": "api-post-chat-query",
+            "type": "EXPOSES",
+            "file": "app/main.py",
+            "line": 77
+          },
+          {
+            "source": "flight_agent-service",
+            "target": "models-service",
+            "type": "CALLS",
+            "file": "app/agents/flight_agent.py",
+            "line": 3
+          },
+          {
+            "source": "flight_agent-service",
+            "target": "airport-service",
+            "type": "CALLS",
+            "file": "app/agents/flight_agent.py",
+            "line": 4
+          },
+          {
+            "source": "flight_agent-service",
+            "target": "flight_api-service",
+            "type": "CALLS",
+            "file": "app/agents/flight_agent.py",
+            "line": 5
+          },
+          {
+            "source": "hotel_agent-service",
+            "target": "models-service",
+            "type": "CALLS",
+            "file": "app/agents/hotel_agent.py",
+            "line": 3
+          },
+          {
+            "source": "hotel_agent-service",
+            "target": "hotel_api-service",
+            "type": "CALLS",
+            "file": "app/agents/hotel_agent.py",
+            "line": 4
+          },
+          {
+            "source": "itinerary_agent-service",
+            "target": "models-service",
+            "type": "CALLS",
+            "file": "app/agents/itinerary_agent.py",
+            "line": 3
+          },
+          {
+            "source": "itinerary_agent-service",
+            "target": "gemini-service",
+            "type": "CALLS",
+            "file": "app/agents/itinerary_agent.py",
+            "line": 4
+          },
+          {
+            "source": "orchestrator-service",
+            "target": "models-service",
+            "type": "CALLS",
+            "file": "app/agents/orchestrator.py",
+            "line": 4
+          },
+          {
+            "source": "orchestrator-service",
+            "target": "gemini-service",
+            "type": "CALLS",
+            "file": "app/agents/orchestrator.py",
+            "line": 5
+          },
+          {
+            "source": "research_agent-service",
+            "target": "models-service",
+            "type": "CALLS",
+            "file": "app/agents/research_agent.py",
+            "line": 1
+          },
+          {
+            "source": "research_agent-service",
+            "target": "tavily-service",
+            "type": "CALLS",
+            "file": "app/agents/research_agent.py",
+            "line": 2
+          },
+          {
+            "source": "weather_agent-service",
+            "target": "models-service",
+            "type": "CALLS",
+            "file": "app/agents/weather_agent.py",
+            "line": 1
+          },
+          {
+            "source": "weather_agent-service",
+            "target": "openweather-service",
+            "type": "CALLS",
+            "file": "app/agents/weather_agent.py",
+            "line": 2
+          },
+          {
+            "source": "graph-service",
+            "target": "flight_agent-service",
+            "type": "CALLS",
+            "file": "app/graph.py",
+            "line": 6
+          },
+          {
+            "source": "graph-service",
+            "target": "hotel_agent-service",
+            "type": "CALLS",
+            "file": "app/graph.py",
+            "line": 7
+          },
+          {
+            "source": "graph-service",
+            "target": "itinerary_agent-service",
+            "type": "CALLS",
+            "file": "app/graph.py",
+            "line": 8
+          },
+          {
+            "source": "graph-service",
+            "target": "orchestrator-service",
+            "type": "CALLS",
+            "file": "app/graph.py",
+            "line": 9
+          },
+          {
+            "source": "graph-service",
+            "target": "research_agent-service",
+            "type": "CALLS",
+            "file": "app/graph.py",
+            "line": 10
+          },
+          {
+            "source": "graph-service",
+            "target": "weather_agent-service",
+            "type": "CALLS",
+            "file": "app/graph.py",
+            "line": 11
+          },
+          {
+            "source": "graph-service",
+            "target": "models-service",
+            "type": "CALLS",
+            "file": "app/graph.py",
+            "line": 12
+          },
+          {
+            "source": "graph-service",
+            "target": "state-service",
+            "type": "CALLS",
+            "file": "app/graph.py",
+            "line": 13
+          },
+          {
+            "source": "main-service",
+            "target": "__init__-service",
+            "type": "CALLS",
+            "file": "app/main.py",
+            "line": 4
+          },
+          {
+            "source": "main-service",
+            "target": "config-service",
+            "type": "CALLS",
+            "file": "app/main.py",
+            "line": 5
+          },
+          {
+            "source": "main-service",
+            "target": "graph-service",
+            "type": "CALLS",
+            "file": "app/main.py",
+            "line": 6
+          },
+          {
+            "source": "main-service",
+            "target": "models-service",
+            "type": "CALLS",
+            "file": "app/main.py",
+            "line": 7
+          },
+          {
+            "source": "main-service",
+            "target": "rag_service-service",
+            "type": "CALLS",
+            "file": "app/main.py",
+            "line": 8
+          },
+          {
+            "source": "rag_service-service",
+            "target": "config-service",
+            "type": "CALLS",
+            "file": "app/rag_service.py",
+            "line": 11
+          },
+          {
+            "source": "airport-service",
+            "target": "config-service",
+            "type": "CALLS",
+            "file": "app/services/airport.py",
+            "line": 10
+          },
+          {
+            "source": "flight_api-service",
+            "target": "config-service",
+            "type": "CALLS",
+            "file": "app/services/flight_api.py",
+            "line": 3
+          },
+          {
+            "source": "gemini-service",
+            "target": "config-service",
+            "type": "CALLS",
+            "file": "app/services/gemini.py",
+            "line": 11
+          },
+          {
+            "source": "hotel_api-service",
+            "target": "config-service",
+            "type": "CALLS",
+            "file": "app/services/hotel_api.py",
+            "line": 3
+          },
+          {
+            "source": "openweather-service",
+            "target": "config-service",
+            "type": "CALLS",
+            "file": "app/services/openweather.py",
+            "line": 6
+          },
+          {
+            "source": "tavily-service",
+            "target": "config-service",
+            "type": "CALLS",
+            "file": "app/services/tavily.py",
+            "line": 3
+          },
+          {
+            "source": "state-service",
+            "target": "models-service",
+            "type": "CALLS",
+            "file": "app/state.py",
+            "line": 4
+          },
+          {
+            "source": "cli-service",
+            "target": "graph-service",
+            "type": "CALLS",
+            "file": "cli.py",
+            "line": 7
+          },
+          {
+            "source": "cli-service",
+            "target": "models-service",
+            "type": "CALLS",
+            "file": "cli.py",
+            "line": 8
+          },
+          {
+            "source": "list_models-service",
+            "target": "config-service",
+            "type": "CALLS",
+            "file": "list_models.py",
+            "line": 3
+          },
+          {
+            "source": "app-service",
+            "target": "api-service",
+            "type": "CALLS",
+            "file": "frontend/src/App.tsx",
+            "line": 5
+          },
+          {
+            "source": "app-service",
+            "target": "hero-service",
+            "type": "USES",
+            "file": "frontend/src/App.tsx",
+            "line": 129
+          },
+          {
+            "source": "app-service",
+            "target": "login-service",
+            "type": "USES",
+            "file": "frontend/src/App.tsx",
+            "line": 135
+          },
+          {
+            "source": "main-service",
+            "target": "app-service",
+            "type": "USES",
+            "file": "frontend/src/main.tsx",
+            "line": 8
+          },
+          {
+            "source": "flight_agent",
+            "target": "models-service",
+            "type": "CALLS",
+            "file": "app/agents/flight_agent.py",
+            "line": 3
+          },
+          {
+            "source": "flight_agent",
+            "target": "airport-service",
+            "type": "CALLS",
+            "file": "app/agents/flight_agent.py",
+            "line": 4
+          },
+          {
+            "source": "flight_agent",
+            "target": "flight-api",
+            "type": "CALLS",
+            "file": "app/agents/flight_agent.py",
+            "line": 5
+          },
+          {
+            "source": "flight_agent",
+            "target": "flight_api-service",
+            "type": "CALLS",
+            "file": "app/agents/flight_agent.py",
+            "line": 5
+          },
+          {
+            "source": "hotel_agent",
+            "target": "models-service",
+            "type": "CALLS",
+            "file": "app/agents/hotel_agent.py",
+            "line": 3
+          },
+          {
+            "source": "hotel_agent",
+            "target": "hotel-api",
+            "type": "CALLS",
+            "file": "app/agents/hotel_agent.py",
+            "line": 4
+          },
+          {
+            "source": "hotel_agent",
+            "target": "hotel_api-service",
+            "type": "CALLS",
+            "file": "app/agents/hotel_agent.py",
+            "line": 4
+          },
+          {
+            "source": "itinerary_agent",
+            "target": "models-service",
+            "type": "CALLS",
+            "file": "app/agents/itinerary_agent.py",
+            "line": 3
+          },
+          {
+            "source": "itinerary_agent",
+            "target": "gemini-service",
+            "type": "CALLS",
+            "file": "app/agents/itinerary_agent.py",
+            "line": 4
+          },
+          {
+            "source": "itinerary_agent",
+            "target": "google-gemini-api",
+            "type": "CALLS",
+            "file": "app/agents/itinerary_agent.py",
+            "line": 4
+          },
+          {
+            "source": "multi-agent-orchestrator",
+            "target": "models-service",
+            "type": "CALLS",
+            "file": "app/agents/orchestrator.py",
+            "line": 4
+          },
+          {
+            "source": "multi-agent-orchestrator",
+            "target": "gemini-service",
+            "type": "CALLS",
+            "file": "app/agents/orchestrator.py",
+            "line": 5
+          },
+          {
+            "source": "multi-agent-orchestrator",
+            "target": "google-gemini-api",
+            "type": "CALLS",
+            "file": "app/agents/orchestrator.py",
+            "line": 5
+          },
+          {
+            "source": "research_agent",
+            "target": "models-service",
+            "type": "CALLS",
+            "file": "app/agents/research_agent.py",
+            "line": 1
+          },
+          {
+            "source": "research_agent",
+            "target": "tavily-api",
+            "type": "CALLS",
+            "file": "app/agents/research_agent.py",
+            "line": 2
+          }
+        ],
+        "matchLog": [
+          {
+            "gtId": "frontend",
+            "gtCat": "UI_COMPONENT",
+            "extId": "frontend",
+            "extCat": "RUNTIME_SERVICE",
+            "rule": "ID_NAME_OR_ALIAS",
+            "classCorrect": true
+          },
+          {
+            "gtId": "api-ts",
+            "gtCat": "RUNTIME_SERVICE",
+            "extId": "api-service",
+            "extCat": "SOURCE_MODULE",
+            "rule": "EXACT_SOURCE_FILE",
+            "classCorrect": false
+          },
+          {
+            "gtId": "app-main",
+            "gtCat": "RUNTIME_SERVICE",
+            "extId": "main-service",
+            "extCat": "RUNTIME_SERVICE",
+            "rule": "EXACT_SOURCE_FILE",
+            "classCorrect": true
+          },
+          {
+            "gtId": "api-get-health",
+            "gtCat": "API_ENDPOINT",
+            "extId": "api-get-health",
+            "extCat": "API_ENDPOINT",
+            "rule": "ID_NAME_OR_ALIAS",
+            "classCorrect": true
+          },
+          {
+            "gtId": "api-post-plan",
+            "gtCat": "API_ENDPOINT",
+            "extId": "api-post-plan",
+            "extCat": "API_ENDPOINT",
+            "rule": "ID_NAME_OR_ALIAS",
+            "classCorrect": true
+          },
+          {
+            "gtId": "api-post-chat-init",
+            "gtCat": "API_ENDPOINT",
+            "extId": "api-post-chat-init",
+            "extCat": "API_ENDPOINT",
+            "rule": "ID_NAME_OR_ALIAS",
+            "classCorrect": true
+          },
+          {
+            "gtId": "api-post-chat-query",
+            "gtCat": "API_ENDPOINT",
+            "extId": "api-post-chat-query",
+            "extCat": "API_ENDPOINT",
+            "rule": "ID_NAME_OR_ALIAS",
+            "classCorrect": true
+          },
+          {
+            "gtId": "travel-planner-graph",
+            "gtCat": "RUNTIME_SERVICE",
+            "extId": "graph-service",
+            "extCat": "RUNTIME_SERVICE",
+            "rule": "EXACT_SOURCE_FILE",
+            "classCorrect": true
+          },
+          {
+            "gtId": "rag-service",
+            "gtCat": "RUNTIME_SERVICE",
+            "extId": "rag-service",
+            "extCat": "RUNTIME_SERVICE",
+            "rule": "ID_NAME_OR_ALIAS",
+            "classCorrect": true
+          },
+          {
+            "gtId": "orchestrator-agent",
+            "gtCat": "RUNTIME_SERVICE",
+            "extId": "orchestrator-service",
+            "extCat": "RUNTIME_SERVICE",
+            "rule": "EXACT_SOURCE_FILE",
+            "classCorrect": true
+          },
+          {
+            "gtId": "flight-agent",
+            "gtCat": "RUNTIME_SERVICE",
+            "extId": "flight_agent",
+            "extCat": "RUNTIME_SERVICE",
+            "rule": "ID_NAME_OR_ALIAS",
+            "classCorrect": true
+          },
+          {
+            "gtId": "hotel-agent",
+            "gtCat": "RUNTIME_SERVICE",
+            "extId": "hotel_agent",
+            "extCat": "RUNTIME_SERVICE",
+            "rule": "ID_NAME_OR_ALIAS",
+            "classCorrect": true
+          },
+          {
+            "gtId": "itinerary-agent",
+            "gtCat": "RUNTIME_SERVICE",
+            "extId": "itinerary_agent",
+            "extCat": "RUNTIME_SERVICE",
+            "rule": "ID_NAME_OR_ALIAS",
+            "classCorrect": true
+          },
+          {
+            "gtId": "research-agent",
+            "gtCat": "RUNTIME_SERVICE",
+            "extId": "research_agent",
+            "extCat": "RUNTIME_SERVICE",
+            "rule": "ID_NAME_OR_ALIAS",
+            "classCorrect": true
+          },
+          {
+            "gtId": "weather-agent",
+            "gtCat": "RUNTIME_SERVICE",
+            "extId": "weather_agent",
+            "extCat": "RUNTIME_SERVICE",
+            "rule": "ID_NAME_OR_ALIAS",
+            "classCorrect": true
+          },
+          {
+            "gtId": "gemini-service",
+            "gtCat": "RUNTIME_SERVICE",
+            "extId": "gemini-service",
+            "extCat": "RUNTIME_SERVICE",
+            "rule": "ID_NAME_OR_ALIAS",
+            "classCorrect": true
+          },
+          {
+            "gtId": "flight-api-service",
+            "gtCat": "RUNTIME_SERVICE",
+            "extId": "flight_api-service",
+            "extCat": "RUNTIME_SERVICE",
+            "rule": "ID_NAME_OR_ALIAS",
+            "classCorrect": true
+          },
+          {
+            "gtId": "airport-service",
+            "gtCat": "RUNTIME_SERVICE",
+            "extId": "airport-service",
+            "extCat": "RUNTIME_SERVICE",
+            "rule": "ID_NAME_OR_ALIAS",
+            "classCorrect": true
+          },
+          {
+            "gtId": "hotel-api-service",
+            "gtCat": "RUNTIME_SERVICE",
+            "extId": "hotel_api-service",
+            "extCat": "RUNTIME_SERVICE",
+            "rule": "ID_NAME_OR_ALIAS",
+            "classCorrect": true
+          },
+          {
+            "gtId": "tavily-service",
+            "gtCat": "RUNTIME_SERVICE",
+            "extId": "tavily-service",
+            "extCat": "RUNTIME_SERVICE",
+            "rule": "ID_NAME_OR_ALIAS",
+            "classCorrect": true
+          },
+          {
+            "gtId": "openweather-service",
+            "gtCat": "RUNTIME_SERVICE",
+            "extId": "openweather-service",
+            "extCat": "RUNTIME_SERVICE",
+            "rule": "ID_NAME_OR_ALIAS",
+            "classCorrect": true
+          },
+          {
+            "gtId": "openweather-ext",
+            "gtCat": "EXTERNAL_SYSTEM",
+            "extId": null,
+            "extCat": null,
+            "rule": "MISSED",
+            "classCorrect": false
+          },
+          {
+            "gtId": "tavily-ext",
+            "gtCat": "EXTERNAL_SYSTEM",
+            "extId": null,
+            "extCat": null,
+            "rule": "MISSED",
+            "classCorrect": false
+          },
+          {
+            "gtId": "gemini-ext",
+            "gtCat": "EXTERNAL_SYSTEM",
+            "extId": null,
+            "extCat": null,
+            "rule": "MISSED",
+            "classCorrect": false
+          },
+          {
+            "gtId": "groq-ext",
+            "gtCat": "EXTERNAL_SYSTEM",
+            "extId": null,
+            "extCat": null,
+            "rule": "MISSED",
+            "classCorrect": false
+          }
+        ]
+      },
+      {
+        "repository": "RAG-Research-Assistant-main",
+        "language": "Python",
+        "framework": "Streamlit + LangChain + FAISS + Gemini",
+        "independenceStatus": "SOURCE_FIRST_SINGLE_REVIEWER",
+        "counts": {
+          "gtComponents": 3,
+          "gtRelationships": 2,
+          "extractedEntities": 4,
+          "rawRelationships": 2,
+          "uniquePairs": 2,
+          "unresolvedSymbols": 0
+        },
+        "entityMetrics": {
+          "tp": 3,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.75,
+          "recall": 1,
+          "f1": 0.8571
+        },
+        "pairMetrics": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "typedMetrics": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5
+        },
+        "directionAccuracy": 1,
+        "typeAccuracy": 0.5,
+        "componentClassificationAccuracy": 1,
+        "sourceEvidenceCorrectness": {
+          "totalRels": 2,
+          "withFile": 2,
+          "fileExistsInArchiveCount": 2,
+          "fileExistsRate": 1,
+          "positiveLineCount": 2,
+          "positiveLineRate": 1
+        },
+        "extractedEntitySample": [
+          {
+            "id": "streamlit-app",
+            "name": "Streamlit App",
+            "type": "Application",
+            "cat": "RUNTIME_SERVICE"
+          },
+          {
+            "id": "app-service",
+            "name": "App Service",
+            "type": "Service",
+            "cat": "RUNTIME_SERVICE",
+            "file": "app.py"
+          },
+          {
+            "id": "google-gemini-api",
+            "name": "Google Gemini Generative AI API",
+            "type": "External System",
+            "cat": "EXTERNAL_SYSTEM"
+          },
+          {
+            "id": "faiss-vector-store",
+            "name": "FAISS Vector Index",
+            "type": "Database",
+            "cat": "DATASTORE"
+          }
+        ],
+        "extractedRelsSample": [
+          {
+            "source": "streamlit-app",
+            "target": "google-gemini-api",
+            "type": "CALLS",
+            "file": "app.py",
+            "line": 7
+          },
+          {
+            "source": "streamlit-app",
+            "target": "faiss-vector-store",
+            "type": "QUERIES",
+            "file": "app.py",
+            "line": 11
+          }
+        ],
+        "matchLog": [
+          {
+            "gtId": "app-service",
+            "gtCat": "RUNTIME_SERVICE",
+            "extId": "streamlit-app",
+            "extCat": "RUNTIME_SERVICE",
+            "rule": "ID_NAME_OR_ALIAS",
+            "classCorrect": true
+          },
+          {
+            "gtId": "google-gemini-api",
+            "gtCat": "EXTERNAL_SYSTEM",
+            "extId": "google-gemini-api",
+            "extCat": "EXTERNAL_SYSTEM",
+            "rule": "ID_NAME_OR_ALIAS",
+            "classCorrect": true
+          },
+          {
+            "gtId": "faiss-vector-store",
+            "gtCat": "DATASTORE",
+            "extId": "faiss-vector-store",
+            "extCat": "DATASTORE",
+            "rule": "ID_NAME_OR_ALIAS",
+            "classCorrect": true
+          }
+        ]
+      },
+      {
+        "repository": "startupsense-main",
+        "language": "TypeScript",
+        "framework": "Express + Vite + React + Gemini SDK",
+        "independenceStatus": "SOURCE_FIRST_SINGLE_REVIEWER",
+        "counts": {
+          "gtComponents": 27,
+          "gtRelationships": 30,
+          "extractedEntities": 36,
+          "rawRelationships": 48,
+          "uniquePairs": 47,
+          "unresolvedSymbols": 0
+        },
+        "entityMetrics": {
+          "tp": 26,
+          "fp": 10,
+          "fn": 1,
+          "precision": 0.7222,
+          "recall": 0.963,
+          "f1": 0.8254
+        },
+        "pairMetrics": {
+          "tp": 20,
+          "fp": 27,
+          "fn": 10,
+          "precision": 0.4255,
+          "recall": 0.6667,
+          "f1": 0.5195
+        },
+        "typedMetrics": {
+          "tp": 9,
+          "fp": 39,
+          "fn": 21,
+          "precision": 0.1875,
+          "recall": 0.3,
+          "f1": 0.2308
+        },
+        "directionAccuracy": 1,
+        "typeAccuracy": 0.45,
+        "componentClassificationAccuracy": 0.8846,
+        "sourceEvidenceCorrectness": {
+          "totalRels": 48,
+          "withFile": 48,
+          "fileExistsInArchiveCount": 48,
+          "fileExistsRate": 1,
+          "positiveLineCount": 47,
+          "positiveLineRate": 0.9792
+        },
+        "extractedEntitySample": [
+          {
+            "id": "react-example",
+            "name": "React Example",
+            "type": "Application",
+            "cat": "RUNTIME_SERVICE"
+          },
+          {
+            "id": "google-gemini-api",
+            "name": "Google Gemini Generative AI API",
+            "type": "External System",
+            "cat": "EXTERNAL_SYSTEM"
+          },
+          {
+            "id": "server-service",
+            "name": "Server Service",
+            "type": "Service",
+            "cat": "RUNTIME_SERVICE",
+            "file": "server.ts"
+          },
+          {
+            "id": "api-get-api-health",
+            "name": "GET /api/health",
+            "type": "API",
+            "cat": "API_ENDPOINT",
+            "file": "server.ts"
+          },
+          {
+            "id": "api-get-api-reports",
+            "name": "GET /api/reports",
+            "type": "API",
+            "cat": "API_ENDPOINT",
+            "file": "server.ts"
+          },
+          {
+            "id": "api-get-api-reports-param-id",
+            "name": "GET /api/reports/:id",
+            "type": "API",
+            "cat": "API_ENDPOINT",
+            "file": "server.ts"
+          },
+          {
+            "id": "api-post-api-reports",
+            "name": "POST /api/reports",
+            "type": "API",
+            "cat": "API_ENDPOINT",
+            "file": "server.ts"
+          },
+          {
+            "id": "api-delete-api-reports-param-id",
+            "name": "DELETE /api/reports/:id",
+            "type": "API",
+            "cat": "API_ENDPOINT",
+            "file": "server.ts"
+          },
+          {
+            "id": "api-post-api-validate",
+            "name": "POST /api/validate",
+            "type": "API",
+            "cat": "API_ENDPOINT",
+            "file": "server.ts"
+          },
+          {
+            "id": "api-post-api-validate-start-0b19c",
+            "name": "POST /api/validate-start",
+            "type": "API",
+            "cat": "API_ENDPOINT",
+            "file": "server.ts"
+          },
+          {
+            "id": "api-get-api-validate-stream-efa99",
+            "name": "GET /api/validate-stream",
+            "type": "API",
+            "cat": "API_ENDPOINT",
+            "file": "server.ts"
+          },
+          {
+            "id": "api-post-api-chat-copilot-8b8fd",
+            "name": "POST /api/chat-copilot",
+            "type": "API",
+            "cat": "API_ENDPOINT",
+            "file": "server.ts"
+          },
+          {
+            "id": "api-get-seg",
+            "name": "GET /*",
+            "type": "API",
+            "cat": "API_ENDPOINT",
+            "file": "server.ts"
+          },
+          {
+            "id": "app-service",
+            "name": "App",
+            "type": "Module",
+            "cat": "UI_COMPONENT",
+            "file": "src/App.tsx"
+          },
+          {
+            "id": "apikeymodal-service",
+            "name": "ApiKeyModal",
+            "type": "Module",
+            "cat": "UI_COMPONENT",
+            "file": "src/components/ApiKeyModal.tsx"
+          },
+          {
+            "id": "comparisonview-service",
+            "name": "ComparisonView",
+            "type": "Module",
+            "cat": "UI_COMPONENT",
+            "file": "src/components/ComparisonView.tsx"
+          },
+          {
+            "id": "ideainputform-service",
+            "name": "IdeaInputForm",
+            "type": "Module",
+            "cat": "UI_COMPONENT",
+            "file": "src/components/IdeaInputForm.tsx"
+          },
+          {
+            "id": "navbar-service",
+            "name": "Navbar",
+            "type": "Module",
+            "cat": "UI_COMPONENT",
+            "file": "src/components/Navbar.tsx"
+          },
+          {
+            "id": "researchorchestratormodal-service",
+            "name": "ResearchOrchestratorModal",
+            "type": "Module",
+            "cat": "UI_COMPONENT",
+            "file": "src/components/ResearchOrchestratorModal.tsx"
+          },
+          {
+            "id": "savedreportsmodal-service",
+            "name": "SavedReportsModal",
+            "type": "Module",
+            "cat": "UI_COMPONENT",
+            "file": "src/components/SavedReportsModal.tsx"
+          },
+          {
+            "id": "validationreportview-service",
+            "name": "ValidationReportView",
+            "type": "Module",
+            "cat": "UI_COMPONENT",
+            "file": "src/components/ValidationReportView.tsx"
+          },
+          {
+            "id": "sampleideas-service",
+            "name": "SampleIdeas Service",
+            "type": "Module",
+            "cat": "SOURCE_MODULE",
+            "file": "src/data/sampleIdeas.ts"
+          },
+          {
+            "id": "exportutils-service",
+            "name": "ExportUtils Service",
+            "type": "Library",
+            "cat": "LIBRARY_GENERATED",
+            "file": "src/lib/exportUtils.ts"
+          },
+          {
+            "id": "main-service",
+            "name": "Main Service",
+            "type": "Service",
+            "cat": "RUNTIME_SERVICE",
+            "file": "src/main.tsx"
+          },
+          {
+            "id": "types-service",
+            "name": "Types Service",
+            "type": "Module",
+            "cat": "SOURCE_MODULE",
+            "file": "src/types.ts"
+          },
+          {
+            "id": "vite-config-service",
+            "name": "Vite Config Service",
+            "type": "Module",
+            "cat": "SOURCE_MODULE",
+            "file": "vite.config.ts"
+          },
+          {
+            "id": "server",
+            "name": "Server Backend",
+            "type": "Service",
+            "cat": "RUNTIME_SERVICE"
+          },
+          {
+            "id": "github-api",
+            "name": "GitHub REST API",
+            "type": "External System",
+            "cat": "EXTERNAL_SYSTEM"
+          },
+          {
+            "id": "reddit-api",
+            "name": "Reddit Search API",
+            "type": "External System",
+            "cat": "EXTERNAL_SYSTEM"
+          },
+          {
+            "id": "hackernews-api",
+            "name": "Hacker News API",
+            "type": "External System",
+            "cat": "EXTERNAL_SYSTEM"
+          },
+          {
+            "id": "reports-file-store",
+            "name": "Report Persistence Store",
+            "type": "Database",
+            "cat": "DATASTORE"
+          },
+          {
+            "id": "api-api-reports",
+            "name": "/api/reports",
+            "type": "API",
+            "cat": "API_ENDPOINT",
+            "file": "src/App.tsx"
+          },
+          {
+            "id": "api-api-validate-start",
+            "name": "/api/validate-start",
+            "type": "API",
+            "cat": "API_ENDPOINT",
+            "file": "src/App.tsx"
+          },
+          {
+            "id": "api-api-chat-copilot",
+            "name": "/api/chat-copilot",
+            "type": "API",
+            "cat": "API_ENDPOINT",
+            "file": "src/components/ValidationReportView.tsx"
+          },
+          {
+            "id": "mod-exportutils",
+            "name": "Exportutils",
+            "type": "Module",
+            "cat": "LIBRARY_GENERATED"
+          },
+          {
+            "id": "backend-api",
+            "name": "Src",
+            "type": "Service",
+            "cat": "SOURCE_MODULE"
+          }
+        ],
+        "extractedRelsSample": [
+          {
+            "source": "react-example",
+            "target": "google-gemini-api",
+            "type": "CALLS",
+            "file": "package.json"
+          },
+          {
+            "source": "server-service",
+            "target": "api-get-api-health",
+            "type": "EXPOSES",
+            "file": "server.ts",
+            "line": 545
+          },
+          {
+            "source": "server-service",
+            "target": "api-get-api-reports",
+            "type": "EXPOSES",
+            "file": "server.ts",
+            "line": 550
+          },
+          {
+            "source": "server-service",
+            "target": "api-get-api-reports-param-id",
+            "type": "EXPOSES",
+            "file": "server.ts",
+            "line": 554
+          },
+          {
+            "source": "server-service",
+            "target": "api-post-api-reports",
+            "type": "EXPOSES",
+            "file": "server.ts",
+            "line": 562
+          },
+          {
+            "source": "server-service",
+            "target": "api-delete-api-reports-param-id",
+            "type": "EXPOSES",
+            "file": "server.ts",
+            "line": 572
+          },
+          {
+            "source": "server-service",
+            "target": "api-post-api-validate",
+            "type": "EXPOSES",
+            "file": "server.ts",
+            "line": 583
+          },
+          {
+            "source": "server-service",
+            "target": "api-post-api-validate-start-0b19c",
+            "type": "EXPOSES",
+            "file": "server.ts",
+            "line": 1016
+          },
+          {
+            "source": "server-service",
+            "target": "api-get-api-validate-stream-efa99",
+            "type": "EXPOSES",
+            "file": "server.ts",
+            "line": 1031
+          },
+          {
+            "source": "server-service",
+            "target": "api-post-api-chat-copilot-8b8fd",
+            "type": "EXPOSES",
+            "file": "server.ts",
+            "line": 1485
+          },
+          {
+            "source": "server-service",
+            "target": "api-get-seg",
+            "type": "EXPOSES",
+            "file": "server.ts",
+            "line": 1543
+          },
+          {
+            "source": "app-service",
+            "target": "types-service",
+            "type": "CALLS",
+            "file": "src/App.tsx",
+            "line": 2
+          },
+          {
+            "source": "app-service",
+            "target": "navbar-service",
+            "type": "CALLS",
+            "file": "src/App.tsx",
+            "line": 3
+          },
+          {
+            "source": "app-service",
+            "target": "ideainputform-service",
+            "type": "CALLS",
+            "file": "src/App.tsx",
+            "line": 4
+          },
+          {
+            "source": "app-service",
+            "target": "researchorchestratormodal-service",
+            "type": "CALLS",
+            "file": "src/App.tsx",
+            "line": 5
+          },
+          {
+            "source": "app-service",
+            "target": "validationreportview-service",
+            "type": "CALLS",
+            "file": "src/App.tsx",
+            "line": 6
+          },
+          {
+            "source": "app-service",
+            "target": "savedreportsmodal-service",
+            "type": "CALLS",
+            "file": "src/App.tsx",
+            "line": 7
+          },
+          {
+            "source": "app-service",
+            "target": "comparisonview-service",
+            "type": "CALLS",
+            "file": "src/App.tsx",
+            "line": 8
+          },
+          {
+            "source": "app-service",
+            "target": "apikeymodal-service",
+            "type": "CALLS",
+            "file": "src/App.tsx",
+            "line": 9
+          },
+          {
+            "source": "app-service",
+            "target": "ideainputform-service",
+            "type": "USES",
+            "file": "src/App.tsx",
+            "line": 157
+          },
+          {
+            "source": "comparisonview-service",
+            "target": "types-service",
+            "type": "CALLS",
+            "file": "src/components/ComparisonView.tsx",
+            "line": 2
+          },
+          {
+            "source": "ideainputform-service",
+            "target": "types-service",
+            "type": "CALLS",
+            "file": "src/components/IdeaInputForm.tsx",
+            "line": 2
+          },
+          {
+            "source": "ideainputform-service",
+            "target": "sampleideas-service",
+            "type": "CALLS",
+            "file": "src/components/IdeaInputForm.tsx",
+            "line": 3
+          },
+          {
+            "source": "savedreportsmodal-service",
+            "target": "types-service",
+            "type": "CALLS",
+            "file": "src/components/SavedReportsModal.tsx",
+            "line": 2
+          },
+          {
+            "source": "validationreportview-service",
+            "target": "types-service",
+            "type": "CALLS",
+            "file": "src/components/ValidationReportView.tsx",
+            "line": 2
+          },
+          {
+            "source": "validationreportview-service",
+            "target": "exportutils-service",
+            "type": "CALLS",
+            "file": "src/components/ValidationReportView.tsx",
+            "line": 3
+          },
+          {
+            "source": "sampleideas-service",
+            "target": "types-service",
+            "type": "CALLS",
+            "file": "src/data/sampleIdeas.ts",
+            "line": 1
+          },
+          {
+            "source": "exportutils-service",
+            "target": "types-service",
+            "type": "CALLS",
+            "file": "src/lib/exportUtils.ts",
+            "line": 1
+          },
+          {
+            "source": "main-service",
+            "target": "app-service",
+            "type": "USES",
+            "file": "src/main.tsx",
+            "line": 8
+          },
+          {
+            "source": "server",
+            "target": "google-gemini-api",
+            "type": "CALLS",
+            "file": "server.ts",
+            "line": 1
+          },
+          {
+            "source": "server",
+            "target": "github-api",
+            "type": "CALLS",
+            "file": "server.ts",
+            "line": 14
+          },
+          {
+            "source": "server",
+            "target": "reddit-api",
+            "type": "CALLS",
+            "file": "server.ts",
+            "line": 39
+          },
+          {
+            "source": "server",
+            "target": "hackernews-api",
+            "type": "CALLS",
+            "file": "server.ts",
+            "line": 64
+          },
+          {
+            "source": "server",
+            "target": "reports-file-store",
+            "type": "WRITES",
+            "file": "server.ts",
+            "line": 197
+          },
+          {
+            "source": "server",
+            "target": "api-get-api-health",
+            "type": "EXPOSES",
+            "file": "server.ts",
+            "line": 545
+          },
+          {
+            "source": "server",
+            "target": "api-get-api-reports",
+            "type": "EXPOSES",
+            "file": "server.ts",
+            "line": 550
+          },
+          {
+            "source": "server",
+            "target": "api-get-api-reports-param-id",
+            "type": "EXPOSES",
+            "file": "server.ts",
+            "line": 554
+          },
+          {
+            "source": "server",
+            "target": "api-post-api-reports",
+            "type": "EXPOSES",
+            "file": "server.ts",
+            "line": 562
+          },
+          {
+            "source": "server",
+            "target": "api-delete-api-reports-param-id",
+            "type": "EXPOSES",
+            "file": "server.ts",
+            "line": 572
+          },
+          {
+            "source": "server",
+            "target": "api-post-api-validate",
+            "type": "EXPOSES",
+            "file": "server.ts",
+            "line": 583
+          },
+          {
+            "source": "server",
+            "target": "api-post-api-validate-start-0b19c",
+            "type": "EXPOSES",
+            "file": "server.ts",
+            "line": 1016
+          },
+          {
+            "source": "server",
+            "target": "api-get-api-validate-stream-efa99",
+            "type": "EXPOSES",
+            "file": "server.ts",
+            "line": 1031
+          },
+          {
+            "source": "server",
+            "target": "api-post-api-chat-copilot-8b8fd",
+            "type": "EXPOSES",
+            "file": "server.ts",
+            "line": 1485
+          },
+          {
+            "source": "react-example",
+            "target": "api-api-reports",
+            "type": "CALLS",
+            "file": "src/App.tsx",
+            "line": 36
+          },
+          {
+            "source": "react-example",
+            "target": "server",
+            "type": "CALLS",
+            "file": "src/App.tsx",
+            "line": 36
+          },
+          {
+            "source": "react-example",
+            "target": "api-api-validate-start",
+            "type": "CALLS",
+            "file": "src/App.tsx",
+            "line": 54
+          },
+          {
+            "source": "react-example",
+            "target": "api-api-chat-copilot",
+            "type": "CALLS",
+            "file": "src/components/ValidationReportView.tsx",
+            "line": 125
+          },
+          {
+            "source": "react-example",
+            "target": "reddit-api",
+            "type": "CALLS",
+            "file": "src/components/ValidationReportView.tsx",
+            "line": 506
+          }
+        ],
+        "matchLog": [
+          {
+            "gtId": "server-service",
+            "gtCat": "RUNTIME_SERVICE",
+            "extId": "server-service",
+            "extCat": "RUNTIME_SERVICE",
+            "rule": "ID_NAME_OR_ALIAS",
+            "classCorrect": true
+          },
+          {
+            "gtId": "main-service",
+            "gtCat": "UI_COMPONENT",
+            "extId": "main-service",
+            "extCat": "RUNTIME_SERVICE",
+            "rule": "ID_NAME_OR_ALIAS",
+            "classCorrect": true
+          },
+          {
+            "gtId": "app-service",
+            "gtCat": "UI_COMPONENT",
+            "extId": "app-service",
+            "extCat": "UI_COMPONENT",
+            "rule": "ID_NAME_OR_ALIAS",
+            "classCorrect": true
+          },
+          {
+            "gtId": "navbar-service",
+            "gtCat": "UI_COMPONENT",
+            "extId": "navbar-service",
+            "extCat": "UI_COMPONENT",
+            "rule": "ID_NAME_OR_ALIAS",
+            "classCorrect": true
+          },
+          {
+            "gtId": "ideainputform-service",
+            "gtCat": "UI_COMPONENT",
+            "extId": "ideainputform-service",
+            "extCat": "UI_COMPONENT",
+            "rule": "ID_NAME_OR_ALIAS",
+            "classCorrect": true
+          },
+          {
+            "gtId": "researchorchestratormodal-service",
+            "gtCat": "UI_COMPONENT",
+            "extId": "researchorchestratormodal-service",
+            "extCat": "UI_COMPONENT",
+            "rule": "ID_NAME_OR_ALIAS",
+            "classCorrect": true
+          },
+          {
+            "gtId": "validationreportview-service",
+            "gtCat": "UI_COMPONENT",
+            "extId": "validationreportview-service",
+            "extCat": "UI_COMPONENT",
+            "rule": "ID_NAME_OR_ALIAS",
+            "classCorrect": true
+          },
+          {
+            "gtId": "savedreportsmodal-service",
+            "gtCat": "UI_COMPONENT",
+            "extId": "savedreportsmodal-service",
+            "extCat": "UI_COMPONENT",
+            "rule": "ID_NAME_OR_ALIAS",
+            "classCorrect": true
+          },
+          {
+            "gtId": "comparisonview-service",
+            "gtCat": "UI_COMPONENT",
+            "extId": "comparisonview-service",
+            "extCat": "UI_COMPONENT",
+            "rule": "ID_NAME_OR_ALIAS",
+            "classCorrect": true
+          },
+          {
+            "gtId": "apikeymodal-service",
+            "gtCat": "UI_COMPONENT",
+            "extId": "apikeymodal-service",
+            "extCat": "UI_COMPONENT",
+            "rule": "ID_NAME_OR_ALIAS",
+            "classCorrect": true
+          },
+          {
+            "gtId": "sampleideas-service",
+            "gtCat": "RUNTIME_SERVICE",
+            "extId": "sampleideas-service",
+            "extCat": "SOURCE_MODULE",
+            "rule": "ID_NAME_OR_ALIAS",
+            "classCorrect": false
+          },
+          {
+            "gtId": "exportutils-service",
+            "gtCat": "RUNTIME_SERVICE",
+            "extId": "exportutils-service",
+            "extCat": "LIBRARY_GENERATED",
+            "rule": "ID_NAME_OR_ALIAS",
+            "classCorrect": false
+          },
+          {
+            "gtId": "types-service",
+            "gtCat": "RUNTIME_SERVICE",
+            "extId": "types-service",
+            "extCat": "SOURCE_MODULE",
+            "rule": "ID_NAME_OR_ALIAS",
+            "classCorrect": false
+          },
+          {
+            "gtId": "api-get-api-health",
+            "gtCat": "API_ENDPOINT",
+            "extId": "api-get-api-health",
+            "extCat": "API_ENDPOINT",
+            "rule": "ID_NAME_OR_ALIAS",
+            "classCorrect": true
+          },
+          {
+            "gtId": "api-get-api-reports",
+            "gtCat": "API_ENDPOINT",
+            "extId": "api-get-api-reports",
+            "extCat": "API_ENDPOINT",
+            "rule": "ID_NAME_OR_ALIAS",
+            "classCorrect": true
+          },
+          {
+            "gtId": "api-get-api-reports-param-id",
+            "gtCat": "API_ENDPOINT",
+            "extId": "api-get-api-reports-param-id",
+            "extCat": "API_ENDPOINT",
+            "rule": "ID_NAME_OR_ALIAS",
+            "classCorrect": true
+          },
+          {
+            "gtId": "api-post-api-reports",
+            "gtCat": "API_ENDPOINT",
+            "extId": "api-post-api-reports",
+            "extCat": "API_ENDPOINT",
+            "rule": "ID_NAME_OR_ALIAS",
+            "classCorrect": true
+          },
+          {
+            "gtId": "api-delete-api-reports-param-id",
+            "gtCat": "API_ENDPOINT",
+            "extId": "api-delete-api-reports-param-id",
+            "extCat": "API_ENDPOINT",
+            "rule": "ID_NAME_OR_ALIAS",
+            "classCorrect": true
+          },
+          {
+            "gtId": "api-post-api-validate",
+            "gtCat": "API_ENDPOINT",
+            "extId": "api-post-api-validate",
+            "extCat": "API_ENDPOINT",
+            "rule": "ID_NAME_OR_ALIAS",
+            "classCorrect": true
+          },
+          {
+            "gtId": "api-post-api-validate-start",
+            "gtCat": "API_ENDPOINT",
+            "extId": "api-post-api-validate-start-0b19c",
+            "extCat": "API_ENDPOINT",
+            "rule": "ID_NAME_OR_ALIAS",
+            "classCorrect": true
+          },
+          {
+            "gtId": "api-get-api-validate-stream",
+            "gtCat": "API_ENDPOINT",
+            "extId": "api-get-api-validate-stream-efa99",
+            "extCat": "API_ENDPOINT",
+            "rule": "ID_NAME_OR_ALIAS",
+            "classCorrect": true
+          },
+          {
+            "gtId": "api-post-api-chat-copilot",
+            "gtCat": "API_ENDPOINT",
+            "extId": "api-post-api-chat-copilot-8b8fd",
+            "extCat": "API_ENDPOINT",
+            "rule": "ID_NAME_OR_ALIAS",
+            "classCorrect": true
+          },
+          {
+            "gtId": "google-gemini-api",
+            "gtCat": "EXTERNAL_SYSTEM",
+            "extId": "google-gemini-api",
+            "extCat": "EXTERNAL_SYSTEM",
+            "rule": "ID_NAME_OR_ALIAS",
+            "classCorrect": true
+          },
+          {
+            "gtId": "github-api",
+            "gtCat": "EXTERNAL_SYSTEM",
+            "extId": "github-api",
+            "extCat": "EXTERNAL_SYSTEM",
+            "rule": "ID_NAME_OR_ALIAS",
+            "classCorrect": true
+          },
+          {
+            "gtId": "reddit-api",
+            "gtCat": "EXTERNAL_SYSTEM",
+            "extId": "reddit-api",
+            "extCat": "EXTERNAL_SYSTEM",
+            "rule": "ID_NAME_OR_ALIAS",
+            "classCorrect": true
+          },
+          {
+            "gtId": "hackernews-api",
+            "gtCat": "EXTERNAL_SYSTEM",
+            "extId": "hackernews-api",
+            "extCat": "EXTERNAL_SYSTEM",
+            "rule": "ID_NAME_OR_ALIAS",
+            "classCorrect": true
+          },
+          {
+            "gtId": "google-suggest-api",
+            "gtCat": "EXTERNAL_SYSTEM",
+            "extId": null,
+            "extCat": null,
+            "rule": "MISSED",
+            "classCorrect": false
+          }
+        ]
+      }
+    ],
+    "macroAverage": {
+      "entityPrecision": 0.6366,
+      "entityRecall": 0.9343,
+      "entityF1": 0.7526,
+      "pairPrecision": 0.5213,
+      "pairRecall": 0.7361,
+      "pairF1": 0.5799,
+      "typedPrecision": 0.2717,
+      "typedRecall": 0.4333,
+      "typedF1": 0.3114,
+      "componentClassificationAccuracy": 0.9457
+    },
+    "microAverage": {
+      "entity": {
+        "tp": 50,
+        "fp": 38,
+        "fn": 5,
+        "precision": 0.5682,
+        "recall": 0.9091,
+        "f1": 0.6993
+      },
+      "pair": {
+        "tp": 35,
+        "fp": 108,
+        "fn": 21,
+        "precision": 0.2448,
+        "recall": 0.625,
+        "f1": 0.3518
+      },
+      "typed": {
+        "tp": 22,
+        "fp": 122,
+        "fn": 34,
+        "precision": 0.1528,
+        "recall": 0.3929,
+        "f1": 0.22
+      }
+    }
+  },
+  "legacyInternalBenchmarks_NOT_INDEPENDENT": [
+    {
+      "repository": "CurdJavaDemo",
+      "archive": "CurdJavaDemo.zip",
+      "granularityTier": "CLASS_AND_ROUTE",
+      "strictEntityMatching": {
+        "tp": 13,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "aliasAwareEntityMatching": {
+        "tp": 13,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "granularityBreakdown": {
+        "groundTruthGranularityTier": "CLASS_AND_ROUTE",
+        "extractedTotal": 13,
+        "byCategory": {
+          "RUNTIME_SERVICE": 4,
+          "DATASTORE": 1,
+          "DATA_MODEL_DTO": 1,
+          "API_ENDPOINT": 7
+        },
+        "matchedStrictCount": 13,
+        "matchedAliasAwareCount": 13,
+        "unmatchedTotal": 0,
+        "unmatchedByCategory": {},
+        "fineGrainedExtrasCount": 0,
+        "residualUngroundedCount": 0,
+        "residualUngroundedIds": [],
+        "notes": "Ground truth includes controller/service/repository/entity/application classes, datastore, and 7 Spring MVC REST endpoints; extra AST relationships arise from Phase 1.2 separation of USES/REFERENCES_TYPE from CALLS."
+      },
+      "relationshipPairEvaluation": {
+        "strict": {
+          "tp": 11,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.8462,
+          "recall": 1,
+          "f1": 0.9167
+        },
+        "aliasAware": {
+          "tp": 11,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.8462,
+          "recall": 1,
+          "f1": 0.9167
+        },
+        "uniqueExtractedPairsCount": 13,
+        "rawExtractedRelationshipsCount": 18,
+        "groundTruthPairsCount": 11,
+        "aliasAwareExtrasTouchingFineGrainedEntitiesCount": 0,
+        "aliasAwareCoarseCorePairPrecision": 0.8462
+      },
+      "exactTypedRelationshipEvaluation": {
+        "strict": {
+          "tp": 11,
+          "fp": 7,
+          "fn": 0,
+          "precision": 0.6111,
+          "recall": 1,
+          "f1": 0.7586
+        },
+        "aliasAware": {
+          "tp": 11,
+          "fp": 7,
+          "fn": 0,
+          "precision": 0.6111,
+          "recall": 1,
+          "f1": 0.7586
+        },
+        "uniqueExtractedTypedTriplesCount": 18,
+        "groundTruthTypedTriplesCount": 11
+      },
+      "directionEvaluation": {
+        "forwardMatched": 11,
+        "reversedOnlyMatched": 0,
+        "evaluablePairs": 11,
+        "directionAccuracy": 1,
+        "unmatchedMissingBoth": 0
+      },
+      "typeEvaluation": {
+        "matchedForwardPairs": 11,
+        "exactTypeMatched": 11,
+        "typeMismatchCount": 0,
+        "typeAccuracy": 1,
+        "mismatches": []
+      },
+      "evidenceLocalization": {
+        "totalExtractedRelationships": 18,
+        "withSourceEvidence": 18,
+        "fileExistsInArchiveCount": 18,
+        "fileExistsInArchiveRate": 1,
+        "positiveSourceLineCount": 18,
+        "manifestOrDatasetWithoutLineCount": 0,
+        "sourceCodeMissingLineCount": 0,
+        "nonEmptySnippetCount": 18,
+        "nonEmptyMethodCount": 18,
+        "groundTruthEvidenceReferenceAvailable": false,
+        "groundTruthEvidenceComparisonStatus": "UNAVAILABLE: evaluation/ground_truth/*.json contains no expected source file/line annotations; archive presence, non-empty snippet/method presence, and manifest/source line separation are reported honestly instead."
+      },
+      "confidenceCalibration": {
+        "measurable": false,
+        "status": "NOT_MEASURABLE_INSUFFICIENT_LABELED_OUTCOMES",
+        "observedDistribution": {
+          "HIGH": 18
+        },
+        "rationale": "Ground-truth benchmarks lack probability-calibrated truth outcomes and contain coarse entity omissions rather than labeled negative probabilities; ordinal confidence labels (HIGH/MEDIUM/LOW) cannot be interpreted as calibrated probabilities."
+      },
+      "details": {
+        "strictMissedGtEntities": [],
+        "aliasAwareMissedGtEntities": [],
+        "aliasMatchedEntities": [],
+        "aliasAwareMissedGtRelationships": [],
+        "aliasAwareExtraPairsSample": [
+          "studentrepo=>student",
+          "studentcontroller=>student"
+        ]
+      },
+      "durationMs": 62
+    },
+    {
+      "repository": "AI-Customer-Feedback-Analyzer",
+      "archive": "AI-Customer-Feedback-Analyzer-main.zip",
+      "granularityTier": "MODULE_AND_BOUNDARY",
+      "strictEntityMatching": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.75,
+        "recall": 1,
+        "f1": 0.8571
+      },
+      "aliasAwareEntityMatching": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.75,
+        "recall": 1,
+        "f1": 0.8571
+      },
+      "granularityBreakdown": {
+        "groundTruthGranularityTier": "MODULE_AND_BOUNDARY",
+        "extractedTotal": 4,
+        "byCategory": {
+          "RUNTIME_SERVICE": 2,
+          "EXTERNAL_SYSTEM": 1,
+          "DATASTORE": 1
+        },
+        "matchedStrictCount": 3,
+        "matchedAliasAwareCount": 3,
+        "unmatchedTotal": 1,
+        "unmatchedByCategory": {
+          "RUNTIME_SERVICE": 1
+        },
+        "fineGrainedExtrasCount": 0,
+        "residualUngroundedCount": 1,
+        "residualUngroundedIds": [
+          "app-service"
+        ],
+        "notes": "Ground truth lists 3 macro components (Streamlit App, Gemini API, CSV dataset). Analyzer also extracts app-service as a separate Python service node and classifies the Gemini SDK invocation as CALLS rather than CONNECTS_TO."
+      },
+      "relationshipPairEvaluation": {
+        "strict": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "aliasAware": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "uniqueExtractedPairsCount": 2,
+        "rawExtractedRelationshipsCount": 2,
+        "groundTruthPairsCount": 2,
+        "aliasAwareExtrasTouchingFineGrainedEntitiesCount": 0,
+        "aliasAwareCoarseCorePairPrecision": 1
+      },
+      "exactTypedRelationshipEvaluation": {
+        "strict": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5
+        },
+        "aliasAware": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5
+        },
+        "uniqueExtractedTypedTriplesCount": 2,
+        "groundTruthTypedTriplesCount": 2
+      },
+      "directionEvaluation": {
+        "forwardMatched": 2,
+        "reversedOnlyMatched": 0,
+        "evaluablePairs": 2,
+        "directionAccuracy": 1,
+        "unmatchedMissingBoth": 0
+      },
+      "typeEvaluation": {
+        "matchedForwardPairs": 2,
+        "exactTypeMatched": 1,
+        "typeMismatchCount": 1,
+        "typeAccuracy": 0.5,
+        "mismatches": [
+          {
+            "source": "streamlit-app",
+            "target": "google-gemini-api",
+            "expectedType": "CONNECTS_TO",
+            "extractedTypes": [
+              "CALLS"
+            ]
+          }
+        ]
+      },
+      "evidenceLocalization": {
+        "totalExtractedRelationships": 2,
+        "withSourceEvidence": 2,
+        "fileExistsInArchiveCount": 2,
+        "fileExistsInArchiveRate": 1,
+        "positiveSourceLineCount": 1,
+        "manifestOrDatasetWithoutLineCount": 1,
+        "sourceCodeMissingLineCount": 0,
+        "nonEmptySnippetCount": 2,
+        "nonEmptyMethodCount": 2,
+        "groundTruthEvidenceReferenceAvailable": false,
+        "groundTruthEvidenceComparisonStatus": "UNAVAILABLE: evaluation/ground_truth/*.json contains no expected source file/line annotations; archive presence, non-empty snippet/method presence, and manifest/source line separation are reported honestly instead."
+      },
+      "confidenceCalibration": {
+        "measurable": false,
+        "status": "NOT_MEASURABLE_INSUFFICIENT_LABELED_OUTCOMES",
+        "observedDistribution": {
+          "HIGH": 2
+        },
+        "rationale": "Ground-truth benchmarks lack probability-calibrated truth outcomes and contain coarse entity omissions rather than labeled negative probabilities; ordinal confidence labels (HIGH/MEDIUM/LOW) cannot be interpreted as calibrated probabilities."
+      },
+      "details": {
+        "strictMissedGtEntities": [],
+        "aliasAwareMissedGtEntities": [],
+        "aliasMatchedEntities": [],
+        "aliasAwareMissedGtRelationships": [],
+        "aliasAwareExtraPairsSample": []
+      },
+      "durationMs": 113
+    },
+    {
+      "repository": "nodejs_microservice",
+      "archive": "nodejs_microservice-master.zip",
+      "granularityTier": "MACRO_SERVICE_AND_INFRA",
+      "strictEntityMatching": {
+        "tp": 6,
+        "fp": 51,
+        "fn": 1,
+        "precision": 0.1053,
+        "recall": 0.8571,
+        "f1": 0.1875
+      },
+      "aliasAwareEntityMatching": {
+        "tp": 7,
+        "fp": 50,
+        "fn": 0,
+        "precision": 0.1228,
+        "recall": 1,
+        "f1": 0.2188
+      },
+      "granularityBreakdown": {
+        "groundTruthGranularityTier": "MACRO_SERVICE_AND_INFRA",
+        "extractedTotal": 57,
+        "byCategory": {
+          "RUNTIME_SERVICE": 31,
+          "DATASTORE": 1,
+          "API_ENDPOINT": 19,
+          "DATA_MODEL_DTO": 6
+        },
+        "matchedStrictCount": 6,
+        "matchedAliasAwareCount": 7,
+        "unmatchedTotal": 50,
+        "unmatchedByCategory": {
+          "RUNTIME_SERVICE": 25,
+          "API_ENDPOINT": 19,
+          "DATA_MODEL_DTO": 6
+        },
+        "fineGrainedExtrasCount": 50,
+        "residualUngroundedCount": 0,
+        "residualUngroundedIds": [],
+        "notes": "Ground truth contains only 7 coarse services/datastores/brokers (identifying nginx-proxy as \"proxy\"). Full AST extraction emits internal Express route endpoints, Mongoose schema models, and granular service/handler modules not enumerated in the coarse 7-node ground truth."
+      },
+      "relationshipPairEvaluation": {
+        "strict": {
+          "tp": 8,
+          "fp": 90,
+          "fn": 3,
+          "precision": 0.0816,
+          "recall": 0.7273,
+          "f1": 0.1468
+        },
+        "aliasAware": {
+          "tp": 11,
+          "fp": 87,
+          "fn": 0,
+          "precision": 0.1122,
+          "recall": 1,
+          "f1": 0.2018
+        },
+        "uniqueExtractedPairsCount": 98,
+        "rawExtractedRelationshipsCount": 104,
+        "groundTruthPairsCount": 11,
+        "aliasAwareExtrasTouchingFineGrainedEntitiesCount": 86,
+        "aliasAwareCoarseCorePairPrecision": 0.9167
+      },
+      "exactTypedRelationshipEvaluation": {
+        "strict": {
+          "tp": 8,
+          "fp": 96,
+          "fn": 3,
+          "precision": 0.0769,
+          "recall": 0.7273,
+          "f1": 0.1391
+        },
+        "aliasAware": {
+          "tp": 11,
+          "fp": 93,
+          "fn": 0,
+          "precision": 0.1058,
+          "recall": 1,
+          "f1": 0.1913
+        },
+        "uniqueExtractedTypedTriplesCount": 104,
+        "groundTruthTypedTriplesCount": 11
+      },
+      "directionEvaluation": {
+        "forwardMatched": 11,
+        "reversedOnlyMatched": 0,
+        "evaluablePairs": 11,
+        "directionAccuracy": 1,
+        "unmatchedMissingBoth": 0
+      },
+      "typeEvaluation": {
+        "matchedForwardPairs": 11,
+        "exactTypeMatched": 11,
+        "typeMismatchCount": 0,
+        "typeAccuracy": 1,
+        "mismatches": []
+      },
+      "evidenceLocalization": {
+        "totalExtractedRelationships": 104,
+        "withSourceEvidence": 104,
+        "fileExistsInArchiveCount": 104,
+        "fileExistsInArchiveRate": 1,
+        "positiveSourceLineCount": 98,
+        "manifestOrDatasetWithoutLineCount": 6,
+        "sourceCodeMissingLineCount": 0,
+        "nonEmptySnippetCount": 104,
+        "nonEmptyMethodCount": 104,
+        "groundTruthEvidenceReferenceAvailable": false,
+        "groundTruthEvidenceComparisonStatus": "UNAVAILABLE: evaluation/ground_truth/*.json contains no expected source file/line annotations; archive presence, non-empty snippet/method presence, and manifest/source line separation are reported honestly instead."
+      },
+      "confidenceCalibration": {
+        "measurable": false,
+        "status": "NOT_MEASURABLE_INSUFFICIENT_LABELED_OUTCOMES",
+        "observedDistribution": {
+          "HIGH": 104
+        },
+        "rationale": "Ground-truth benchmarks lack probability-calibrated truth outcomes and contain coarse entity omissions rather than labeled negative probabilities; ordinal confidence labels (HIGH/MEDIUM/LOW) cannot be interpreted as calibrated probabilities."
+      },
+      "details": {
+        "strictMissedGtEntities": [
+          "proxy"
+        ],
+        "aliasAwareMissedGtEntities": [],
+        "aliasMatchedEntities": [
+          {
+            "gtId": "proxy",
+            "extractedId": "nginx-proxy",
+            "rule": "DOCUMENTED_GROUND_TRUTH_ALIAS"
+          }
+        ],
+        "aliasAwareMissedGtRelationships": [],
+        "aliasAwareExtraPairsSample": [
+          "api-customer-service=>api-post-signup",
+          "api-customer-service=>api-post-login",
+          "api-customer-service=>api-post-address",
+          "api-customer-service=>api-get-profile",
+          "api-customer-service=>api-get-shoping-details-ac0c1",
+          "api-customer-service=>api-get-wishlist",
+          "api-customer-service=>api-get-whoami",
+          "products-service=>api-post-product-create",
+          "products-service=>api-get-category-param-type",
+          "products-service=>api-get-param-id",
+          "products-service=>api-post-ids",
+          "products-service=>api-put-wishlist",
+          "products-service=>api-delete-wishlist-param-id",
+          "products-service=>api-put-cart",
+          "products-service=>api-delete-cart-param-id",
+          "products-service=>api-get-whoami",
+          "products-service=>api-get-root",
+          "shopping-service=>api-post-order",
+          "shopping-service=>api-get-orders",
+          "shopping-service=>api-put-cart"
+        ]
+      },
+      "durationMs": 132
+    }
+  ],
+  "csharpAndGoStatus": {
+    "cohensKappaOrExternalGT": "NONE_AVAILABLE_FOR_REAL_CSHARP_OR_GO_REPOS",
+    "csharpInternalFixture": {
+      "fixture": "tests/fixtures/csharp/TraceIQCSharpDemo",
+      "status": "SYNTHETIC_INTERNAL_FIXTURE",
+      "filesScanned": 15,
+      "entitiesCount": 46,
+      "relationshipsCount": 45,
+      "relTypes": {
+        "USES": 14,
+        "CONNECTS_TO": 3,
+        "EXPOSES": 4,
+        "CALLS": 6,
+        "REFERENCES_TYPE": 8,
+        "IMPLEMENTS": 6,
+        "EXTENDS": 1,
+        "QUERIES": 1,
+        "SUBSCRIBES": 1,
+        "PUBLISHES": 1
+      }
+    },
+    "goInternalFixture": {
+      "fixture": "tests/fixtures/go/TraceIQGoDemo",
+      "status": "SYNTHETIC_INTERNAL_FIXTURE",
+      "filesScanned": 9,
+      "entitiesCount": 28,
+      "relationshipsCount": 27,
+      "relTypes": {
+        "IMPLEMENTS": 4,
+        "USES": 5,
+        "EXTENDS": 2,
+        "REFERENCES_TYPE": 1,
+        "QUERIES": 3,
+        "EXPOSES": 2,
+        "CONNECTS_TO": 2,
+        "CALLS": 4,
+        "PUBLISHES": 3,
+        "SUBSCRIBES": 1
+      }
+    },
+    "goKitRealOssStructuralCheck": {
+      "archive": "testing_files_2/kit-master.zip",
+      "status": "REAL_OSS_NO_GROUND_TRUTH_YET",
+      "totalFiles": 288,
+      "totalLines": 30252,
+      "entitiesCount": 257,
+      "relationshipsCount": 336,
+      "unresolvedCount": 0
+    }
+  }
+}

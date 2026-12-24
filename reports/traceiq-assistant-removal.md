@@ -2,7 +2,7 @@
 
 **Date:** October 4, 2026  
 **Project:** TraceIQ — Architecture Intelligence Platform  
-**Target Directory:** `C:\Users\prana\Desktop\final year project\TRACEIQ`  
+**Target Directory:** `C:\Users\<username>\TRACEIQ`  
 **Task:** Feature Removal — Complete elimination of TraceIQ Assistant without affecting existing platform functionality  
 
 ---

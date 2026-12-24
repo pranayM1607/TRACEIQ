@@ -1,0 +1,225 @@
+{
+  "baselineComparisons": [
+    {
+      "system": "BridgeAndArtifactTrap",
+      "nodes": 10,
+      "rawRelationships": 10,
+      "traceiqDepEdges": 6,
+      "ablatedRawEdges": 10,
+      "traceiqRiskScore": 24.3,
+      "ablatedRiskScore": 33,
+      "traceiqOpSpofs": [
+        "bridge",
+        "core"
+      ],
+      "traceiqSuppressedNonOpCritical": [
+        "dto"
+      ],
+      "baselineB1_InDegreeGe2": [
+        "dto"
+      ],
+      "baselineB2_PageRankHigh": [
+        "db",
+        "dto"
+      ],
+      "ablationA1_UnfilteredSpofs": [
+        "bridge",
+        "core",
+        "dto",
+        "ep1"
+      ],
+      "traceiqMissedByB1_LowInDegreeTransit": [
+        "bridge",
+        "core"
+      ],
+      "nonRuntimeFpsInAblation": [
+        "dto",
+        "ep1"
+      ]
+    },
+    {
+      "system": "CurdJavaDemo",
+      "nodes": 13,
+      "rawRelationships": 18,
+      "traceiqDepEdges": 4,
+      "ablatedRawEdges": 13,
+      "traceiqRiskScore": 16.6,
+      "ablatedRiskScore": 21,
+      "traceiqOpSpofs": [
+        "studentrepo",
+        "studentservice"
+      ],
+      "traceiqSuppressedNonOpCritical": [],
+      "baselineB1_InDegreeGe2": [],
+      "baselineB2_PageRankHigh": [
+        "mysql-database-student"
+      ],
+      "ablationA1_UnfilteredSpofs": [
+        "student",
+        "studentrepo",
+        "studentservice"
+      ],
+      "traceiqMissedByB1_LowInDegreeTransit": [
+        "studentrepo",
+        "studentservice"
+      ],
+      "nonRuntimeFpsInAblation": [
+        "student"
+      ]
+    },
+    {
+      "system": "microservices-demo",
+      "nodes": 29,
+      "rawRelationships": 43,
+      "traceiqDepEdges": 40,
+      "ablatedRawEdges": 42,
+      "traceiqRiskScore": 33.6,
+      "ablatedRiskScore": 46.7,
+      "traceiqOpSpofs": [
+        "cartservice",
+        "checkoutservice",
+        "currencyservice",
+        "emailservice",
+        "frontend",
+        "paymentservice-server-service",
+        "productcatalogservice",
+        "shippingservice"
+      ],
+      "traceiqSuppressedNonOpCritical": [
+        "adservice",
+        "demo_pb2-service",
+        "logger-service"
+      ],
+      "baselineB1_InDegreeGe2": [
+        "adservice",
+        "cartservice",
+        "currencyservice",
+        "demo_pb2-service",
+        "demo_pb2_grpc-service",
+        "logger-service",
+        "productcatalogservice",
+        "shippingservice"
+      ],
+      "baselineB2_PageRankHigh": [
+        "demo_pb2-service",
+        "demo_pb2_grpc-service",
+        "logger-service"
+      ],
+      "ablationA1_UnfilteredSpofs": [
+        "adservice",
+        "cartservice",
+        "checkoutservice",
+        "currencyservice",
+        "demo_pb2-service",
+        "emailservice",
+        "frontend",
+        "logger-service",
+        "paymentservice-server-service",
+        "productcatalogservice",
+        "shippingservice"
+      ],
+      "traceiqMissedByB1_LowInDegreeTransit": [
+        "checkoutservice",
+        "emailservice",
+        "frontend",
+        "paymentservice-server-service"
+      ],
+      "nonRuntimeFpsInAblation": [
+        "adservice",
+        "demo_pb2-service",
+        "logger-service"
+      ]
+    },
+    {
+      "system": "startupsense",
+      "nodes": 36,
+      "rawRelationships": 48,
+      "traceiqDepEdges": 27,
+      "ablatedRawEdges": 47,
+      "traceiqRiskScore": 25,
+      "ablatedRiskScore": 37.7,
+      "traceiqOpSpofs": [
+        "google-gemini-api",
+        "reddit-api",
+        "server"
+      ],
+      "traceiqSuppressedNonOpCritical": [
+        "app-service",
+        "ideainputform-service",
+        "types-service",
+        "validationreportview-service"
+      ],
+      "baselineB1_InDegreeGe2": [
+        "google-gemini-api",
+        "reddit-api",
+        "types-service"
+      ],
+      "baselineB2_PageRankHigh": [
+        "types-service"
+      ],
+      "ablationA1_UnfilteredSpofs": [
+        "api-delete-api-reports-param-id",
+        "api-get-api-health",
+        "api-get-api-reports",
+        "api-get-api-reports-param-id",
+        "api-get-api-validate-stream-efa99",
+        "api-post-api-chat-copilot-8b8fd",
+        "api-post-api-reports",
+        "api-post-api-validate",
+        "api-post-api-validate-start-0b19c",
+        "app-service",
+        "google-gemini-api",
+        "ideainputform-service",
+        "reddit-api",
+        "server",
+        "types-service",
+        "validationreportview-service"
+      ],
+      "traceiqMissedByB1_LowInDegreeTransit": [
+        "server"
+      ],
+      "nonRuntimeFpsInAblation": [
+        "api-delete-api-reports-param-id",
+        "api-get-api-health",
+        "api-get-api-reports",
+        "api-get-api-reports-param-id",
+        "api-get-api-validate-stream-efa99",
+        "api-post-api-chat-copilot-8b8fd",
+        "api-post-api-reports",
+        "api-post-api-validate",
+        "api-post-api-validate-start-0b19c",
+        "app-service",
+        "ideainputform-service",
+        "types-service",
+        "validationreportview-service"
+      ]
+    }
+  ],
+  "simulationVerificationOnCurd": {
+    "inputImmutable": true,
+    "r0": 16.6,
+    "rn": 11.2,
+    "netDelta": -5.4,
+    "sumStepDeltas": -5.4,
+    "deltaConserved": true,
+    "brokenDepsCount": 1,
+    "callerBreakageAdjusted": 24.6,
+    "steps": [
+      {
+        "step": 1,
+        "delta": -0.6,
+        "factor": "Step 1: Add Component — Centrality Concentration Reduced & Dependency Depth Reduced & Reduced Dependency Coupling"
+      },
+      {
+        "step": 2,
+        "delta": 2,
+        "factor": "Step 2: Add Dependency — Broken/Fragile Dependency Risk Increased & SPOF Exposure Increased & Increased Dependency Coupling"
+      },
+      {
+        "step": 3,
+        "delta": -6.8,
+        "factor": "Step 3: Remove Component — SPOF Exposure Reduced & Dependency Depth Reduced & Reduced Dependency Coupling"
+      }
+    ]
+  }
+}

@@ -3,7 +3,7 @@
 
 **Audit Date:** 2026-11-22  
 **Auditor Role:** Senior Software Architect, Graph-Theory Engineer & Independent Technical Auditor  
-**Target Repository:** `C:\Users\prana\Desktop\final year project\TRACEIQ`  
+**Target Repository:** `C:\Users\<username>\TRACEIQ`  
 **Referenced Documentation:** `content.md`  
 **Audit Scope:** Verification of source code, mathematical formulas, graph algorithms, relationship semantics, cache identities, language analyzers, and security controls across all frontend and backend services.  
 **Audit Constraint:** Strictly non-destructive. No source code, databases, configurations, test fixtures, or reports were modified during this audit.

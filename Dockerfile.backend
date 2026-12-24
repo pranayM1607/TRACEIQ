@@ -1,0 +1,25 @@
+FROM python:3.13-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PYTHONPATH=/app/objective2/backend \
+    OBJECTIVE2_DB_URL=sqlite:////data/objective2.db \
+    TMPDIR=/tmp/traceiq
+
+WORKDIR /app
+
+COPY objective2/backend/requirements.txt /app/objective2/backend/requirements.txt
+RUN pip install --upgrade pip \
+    && pip install --no-cache-dir -r /app/objective2/backend/requirements.txt
+
+COPY objective2/backend /app/objective2/backend
+
+RUN mkdir -p /data /tmp/traceiq && chmod 775 /data /tmp/traceiq
+
+EXPOSE 8001
+
+HEALTHCHECK --interval=15s --timeout=5s --start-period=10s --retries=5 \
+  CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/api/v1/health', timeout=3)"
+
+CMD ["uvicorn", "app.main:app", "--app-dir", "/app/objective2/backend", "--host", "0.0.0.0", "--port", "8001"]

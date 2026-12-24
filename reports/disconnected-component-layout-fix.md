@@ -125,8 +125,8 @@ The automated test suite `scripts/verify_disconnected_layout_tests.ts` verified 
 
 | File | Changes Made |
 | :--- | :--- |
-| [`src/engine/graphLayout.ts`](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/src/engine/graphLayout.ts) | Implemented `findConnectedComponents` (BFS-based WCC decomposition), `layoutSingleComponent` (independent component DAG layout), and `arrangeComponentsCompact` (adaptive 2D packing with side-region centering for satellites and 2D shelf packing for multi-cluster topologies). Preserved exact interfaces for `computeBaseGraphLayout`, `decorateGraphVisuals`, and `calculateGraphLayout`. |
-| [`scripts/verify_disconnected_layout_tests.ts`](file:///c:/Users/prana/Desktop/final%20year project/TRACEIQ/scripts/verify_disconnected_layout_tests.ts) | Created comprehensive automated verification suite covering Tests A through H, asserting bounding boxes, coordinate placements, zero overlaps, and model immutability. |
+| [`src/engine/graphLayout.ts`](../src/engine/graphLayout.ts) | Implemented `findConnectedComponents` (BFS-based WCC decomposition), `layoutSingleComponent` (independent component DAG layout), and `arrangeComponentsCompact` (adaptive 2D packing with side-region centering for satellites and 2D shelf packing for multi-cluster topologies). Preserved exact interfaces for `computeBaseGraphLayout`, `decorateGraphVisuals`, and `calculateGraphLayout`. |
+| [`scripts/verify_disconnected_layout_tests.ts`](../scripts/verify_disconnected_layout_tests.ts) | Created comprehensive automated verification suite covering Tests A through H, asserting bounding boxes, coordinate placements, zero overlaps, and model immutability. |
 
 ---
 

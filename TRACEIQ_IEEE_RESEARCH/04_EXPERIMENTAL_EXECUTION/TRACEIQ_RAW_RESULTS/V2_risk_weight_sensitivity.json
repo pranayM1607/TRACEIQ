@@ -1,0 +1,1448 @@
+{
+  "canonicalBaselines": [
+    {
+      "repository": "CurdJavaDemo",
+      "nodes": 13,
+      "depEdges": 4,
+      "density": 0.0256,
+      "avgTotalDegree": 0.62,
+      "maxPageRank": 0.1487,
+      "opSpofCount": 2,
+      "cyclesCount": 0,
+      "w0Score": 16.6,
+      "w0Level": "LOW",
+      "dimensionWeightedScores": {
+        "coupling": 1.3,
+        "criticality": 3.44,
+        "spof": 8.67,
+        "cycles": 0,
+        "external_exposure": 0,
+        "depth_propagation": 3.2,
+        "broken_fragile": 0
+      }
+    },
+    {
+      "repository": "AI-Customer-Feedback",
+      "nodes": 4,
+      "depEdges": 2,
+      "density": 0.1667,
+      "avgTotalDegree": 1,
+      "maxPageRank": 0.2938,
+      "opSpofCount": 0,
+      "cyclesCount": 0,
+      "w0Score": 10.2,
+      "w0Level": "LOW",
+      "dimensionWeightedScores": {
+        "coupling": 3.22,
+        "criticality": 3,
+        "spof": 0,
+        "cycles": 0,
+        "external_exposure": 2.67,
+        "depth_propagation": 1.33,
+        "broken_fragile": 0
+      }
+    },
+    {
+      "repository": "RAG-Research-Assistant",
+      "nodes": 4,
+      "depEdges": 2,
+      "density": 0.1667,
+      "avgTotalDegree": 1,
+      "maxPageRank": 0.2938,
+      "opSpofCount": 0,
+      "cyclesCount": 0,
+      "w0Score": 10.2,
+      "w0Level": "LOW",
+      "dimensionWeightedScores": {
+        "coupling": 3.22,
+        "criticality": 3,
+        "spof": 0,
+        "cycles": 0,
+        "external_exposure": 2.67,
+        "depth_propagation": 1.33,
+        "broken_fragile": 0
+      }
+    },
+    {
+      "repository": "startupsense",
+      "nodes": 36,
+      "depEdges": 27,
+      "density": 0.0214,
+      "avgTotalDegree": 1.5,
+      "maxPageRank": 0.1453,
+      "opSpofCount": 3,
+      "cyclesCount": 0,
+      "w0Score": 25,
+      "w0Level": "MEDIUM",
+      "dimensionWeightedScores": {
+        "coupling": 3.57,
+        "criticality": 2.27,
+        "spof": 9.5,
+        "cycles": 0,
+        "external_exposure": 5.84,
+        "depth_propagation": 3.83,
+        "broken_fragile": 0
+      }
+    },
+    {
+      "repository": "microservices-demo",
+      "nodes": 29,
+      "depEdges": 40,
+      "density": 0.0493,
+      "avgTotalDegree": 2.76,
+      "maxPageRank": 0.1138,
+      "opSpofCount": 8,
+      "cyclesCount": 0,
+      "w0Score": 33.6,
+      "w0Level": "MEDIUM",
+      "dimensionWeightedScores": {
+        "coupling": 7.74,
+        "criticality": 3.71,
+        "spof": 16.92,
+        "cycles": 0,
+        "external_exposure": 0,
+        "depth_propagation": 5.2,
+        "broken_fragile": 0
+      }
+    },
+    {
+      "repository": "nodejs_microservice",
+      "nodes": 57,
+      "depEdges": 52,
+      "density": 0.0163,
+      "avgTotalDegree": 1.82,
+      "maxPageRank": 0.0828,
+      "opSpofCount": 13,
+      "cyclesCount": 0,
+      "w0Score": 37.4,
+      "w0Level": "MEDIUM",
+      "dimensionWeightedScores": {
+        "coupling": 4.9,
+        "criticality": 9.77,
+        "spof": 20,
+        "cycles": 0,
+        "external_exposure": 0,
+        "depth_propagation": 2.69,
+        "broken_fragile": 0
+      }
+    },
+    {
+      "repository": "Test2-main",
+      "nodes": 48,
+      "depEdges": 86,
+      "density": 0.0381,
+      "avgTotalDegree": 3.58,
+      "maxPageRank": 0.1679,
+      "opSpofCount": 20,
+      "cyclesCount": 0,
+      "w0Score": 48.6,
+      "w0Level": "MEDIUM",
+      "dimensionWeightedScores": {
+        "coupling": 10.46,
+        "criticality": 9.96,
+        "spof": 20,
+        "cycles": 0,
+        "external_exposure": 2.53,
+        "depth_propagation": 5.66,
+        "broken_fragile": 0
+      }
+    },
+    {
+      "repository": "go-kit",
+      "nodes": 257,
+      "depEdges": 233,
+      "density": 0.0035,
+      "avgTotalDegree": 1.81,
+      "maxPageRank": 0.0288,
+      "opSpofCount": 12,
+      "cyclesCount": 10,
+      "w0Score": 52.3,
+      "w0Level": "HIGH",
+      "dimensionWeightedScores": {
+        "coupling": 4.4,
+        "criticality": 9.98,
+        "spof": 20,
+        "cycles": 8.98,
+        "external_exposure": 0.38,
+        "depth_propagation": 6.25,
+        "broken_fragile": 2.26
+      }
+    },
+    {
+      "repository": "spring-cloud-alibaba",
+      "nodes": 564,
+      "depEdges": 446,
+      "density": 0.0014,
+      "avgTotalDegree": 1.58,
+      "maxPageRank": 0.0439,
+      "opSpofCount": 25,
+      "cyclesCount": 1,
+      "w0Score": 42.1,
+      "w0Level": "MEDIUM",
+      "dimensionWeightedScores": {
+        "coupling": 3.81,
+        "criticality": 8.28,
+        "spof": 20,
+        "cycles": 1.86,
+        "external_exposure": 1.25,
+        "depth_propagation": 4.81,
+        "broken_fragile": 2.11
+      }
+    }
+  ],
+  "weightProfiles": [
+    {
+      "id": "W0_Canonical",
+      "label": "Canonical (16,16,20,16,8,10,14)",
+      "weights": {
+        "coupling": 16,
+        "criticality": 16,
+        "spof": 20,
+        "cycles": 16,
+        "external_exposure": 8,
+        "depth_propagation": 10,
+        "broken_fragile": 14
+      },
+      "spearmanRhoVsW0": 1,
+      "kendallTauVsW0": 1,
+      "meanAbsDeltaPts": 0,
+      "maxAbsDeltaPts": 0,
+      "bandFlipsOutOf9": 0,
+      "perRepo": {
+        "CurdJavaDemo": {
+          "score": 16.6,
+          "level": "LOW",
+          "deltaVsW0": 0
+        },
+        "AI-Customer-Feedback": {
+          "score": 10.2,
+          "level": "LOW",
+          "deltaVsW0": 0
+        },
+        "RAG-Research-Assistant": {
+          "score": 10.2,
+          "level": "LOW",
+          "deltaVsW0": 0
+        },
+        "startupsense": {
+          "score": 25,
+          "level": "MEDIUM",
+          "deltaVsW0": 0
+        },
+        "microservices-demo": {
+          "score": 33.6,
+          "level": "MEDIUM",
+          "deltaVsW0": 0
+        },
+        "nodejs_microservice": {
+          "score": 37.4,
+          "level": "MEDIUM",
+          "deltaVsW0": 0
+        },
+        "Test2-main": {
+          "score": 48.6,
+          "level": "MEDIUM",
+          "deltaVsW0": 0
+        },
+        "go-kit": {
+          "score": 52.3,
+          "level": "HIGH",
+          "deltaVsW0": 0
+        },
+        "spring-cloud-alibaba": {
+          "score": 42.1,
+          "level": "MEDIUM",
+          "deltaVsW0": 0
+        }
+      }
+    },
+    {
+      "id": "W1_Uniform",
+      "label": "Uniform Equal (14.29 each)",
+      "weights": {
+        "coupling": 14.29,
+        "criticality": 14.29,
+        "spof": 14.29,
+        "cycles": 14.29,
+        "external_exposure": 14.29,
+        "depth_propagation": 14.29,
+        "broken_fragile": 14.26
+      },
+      "spearmanRhoVsW0": 1,
+      "kendallTauVsW0": 1,
+      "meanAbsDeltaPts": 3.48,
+      "maxAbsDeltaPts": 6.2,
+      "bandFlipsOutOf9": 1,
+      "perRepo": {
+        "CurdJavaDemo": {
+          "score": 15,
+          "level": "LOW",
+          "deltaVsW0": -1.6
+        },
+        "AI-Customer-Feedback": {
+          "score": 12.2,
+          "level": "LOW",
+          "deltaVsW0": 2
+        },
+        "RAG-Research-Assistant": {
+          "score": 12.2,
+          "level": "LOW",
+          "deltaVsW0": 2
+        },
+        "startupsense": {
+          "score": 27.9,
+          "level": "MEDIUM",
+          "deltaVsW0": 2.9
+        },
+        "microservices-demo": {
+          "score": 29.8,
+          "level": "MEDIUM",
+          "deltaVsW0": -3.8
+        },
+        "nodejs_microservice": {
+          "score": 31.2,
+          "level": "MEDIUM",
+          "deltaVsW0": -6.2
+        },
+        "Test2-main": {
+          "score": 45.1,
+          "level": "MEDIUM",
+          "deltaVsW0": -3.5
+        },
+        "go-kit": {
+          "score": 47.1,
+          "level": "MEDIUM",
+          "deltaVsW0": -5.2
+        },
+        "spring-cloud-alibaba": {
+          "score": 38,
+          "level": "MEDIUM",
+          "deltaVsW0": -4.1
+        }
+      }
+    },
+    {
+      "id": "W2_SPOFHeavy",
+      "label": "SPOF-Heavy (spof=36)",
+      "weights": {
+        "coupling": 12,
+        "criticality": 14,
+        "spof": 36,
+        "cycles": 12,
+        "external_exposure": 6,
+        "depth_propagation": 8,
+        "broken_fragile": 12
+      },
+      "spearmanRhoVsW0": 1,
+      "kendallTauVsW0": 1,
+      "meanAbsDeltaPts": 7.69,
+      "maxAbsDeltaPts": 13,
+      "bandFlipsOutOf9": 3,
+      "perRepo": {
+        "CurdJavaDemo": {
+          "score": 22.2,
+          "level": "LOW",
+          "deltaVsW0": 5.6
+        },
+        "AI-Customer-Feedback": {
+          "score": 8.1,
+          "level": "LOW",
+          "deltaVsW0": -2.1
+        },
+        "RAG-Research-Assistant": {
+          "score": 8.1,
+          "level": "LOW",
+          "deltaVsW0": -2.1
+        },
+        "startupsense": {
+          "score": 29.2,
+          "level": "MEDIUM",
+          "deltaVsW0": 4.2
+        },
+        "microservices-demo": {
+          "score": 43.7,
+          "level": "MEDIUM",
+          "deltaVsW0": 10.1
+        },
+        "nodejs_microservice": {
+          "score": 50.4,
+          "level": "HIGH",
+          "deltaVsW0": 13
+        },
+        "Test2-main": {
+          "score": 59,
+          "level": "HIGH",
+          "deltaVsW0": 10.4
+        },
+        "go-kit": {
+          "score": 62,
+          "level": "HIGH",
+          "deltaVsW0": 9.7
+        },
+        "spring-cloud-alibaba": {
+          "score": 54.1,
+          "level": "HIGH",
+          "deltaVsW0": 12
+        }
+      }
+    },
+    {
+      "id": "W3_CouplingCycleHeavy",
+      "label": "Coupling+Cycle-Heavy (coupling=28, cycles=28)",
+      "weights": {
+        "coupling": 28,
+        "criticality": 12,
+        "spof": 12,
+        "cycles": 28,
+        "external_exposure": 4,
+        "depth_propagation": 8,
+        "broken_fragile": 8
+      },
+      "spearmanRhoVsW0": 0.9832,
+      "kendallTauVsW0": 0.9429,
+      "meanAbsDeltaPts": 4,
+      "maxAbsDeltaPts": 8.3,
+      "bandFlipsOutOf9": 2,
+      "perRepo": {
+        "CurdJavaDemo": {
+          "score": 12.6,
+          "level": "LOW",
+          "deltaVsW0": -4
+        },
+        "AI-Customer-Feedback": {
+          "score": 10.3,
+          "level": "LOW",
+          "deltaVsW0": 0.1
+        },
+        "RAG-Research-Assistant": {
+          "score": 10.3,
+          "level": "LOW",
+          "deltaVsW0": 0.1
+        },
+        "startupsense": {
+          "score": 19.6,
+          "level": "LOW",
+          "deltaVsW0": -5.4
+        },
+        "microservices-demo": {
+          "score": 30.7,
+          "level": "MEDIUM",
+          "deltaVsW0": -2.9
+        },
+        "nodejs_microservice": {
+          "score": 30.1,
+          "level": "MEDIUM",
+          "deltaVsW0": -7.3
+        },
+        "Test2-main": {
+          "score": 43.6,
+          "level": "MEDIUM",
+          "deltaVsW0": -5
+        },
+        "go-kit": {
+          "score": 49.4,
+          "level": "MEDIUM",
+          "deltaVsW0": -2.9
+        },
+        "spring-cloud-alibaba": {
+          "score": 33.8,
+          "level": "MEDIUM",
+          "deltaVsW0": -8.3
+        }
+      }
+    },
+    {
+      "id": "W4_FragileExtHeavy",
+      "label": "Fragility+External-Heavy (broken=28, ext=18)",
+      "weights": {
+        "coupling": 10,
+        "criticality": 10,
+        "spof": 14,
+        "cycles": 10,
+        "external_exposure": 18,
+        "depth_propagation": 12,
+        "broken_fragile": 28
+      },
+      "spearmanRhoVsW0": 0.9496,
+      "kendallTauVsW0": 0.8857,
+      "meanAbsDeltaPts": 6.43,
+      "maxAbsDeltaPts": 11.6,
+      "bandFlipsOutOf9": 2,
+      "perRepo": {
+        "CurdJavaDemo": {
+          "score": 12.6,
+          "level": "LOW",
+          "deltaVsW0": -4
+        },
+        "AI-Customer-Feedback": {
+          "score": 11.3,
+          "level": "LOW",
+          "deltaVsW0": 1.1
+        },
+        "RAG-Research-Assistant": {
+          "score": 11.3,
+          "level": "LOW",
+          "deltaVsW0": 1.1
+        },
+        "startupsense": {
+          "score": 27.5,
+          "level": "MEDIUM",
+          "deltaVsW0": 2.5
+        },
+        "microservices-demo": {
+          "score": 24.8,
+          "level": "LOW",
+          "deltaVsW0": -8.8
+        },
+        "nodejs_microservice": {
+          "score": 25.9,
+          "level": "MEDIUM",
+          "deltaVsW0": -11.5
+        },
+        "Test2-main": {
+          "score": 38.5,
+          "level": "MEDIUM",
+          "deltaVsW0": -10.1
+        },
+        "go-kit": {
+          "score": 40.7,
+          "level": "MEDIUM",
+          "deltaVsW0": -11.6
+        },
+        "spring-cloud-alibaba": {
+          "score": 34.9,
+          "level": "MEDIUM",
+          "deltaVsW0": -7.2
+        }
+      }
+    },
+    {
+      "id": "OAT_coupling_plus20",
+      "label": "OAT coupling plus20 (renorm 100)",
+      "weights": {
+        "coupling": 18.6047,
+        "criticality": 15.5039,
+        "spof": 19.3798,
+        "cycles": 15.5039,
+        "external_exposure": 7.7519,
+        "depth_propagation": 9.6899,
+        "broken_fragile": 13.5659
+      },
+      "spearmanRhoVsW0": 1,
+      "kendallTauVsW0": 1,
+      "meanAbsDeltaPts": 0.38,
+      "maxAbsDeltaPts": 0.8,
+      "bandFlipsOutOf9": 1,
+      "perRepo": {
+        "CurdJavaDemo": {
+          "score": 16.3,
+          "level": "LOW",
+          "deltaVsW0": -0.3
+        },
+        "AI-Customer-Feedback": {
+          "score": 10.5,
+          "level": "LOW",
+          "deltaVsW0": 0.3
+        },
+        "RAG-Research-Assistant": {
+          "score": 10.5,
+          "level": "LOW",
+          "deltaVsW0": 0.3
+        },
+        "startupsense": {
+          "score": 24.9,
+          "level": "LOW",
+          "deltaVsW0": -0.1
+        },
+        "microservices-demo": {
+          "score": 34,
+          "level": "MEDIUM",
+          "deltaVsW0": 0.4
+        },
+        "nodejs_microservice": {
+          "score": 37.2,
+          "level": "MEDIUM",
+          "deltaVsW0": -0.2
+        },
+        "Test2-main": {
+          "score": 49.1,
+          "level": "MEDIUM",
+          "deltaVsW0": 0.5
+        },
+        "go-kit": {
+          "score": 51.5,
+          "level": "HIGH",
+          "deltaVsW0": -0.8
+        },
+        "spring-cloud-alibaba": {
+          "score": 41.6,
+          "level": "MEDIUM",
+          "deltaVsW0": -0.5
+        }
+      }
+    },
+    {
+      "id": "OAT_coupling_minus20",
+      "label": "OAT coupling minus20 (renorm 100)",
+      "weights": {
+        "coupling": 13.2231,
+        "criticality": 16.5289,
+        "spof": 20.6612,
+        "cycles": 16.5289,
+        "external_exposure": 8.2645,
+        "depth_propagation": 10.3306,
+        "broken_fragile": 14.4628
+      },
+      "spearmanRhoVsW0": 1,
+      "kendallTauVsW0": 1,
+      "meanAbsDeltaPts": 0.4,
+      "maxAbsDeltaPts": 0.8,
+      "bandFlipsOutOf9": 0,
+      "perRepo": {
+        "CurdJavaDemo": {
+          "score": 16.9,
+          "level": "LOW",
+          "deltaVsW0": 0.3
+        },
+        "AI-Customer-Feedback": {
+          "score": 9.9,
+          "level": "LOW",
+          "deltaVsW0": -0.3
+        },
+        "RAG-Research-Assistant": {
+          "score": 9.9,
+          "level": "LOW",
+          "deltaVsW0": -0.3
+        },
+        "startupsense": {
+          "score": 25.1,
+          "level": "MEDIUM",
+          "deltaVsW0": 0.1
+        },
+        "microservices-demo": {
+          "score": 33.1,
+          "level": "MEDIUM",
+          "deltaVsW0": -0.5
+        },
+        "nodejs_microservice": {
+          "score": 37.6,
+          "level": "MEDIUM",
+          "deltaVsW0": 0.2
+        },
+        "Test2-main": {
+          "score": 48.1,
+          "level": "MEDIUM",
+          "deltaVsW0": -0.5
+        },
+        "go-kit": {
+          "score": 53.1,
+          "level": "HIGH",
+          "deltaVsW0": 0.8
+        },
+        "spring-cloud-alibaba": {
+          "score": 42.7,
+          "level": "MEDIUM",
+          "deltaVsW0": 0.6
+        }
+      }
+    },
+    {
+      "id": "OAT_criticality_plus20",
+      "label": "OAT criticality plus20 (renorm 100)",
+      "weights": {
+        "coupling": 15.5039,
+        "criticality": 18.6047,
+        "spof": 19.3798,
+        "cycles": 15.5039,
+        "external_exposure": 7.7519,
+        "depth_propagation": 9.6899,
+        "broken_fragile": 13.5659
+      },
+      "spearmanRhoVsW0": 1,
+      "kendallTauVsW0": 1,
+      "meanAbsDeltaPts": 0.34,
+      "maxAbsDeltaPts": 0.7,
+      "bandFlipsOutOf9": 1,
+      "perRepo": {
+        "CurdJavaDemo": {
+          "score": 16.8,
+          "level": "LOW",
+          "deltaVsW0": 0.2
+        },
+        "AI-Customer-Feedback": {
+          "score": 10.5,
+          "level": "LOW",
+          "deltaVsW0": 0.3
+        },
+        "RAG-Research-Assistant": {
+          "score": 10.5,
+          "level": "LOW",
+          "deltaVsW0": 0.3
+        },
+        "startupsense": {
+          "score": 24.7,
+          "level": "LOW",
+          "deltaVsW0": -0.3
+        },
+        "microservices-demo": {
+          "score": 33.3,
+          "level": "MEDIUM",
+          "deltaVsW0": -0.3
+        },
+        "nodejs_microservice": {
+          "score": 38.1,
+          "level": "MEDIUM",
+          "deltaVsW0": 0.7
+        },
+        "Test2-main": {
+          "score": 49,
+          "level": "MEDIUM",
+          "deltaVsW0": 0.4
+        },
+        "go-kit": {
+          "score": 52.6,
+          "level": "HIGH",
+          "deltaVsW0": 0.3
+        },
+        "spring-cloud-alibaba": {
+          "score": 42.4,
+          "level": "MEDIUM",
+          "deltaVsW0": 0.3
+        }
+      }
+    },
+    {
+      "id": "OAT_criticality_minus20",
+      "label": "OAT criticality minus20 (renorm 100)",
+      "weights": {
+        "coupling": 16.5289,
+        "criticality": 13.2231,
+        "spof": 20.6612,
+        "cycles": 16.5289,
+        "external_exposure": 8.2645,
+        "depth_propagation": 10.3306,
+        "broken_fragile": 14.4628
+      },
+      "spearmanRhoVsW0": 1,
+      "kendallTauVsW0": 1,
+      "meanAbsDeltaPts": 0.37,
+      "maxAbsDeltaPts": 0.8,
+      "bandFlipsOutOf9": 0,
+      "perRepo": {
+        "CurdJavaDemo": {
+          "score": 16.5,
+          "level": "LOW",
+          "deltaVsW0": -0.1
+        },
+        "AI-Customer-Feedback": {
+          "score": 9.9,
+          "level": "LOW",
+          "deltaVsW0": -0.3
+        },
+        "RAG-Research-Assistant": {
+          "score": 9.9,
+          "level": "LOW",
+          "deltaVsW0": -0.3
+        },
+        "startupsense": {
+          "score": 25.4,
+          "level": "MEDIUM",
+          "deltaVsW0": 0.4
+        },
+        "microservices-demo": {
+          "score": 33.9,
+          "level": "MEDIUM",
+          "deltaVsW0": 0.3
+        },
+        "nodejs_microservice": {
+          "score": 36.6,
+          "level": "MEDIUM",
+          "deltaVsW0": -0.8
+        },
+        "Test2-main": {
+          "score": 48.2,
+          "level": "MEDIUM",
+          "deltaVsW0": -0.4
+        },
+        "go-kit": {
+          "score": 51.9,
+          "level": "HIGH",
+          "deltaVsW0": -0.4
+        },
+        "spring-cloud-alibaba": {
+          "score": 41.8,
+          "level": "MEDIUM",
+          "deltaVsW0": -0.3
+        }
+      }
+    },
+    {
+      "id": "OAT_spof_plus20",
+      "label": "OAT spof plus20 (renorm 100)",
+      "weights": {
+        "coupling": 15.3846,
+        "criticality": 15.3846,
+        "spof": 23.0769,
+        "cycles": 15.3846,
+        "external_exposure": 7.6923,
+        "depth_propagation": 9.6154,
+        "broken_fragile": 13.4615
+      },
+      "spearmanRhoVsW0": 1,
+      "kendallTauVsW0": 1,
+      "meanAbsDeltaPts": 1.46,
+      "maxAbsDeltaPts": 2.4,
+      "bandFlipsOutOf9": 1,
+      "perRepo": {
+        "CurdJavaDemo": {
+          "score": 17.6,
+          "level": "LOW",
+          "deltaVsW0": 1
+        },
+        "AI-Customer-Feedback": {
+          "score": 9.8,
+          "level": "LOW",
+          "deltaVsW0": -0.4
+        },
+        "RAG-Research-Assistant": {
+          "score": 9.8,
+          "level": "LOW",
+          "deltaVsW0": -0.4
+        },
+        "startupsense": {
+          "score": 25.9,
+          "level": "MEDIUM",
+          "deltaVsW0": 0.9
+        },
+        "microservices-demo": {
+          "score": 35.5,
+          "level": "MEDIUM",
+          "deltaVsW0": 1.9
+        },
+        "nodejs_microservice": {
+          "score": 39.8,
+          "level": "MEDIUM",
+          "deltaVsW0": 2.4
+        },
+        "Test2-main": {
+          "score": 50.6,
+          "level": "HIGH",
+          "deltaVsW0": 2
+        },
+        "go-kit": {
+          "score": 54.1,
+          "level": "HIGH",
+          "deltaVsW0": 1.8
+        },
+        "spring-cloud-alibaba": {
+          "score": 44.4,
+          "level": "MEDIUM",
+          "deltaVsW0": 2.3
+        }
+      }
+    },
+    {
+      "id": "OAT_spof_minus20",
+      "label": "OAT spof minus20 (renorm 100)",
+      "weights": {
+        "coupling": 16.6667,
+        "criticality": 16.6667,
+        "spof": 16.6667,
+        "cycles": 16.6667,
+        "external_exposure": 8.3333,
+        "depth_propagation": 10.4167,
+        "broken_fragile": 14.5833
+      },
+      "spearmanRhoVsW0": 1,
+      "kendallTauVsW0": 1,
+      "meanAbsDeltaPts": 1.58,
+      "maxAbsDeltaPts": 2.6,
+      "bandFlipsOutOf9": 1,
+      "perRepo": {
+        "CurdJavaDemo": {
+          "score": 15.5,
+          "level": "LOW",
+          "deltaVsW0": -1.1
+        },
+        "AI-Customer-Feedback": {
+          "score": 10.7,
+          "level": "LOW",
+          "deltaVsW0": 0.5
+        },
+        "RAG-Research-Assistant": {
+          "score": 10.7,
+          "level": "LOW",
+          "deltaVsW0": 0.5
+        },
+        "startupsense": {
+          "score": 24.1,
+          "level": "LOW",
+          "deltaVsW0": -0.9
+        },
+        "microservices-demo": {
+          "score": 31.5,
+          "level": "MEDIUM",
+          "deltaVsW0": -2.1
+        },
+        "nodejs_microservice": {
+          "score": 34.8,
+          "level": "MEDIUM",
+          "deltaVsW0": -2.6
+        },
+        "Test2-main": {
+          "score": 46.5,
+          "level": "MEDIUM",
+          "deltaVsW0": -2.1
+        },
+        "go-kit": {
+          "score": 50.3,
+          "level": "HIGH",
+          "deltaVsW0": -2
+        },
+        "spring-cloud-alibaba": {
+          "score": 39.7,
+          "level": "MEDIUM",
+          "deltaVsW0": -2.4
+        }
+      }
+    },
+    {
+      "id": "OAT_cycles_plus20",
+      "label": "OAT cycles plus20 (renorm 100)",
+      "weights": {
+        "coupling": 15.5039,
+        "criticality": 15.5039,
+        "spof": 19.3798,
+        "cycles": 18.6047,
+        "external_exposure": 7.7519,
+        "depth_propagation": 9.6899,
+        "broken_fragile": 13.5659
+      },
+      "spearmanRhoVsW0": 1,
+      "kendallTauVsW0": 1,
+      "meanAbsDeltaPts": 0.74,
+      "maxAbsDeltaPts": 1.5,
+      "bandFlipsOutOf9": 1,
+      "perRepo": {
+        "CurdJavaDemo": {
+          "score": 16.1,
+          "level": "LOW",
+          "deltaVsW0": -0.5
+        },
+        "AI-Customer-Feedback": {
+          "score": 9.9,
+          "level": "LOW",
+          "deltaVsW0": -0.3
+        },
+        "RAG-Research-Assistant": {
+          "score": 9.9,
+          "level": "LOW",
+          "deltaVsW0": -0.3
+        },
+        "startupsense": {
+          "score": 24.2,
+          "level": "LOW",
+          "deltaVsW0": -0.8
+        },
+        "microservices-demo": {
+          "score": 32.5,
+          "level": "MEDIUM",
+          "deltaVsW0": -1.1
+        },
+        "nodejs_microservice": {
+          "score": 36.2,
+          "level": "MEDIUM",
+          "deltaVsW0": -1.2
+        },
+        "Test2-main": {
+          "score": 47.1,
+          "level": "MEDIUM",
+          "deltaVsW0": -1.5
+        },
+        "go-kit": {
+          "score": 52.4,
+          "level": "HIGH",
+          "deltaVsW0": 0.1
+        },
+        "spring-cloud-alibaba": {
+          "score": 41.2,
+          "level": "MEDIUM",
+          "deltaVsW0": -0.9
+        }
+      }
+    },
+    {
+      "id": "OAT_cycles_minus20",
+      "label": "OAT cycles minus20 (renorm 100)",
+      "weights": {
+        "coupling": 16.5289,
+        "criticality": 16.5289,
+        "spof": 20.6612,
+        "cycles": 13.2231,
+        "external_exposure": 8.2645,
+        "depth_propagation": 10.3306,
+        "broken_fragile": 14.4628
+      },
+      "spearmanRhoVsW0": 1,
+      "kendallTauVsW0": 1,
+      "meanAbsDeltaPts": 0.81,
+      "maxAbsDeltaPts": 1.6,
+      "bandFlipsOutOf9": 1,
+      "perRepo": {
+        "CurdJavaDemo": {
+          "score": 17.2,
+          "level": "LOW",
+          "deltaVsW0": 0.6
+        },
+        "AI-Customer-Feedback": {
+          "score": 10.6,
+          "level": "LOW",
+          "deltaVsW0": 0.4
+        },
+        "RAG-Research-Assistant": {
+          "score": 10.6,
+          "level": "LOW",
+          "deltaVsW0": 0.4
+        },
+        "startupsense": {
+          "score": 25.8,
+          "level": "MEDIUM",
+          "deltaVsW0": 0.8
+        },
+        "microservices-demo": {
+          "score": 34.7,
+          "level": "MEDIUM",
+          "deltaVsW0": 1.1
+        },
+        "nodejs_microservice": {
+          "score": 38.6,
+          "level": "MEDIUM",
+          "deltaVsW0": 1.2
+        },
+        "Test2-main": {
+          "score": 50.2,
+          "level": "HIGH",
+          "deltaVsW0": 1.6
+        },
+        "go-kit": {
+          "score": 52.1,
+          "level": "HIGH",
+          "deltaVsW0": -0.2
+        },
+        "spring-cloud-alibaba": {
+          "score": 43.1,
+          "level": "MEDIUM",
+          "deltaVsW0": 1
+        }
+      }
+    },
+    {
+      "id": "OAT_external_exposure_plus20",
+      "label": "OAT external_exposure plus20 (renorm 100)",
+      "weights": {
+        "coupling": 15.748,
+        "criticality": 15.748,
+        "spof": 19.685,
+        "cycles": 15.748,
+        "external_exposure": 9.4488,
+        "depth_propagation": 9.8425,
+        "broken_fragile": 13.7795
+      },
+      "spearmanRhoVsW0": 1,
+      "kendallTauVsW0": 1,
+      "meanAbsDeltaPts": 0.48,
+      "maxAbsDeltaPts": 0.8,
+      "bandFlipsOutOf9": 0,
+      "perRepo": {
+        "CurdJavaDemo": {
+          "score": 16.4,
+          "level": "LOW",
+          "deltaVsW0": -0.2
+        },
+        "AI-Customer-Feedback": {
+          "score": 10.6,
+          "level": "LOW",
+          "deltaVsW0": 0.4
+        },
+        "RAG-Research-Assistant": {
+          "score": 10.6,
+          "level": "LOW",
+          "deltaVsW0": 0.4
+        },
+        "startupsense": {
+          "score": 25.8,
+          "level": "MEDIUM",
+          "deltaVsW0": 0.8
+        },
+        "microservices-demo": {
+          "score": 33.1,
+          "level": "MEDIUM",
+          "deltaVsW0": -0.5
+        },
+        "nodejs_microservice": {
+          "score": 36.8,
+          "level": "MEDIUM",
+          "deltaVsW0": -0.6
+        },
+        "Test2-main": {
+          "score": 48.4,
+          "level": "MEDIUM",
+          "deltaVsW0": -0.2
+        },
+        "go-kit": {
+          "score": 51.5,
+          "level": "HIGH",
+          "deltaVsW0": -0.8
+        },
+        "spring-cloud-alibaba": {
+          "score": 41.7,
+          "level": "MEDIUM",
+          "deltaVsW0": -0.4
+        }
+      }
+    },
+    {
+      "id": "OAT_external_exposure_minus20",
+      "label": "OAT external_exposure minus20 (renorm 100)",
+      "weights": {
+        "coupling": 16.2602,
+        "criticality": 16.2602,
+        "spof": 20.3252,
+        "cycles": 16.2602,
+        "external_exposure": 6.5041,
+        "depth_propagation": 10.1626,
+        "broken_fragile": 14.2276
+      },
+      "spearmanRhoVsW0": 1,
+      "kendallTauVsW0": 1,
+      "meanAbsDeltaPts": 0.48,
+      "maxAbsDeltaPts": 0.8,
+      "bandFlipsOutOf9": 1,
+      "perRepo": {
+        "CurdJavaDemo": {
+          "score": 16.9,
+          "level": "LOW",
+          "deltaVsW0": 0.3
+        },
+        "AI-Customer-Feedback": {
+          "score": 9.9,
+          "level": "LOW",
+          "deltaVsW0": -0.3
+        },
+        "RAG-Research-Assistant": {
+          "score": 9.9,
+          "level": "LOW",
+          "deltaVsW0": -0.3
+        },
+        "startupsense": {
+          "score": 24.2,
+          "level": "LOW",
+          "deltaVsW0": -0.8
+        },
+        "microservices-demo": {
+          "score": 34.1,
+          "level": "MEDIUM",
+          "deltaVsW0": 0.5
+        },
+        "nodejs_microservice": {
+          "score": 38,
+          "level": "MEDIUM",
+          "deltaVsW0": 0.6
+        },
+        "Test2-main": {
+          "score": 48.9,
+          "level": "MEDIUM",
+          "deltaVsW0": 0.3
+        },
+        "go-kit": {
+          "score": 53,
+          "level": "HIGH",
+          "deltaVsW0": 0.7
+        },
+        "spring-cloud-alibaba": {
+          "score": 42.6,
+          "level": "MEDIUM",
+          "deltaVsW0": 0.5
+        }
+      }
+    },
+    {
+      "id": "OAT_depth_propagation_plus20",
+      "label": "OAT depth_propagation plus20 (renorm 100)",
+      "weights": {
+        "coupling": 15.6863,
+        "criticality": 15.6863,
+        "spof": 19.6078,
+        "cycles": 15.6863,
+        "external_exposure": 7.8431,
+        "depth_propagation": 11.7647,
+        "broken_fragile": 13.7255
+      },
+      "spearmanRhoVsW0": 1,
+      "kendallTauVsW0": 1,
+      "meanAbsDeltaPts": 0.2,
+      "maxAbsDeltaPts": 0.3,
+      "bandFlipsOutOf9": 0,
+      "perRepo": {
+        "CurdJavaDemo": {
+          "score": 16.9,
+          "level": "LOW",
+          "deltaVsW0": 0.3
+        },
+        "AI-Customer-Feedback": {
+          "score": 10.3,
+          "level": "LOW",
+          "deltaVsW0": 0.1
+        },
+        "RAG-Research-Assistant": {
+          "score": 10.3,
+          "level": "LOW",
+          "deltaVsW0": 0.1
+        },
+        "startupsense": {
+          "score": 25.3,
+          "level": "MEDIUM",
+          "deltaVsW0": 0.3
+        },
+        "microservices-demo": {
+          "score": 33.9,
+          "level": "MEDIUM",
+          "deltaVsW0": 0.3
+        },
+        "nodejs_microservice": {
+          "score": 37.2,
+          "level": "MEDIUM",
+          "deltaVsW0": -0.2
+        },
+        "Test2-main": {
+          "score": 48.8,
+          "level": "MEDIUM",
+          "deltaVsW0": 0.2
+        },
+        "go-kit": {
+          "score": 52.4,
+          "level": "HIGH",
+          "deltaVsW0": 0.1
+        },
+        "spring-cloud-alibaba": {
+          "score": 42.3,
+          "level": "MEDIUM",
+          "deltaVsW0": 0.2
+        }
+      }
+    },
+    {
+      "id": "OAT_depth_propagation_minus20",
+      "label": "OAT depth_propagation minus20 (renorm 100)",
+      "weights": {
+        "coupling": 16.3265,
+        "criticality": 16.3265,
+        "spof": 20.4082,
+        "cycles": 16.3265,
+        "external_exposure": 8.1633,
+        "depth_propagation": 8.1633,
+        "broken_fragile": 14.2857
+      },
+      "spearmanRhoVsW0": 1,
+      "kendallTauVsW0": 1,
+      "meanAbsDeltaPts": 0.19,
+      "maxAbsDeltaPts": 0.4,
+      "bandFlipsOutOf9": 1,
+      "perRepo": {
+        "CurdJavaDemo": {
+          "score": 16.3,
+          "level": "LOW",
+          "deltaVsW0": -0.3
+        },
+        "AI-Customer-Feedback": {
+          "score": 10.2,
+          "level": "LOW",
+          "deltaVsW0": 0
+        },
+        "RAG-Research-Assistant": {
+          "score": 10.2,
+          "level": "LOW",
+          "deltaVsW0": 0
+        },
+        "startupsense": {
+          "score": 24.7,
+          "level": "LOW",
+          "deltaVsW0": -0.3
+        },
+        "microservices-demo": {
+          "score": 33.2,
+          "level": "MEDIUM",
+          "deltaVsW0": -0.4
+        },
+        "nodejs_microservice": {
+          "score": 37.6,
+          "level": "MEDIUM",
+          "deltaVsW0": 0.2
+        },
+        "Test2-main": {
+          "score": 48.5,
+          "level": "MEDIUM",
+          "deltaVsW0": -0.1
+        },
+        "go-kit": {
+          "score": 52,
+          "level": "HIGH",
+          "deltaVsW0": -0.3
+        },
+        "spring-cloud-alibaba": {
+          "score": 42,
+          "level": "MEDIUM",
+          "deltaVsW0": -0.1
+        }
+      }
+    },
+    {
+      "id": "OAT_broken_fragile_plus20",
+      "label": "OAT broken_fragile plus20 (renorm 100)",
+      "weights": {
+        "coupling": 15.5642,
+        "criticality": 15.5642,
+        "spof": 19.4553,
+        "cycles": 15.5642,
+        "external_exposure": 7.7821,
+        "depth_propagation": 9.7276,
+        "broken_fragile": 16.3424
+      },
+      "spearmanRhoVsW0": 1,
+      "kendallTauVsW0": 1,
+      "meanAbsDeltaPts": 0.74,
+      "maxAbsDeltaPts": 1.3,
+      "bandFlipsOutOf9": 1,
+      "perRepo": {
+        "CurdJavaDemo": {
+          "score": 16.2,
+          "level": "LOW",
+          "deltaVsW0": -0.4
+        },
+        "AI-Customer-Feedback": {
+          "score": 9.9,
+          "level": "LOW",
+          "deltaVsW0": -0.3
+        },
+        "RAG-Research-Assistant": {
+          "score": 9.9,
+          "level": "LOW",
+          "deltaVsW0": -0.3
+        },
+        "startupsense": {
+          "score": 24.3,
+          "level": "LOW",
+          "deltaVsW0": -0.7
+        },
+        "microservices-demo": {
+          "score": 32.7,
+          "level": "MEDIUM",
+          "deltaVsW0": -0.9
+        },
+        "nodejs_microservice": {
+          "score": 36.3,
+          "level": "MEDIUM",
+          "deltaVsW0": -1.1
+        },
+        "Test2-main": {
+          "score": 47.3,
+          "level": "MEDIUM",
+          "deltaVsW0": -1.3
+        },
+        "go-kit": {
+          "score": 51.3,
+          "level": "HIGH",
+          "deltaVsW0": -1
+        },
+        "spring-cloud-alibaba": {
+          "score": 41.4,
+          "level": "MEDIUM",
+          "deltaVsW0": -0.7
+        }
+      }
+    },
+    {
+      "id": "OAT_broken_fragile_minus20",
+      "label": "OAT broken_fragile minus20 (renorm 100)",
+      "weights": {
+        "coupling": 16.4609,
+        "criticality": 16.4609,
+        "spof": 20.5761,
+        "cycles": 16.4609,
+        "external_exposure": 8.2305,
+        "depth_propagation": 10.2881,
+        "broken_fragile": 11.5226
+      },
+      "spearmanRhoVsW0": 1,
+      "kendallTauVsW0": 1,
+      "meanAbsDeltaPts": 0.78,
+      "maxAbsDeltaPts": 1.4,
+      "bandFlipsOutOf9": 1,
+      "perRepo": {
+        "CurdJavaDemo": {
+          "score": 17.1,
+          "level": "LOW",
+          "deltaVsW0": 0.5
+        },
+        "AI-Customer-Feedback": {
+          "score": 10.5,
+          "level": "LOW",
+          "deltaVsW0": 0.3
+        },
+        "RAG-Research-Assistant": {
+          "score": 10.5,
+          "level": "LOW",
+          "deltaVsW0": 0.3
+        },
+        "startupsense": {
+          "score": 25.7,
+          "level": "MEDIUM",
+          "deltaVsW0": 0.7
+        },
+        "microservices-demo": {
+          "score": 34.6,
+          "level": "MEDIUM",
+          "deltaVsW0": 1
+        },
+        "nodejs_microservice": {
+          "score": 38.4,
+          "level": "MEDIUM",
+          "deltaVsW0": 1
+        },
+        "Test2-main": {
+          "score": 50,
+          "level": "HIGH",
+          "deltaVsW0": 1.4
+        },
+        "go-kit": {
+          "score": 53.3,
+          "level": "HIGH",
+          "deltaVsW0": 1
+        },
+        "spring-cloud-alibaba": {
+          "score": 42.9,
+          "level": "MEDIUM",
+          "deltaVsW0": 0.8
+        }
+      }
+    }
+  ],
+  "graphBaselineCorrelations": {
+    "vsDensity": {
+      "pearsonR": -0.75,
+      "spearmanRho": -0.7143
+    },
+    "vsAvgTotalDegree": {
+      "pearsonR": 0.706,
+      "spearmanRho": 0.7479
+    },
+    "vsMaxPageRank": {
+      "pearsonR": -0.81,
+      "spearmanRho": -0.7479
+    },
+    "vsOpSpofCount": {
+      "pearsonR": 0.8422,
+      "spearmanRho": 0.8824
+    }
+  }
+}

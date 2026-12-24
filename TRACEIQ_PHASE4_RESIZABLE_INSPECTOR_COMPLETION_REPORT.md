@@ -1,16 +1,16 @@
 # TRACEIQ — Phase 4: Adjustable Architecture Graph Inspector Completion Report
 
 **Date:** 2026-12-22  
-**Repository:** `C:\Users\prana\OneDrive\Desktop\final year project\TRACEIQ`  
+**Repository:** `C:\Users\<username>\TRACEIQ`  
 **Branch:** `main`  
 **HEAD Commit:** `17f5e64a9e4a706ec039f04cef3a685b10e0c6c3` (unchanged)  
-**Verified Backup:** `C:\Users\prana\TRACEIQ-final-verified-backup-20261220` (`git fsck --full --strict` exit `0`)
+**Verified Backup:** `C:\Users\<username>\TRACEIQ-final-verified-backup` (`git fsck --full --strict` exit `0`)
 
 ---
 
 ## 1. Objective and Implementation Summary
 
-Phase 4 implemented an adjustable, accessible horizontal split between the Architecture Graph canvas and the right-side Inspector (`ArchitectureDetailsPanel` and `ExecutionPathInspector`) inside [ArchitecturePage.tsx](file:///C:/Users/prana/OneDrive/Desktop/final%20year%20project/TRACEIQ/src/components/pages/ArchitecturePage.tsx).
+Phase 4 implemented an adjustable, accessible horizontal split between the Architecture Graph canvas and the right-side Inspector (`ArchitectureDetailsPanel` and `ExecutionPathInspector`) inside [ArchitecturePage.tsx](src/components/pages/ArchitecturePage.tsx).
 
 Users can drag the shared vertical divider or resize via keyboard arrow keys to allocate more space either to the Architecture Graph or to the right-side Inspector without losing node/edge selection, zoom/pan viewport state, search/filter state, or active Execution Path inspection (`Trace Execution Path` and current step index).
 
@@ -19,14 +19,14 @@ Users can drag the shared vertical divider or resize via keyboard arrow keys to 
 ## 2. Files Created and Modified
 
 **Created (3 files):**
-- [src/utils/inspectorResize.ts](file:///C:/Users/prana/OneDrive/Desktop/final%20year%20project/TRACEIQ/src/utils/inspectorResize.ts) — Responsive bounds (`computeInspectorBounds`), default width calculation (`getDefaultInspectorWidth`), clamping (`clampInspectorWidth`), and keyboard step constants (`KEYBOARD_RESIZE_STEP`, `KEYBOARD_RESIZE_LARGE_STEP`).
-- [scripts/test-phase4-resizable-inspector.ts](file:///C:/Users/prana/OneDrive/Desktop/final%20year%20project/TRACEIQ/scripts/test-phase4-resizable-inspector.ts) — Phase 4 constraint math and live Chrome Puppeteer regression suite (`P4-UNIT`, `P4-01`..`P4-12`).
-- [TRACEIQ_PHASE4_RESIZABLE_INSPECTOR_COMPLETION_REPORT.md](file:///C:/Users/prana/OneDrive/Desktop/final%20year%20project/TRACEIQ/TRACEIQ_PHASE4_RESIZABLE_INSPECTOR_COMPLETION_REPORT.md) — This completion report.
+- [src/utils/inspectorResize.ts](src/utils/inspectorResize.ts) — Responsive bounds (`computeInspectorBounds`), default width calculation (`getDefaultInspectorWidth`), clamping (`clampInspectorWidth`), and keyboard step constants (`KEYBOARD_RESIZE_STEP`, `KEYBOARD_RESIZE_LARGE_STEP`).
+- [scripts/test-phase4-resizable-inspector.ts](scripts/test-phase4-resizable-inspector.ts) — Phase 4 constraint math and live Chrome Puppeteer regression suite (`P4-UNIT`, `P4-01`..`P4-12`).
+- [TRACEIQ_PHASE4_RESIZABLE_INSPECTOR_COMPLETION_REPORT.md](TRACEIQ_PHASE4_RESIZABLE_INSPECTOR_COMPLETION_REPORT.md) — This completion report.
 
 **Modified (3 files):**
-- [src/components/pages/ArchitecturePage.tsx](file:///C:/Users/prana/OneDrive/Desktop/final%20year%20project/TRACEIQ/src/components/pages/ArchitecturePage.tsx) — Added `ResizeObserver`-backed container tracking, controlled inspector pane sizing (`effectiveInspectorWidth`), draggable & keyboard-accessible vertical separator (`data-testid="inspector-resize-divider"`), double-click/Enter reset, and narrow-screen stacked fallback (`< 768px`) without remounting `ArchitectureGraph`.
-- [src/components/details/ArchitectureDetailsPanel.tsx](file:///C:/Users/prana/OneDrive/Desktop/final%20year%20project/TRACEIQ/src/components/details/ArchitectureDetailsPanel.tsx) — Added `fillContainer`, `onResetWidth`, and `isCustomWidth` props plus accessible **Reset inspector width to default** control (`data-testid="reset-inspector-width"`) across entity, relationship, and empty-selection headers.
-- [src/components/details/ExecutionPathInspector.tsx](file:///C:/Users/prana/OneDrive/Desktop/final%20year%20project/TRACEIQ/src/components/details/ExecutionPathInspector.tsx) — Added `fillContainer`, `onResetWidth`, and `isCustomWidth` props plus accessible **Reset inspector width to default** control (`data-testid="reset-inspector-width"`) in the header bar.
+- [src/components/pages/ArchitecturePage.tsx](src/components/pages/ArchitecturePage.tsx) — Added `ResizeObserver`-backed container tracking, controlled inspector pane sizing (`effectiveInspectorWidth`), draggable & keyboard-accessible vertical separator (`data-testid="inspector-resize-divider"`), double-click/Enter reset, and narrow-screen stacked fallback (`< 768px`) without remounting `ArchitectureGraph`.
+- [src/components/details/ArchitectureDetailsPanel.tsx](src/components/details/ArchitectureDetailsPanel.tsx) — Added `fillContainer`, `onResetWidth`, and `isCustomWidth` props plus accessible **Reset inspector width to default** control (`data-testid="reset-inspector-width"`) across entity, relationship, and empty-selection headers.
+- [src/components/details/ExecutionPathInspector.tsx](src/components/details/ExecutionPathInspector.tsx) — Added `fillContainer`, `onResetWidth`, and `isCustomWidth` props plus accessible **Reset inspector width to default** control (`data-testid="reset-inspector-width"`) in the header bar.
 
 No Decision Center files, report components, language parsers (Java/Python/TypeScript/C#/Go), risk engines, simulation logic, or `package.json` dependencies were altered.
 
@@ -73,7 +73,7 @@ No Decision Center files, report components, language parsers (Java/Python/TypeS
 
 ## 6. Verification & Exact Test Results
 
-All builds, live Chromium Puppeteer checks, engine tests, and backend `pytest` runs were executed inside an isolated temporary workspace (`%TEMP%\traceiq-phase4-verify`) with external fixtures staged from `C:\Users\prana\TRACEIQ-External-Testing-Resources\testing files`. All checks ran **after** the final code edit.
+All builds, live Chromium Puppeteer checks, engine tests, and backend `pytest` runs were executed inside an isolated temporary workspace (`%TEMP%\traceiq-phase4-verify`) with external fixtures staged from `C:\Users\<username>\TRACEIQ-External-Testing-Resources\testing files`. All checks ran **after** the final code edit.
 
 ### Build & Type-Check Results
 | Check | Command | Result |
@@ -115,7 +115,7 @@ Executed against live Vite (`127.0.0.1:5173`) and Objective 2 Uvicorn (`127.0.0.
 - **Git HEAD & Branch:** `17f5e64a9e4a706ec039f04cef3a685b10e0c6c3` on `main`; `git fsck --full --strict` passed (`exit 0`). No commit, push, reset, clean, or history rewrite occurred.
 - **Git Status Delta vs. Pre-Phase-4 Baseline (`231` -> `234` entries):** Only the Phase 4 additions (`src/utils/inspectorResize.ts`, `scripts/test-phase4-resizable-inspector.ts`, `TRACEIQ_PHASE4_RESIZABLE_INSPECTOR_COMPLETION_REPORT.md`) were added to untracked status alongside the 3 modified UI files (`ArchitecturePage.tsx`, `ArchitectureDetailsPanel.tsx`, `ExecutionPathInspector.tsx`, which already held pre-existing `M` status).
 - **Forbidden Desktop Artifacts:** `0` (`node_modules`, `.venv`, and `dist` absent outside `.git`; `%TEMP%\traceiq-phase4-verify` removed after verification).
-- **Backup Integrity:** `C:\Users\prana\TRACEIQ-final-verified-backup-20261220` verified untouched (`git fsck --full --strict` exit `0`).
+- **Backup Integrity:** `C:\Users\<username>\TRACEIQ-final-verified-backup` verified untouched (`git fsck --full --strict` exit `0`).
 - **Repository Size Before vs. After:** Baseline `29,785,185` bytes (`28.41 MiB`, `575` files, `113` dirs) -> Post-Phase-4 `28.45 MiB` (`578` files, `114` dirs).
 
 ---

@@ -457,7 +457,7 @@ services:
       const curdPath = path.resolve('Testing Files', 'CurdJavaDemo.zip');
       const feedbackPath = path.resolve('Testing Files', 'AI-Customer-Feedback-Analyzer-main.zip');
 
-      const uploadViaBrowser = async (filePath: string) => {
+      const uploadViaBrowser = async (filePath: string, expectedTitlePart: string) => {
         await page.goto('http://127.0.0.1:5173', { waitUntil: 'networkidle0' });
         const openWsBtn = await page.evaluateHandle(() => {
           return Array.from(document.querySelectorAll('button')).find((b) => b.textContent?.includes('Open Workspace'));
@@ -482,7 +482,7 @@ services:
         const fileInput = await page.$('input[type="file"][accept=".zip"]');
         if (fileInput) await fileInput.uploadFile(filePath);
 
-        // Wait for complete
+        // Wait for complete & click Reconstruct Architecture, then wait for pipeline execution + new model mount
         for (let s = 1; s <= 15; s++) {
           await new Promise((r) => setTimeout(r, 1000));
           const text = await page.evaluate(() =>
@@ -494,7 +494,15 @@ services:
             });
             if (reconstructBtn && reconstructBtn.asElement()) {
               await (reconstructBtn.asElement() as any).click();
-              await new Promise((r) => setTimeout(r, 1500));
+              await page.waitForFunction(
+                (expected: string) => {
+                  const h2Text = document.querySelector('h2')?.textContent || '';
+                  return h2Text.includes(expected) && document.querySelectorAll('.react-flow__node').length > 0;
+                },
+                { timeout: 10000 },
+                expectedTitlePart
+              );
+              await new Promise((r) => setTimeout(r, 500));
             }
             break;
           }
@@ -510,9 +518,9 @@ services:
       };
 
       // Upload A -> Upload B -> Upload A
-      const runA1 = await uploadViaBrowser(curdPath);
-      const runB = await uploadViaBrowser(feedbackPath);
-      const runA2 = await uploadViaBrowser(curdPath);
+      const runA1 = await uploadViaBrowser(curdPath, 'StudentService');
+      const runB = await uploadViaBrowser(feedbackPath, 'AI Customer Feedback');
+      const runA2 = await uploadViaBrowser(curdPath, 'StudentService');
 
       const dur = Date.now() - start;
       const a1MatchesA2 =

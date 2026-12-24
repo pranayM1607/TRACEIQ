@@ -1,0 +1,24 @@
+# TRACEIQ — Research Contributions vs. Engineering Integration
+
+**Objective:** Explicitly separate core research/methodological contributions (defensible for an IEEE research paper) from supporting systems engineering, mapped strictly to verified source artifacts and experimental runs (`E1`–`E4`).
+
+---
+
+## 1. Methodological & Research Contributions (Primary Claims)
+
+| Contribution ID | Contribution Statement | Methodological Mechanism | Backing Source Evidence | Quantitative Empirical Verification |
+| :--- | :--- | :--- | :--- | :--- |
+| **C1** | **Semantics-Aware Dependency Projection (`G_dep`) & Operational SPOF Filtering** | Separates architectural containment/schema edges (`CONTAINS`, `EXPOSES`, `HAS_FIELD`, `REFERENCES_TYPE`, `IMPORTS`) from true operational coupling (`DEPENDENCY_RELATIONSHIP_TYPES`), restricting counterfactual path-disconnection SPOF tests to `OPERATIONAL_COMPONENT_CATEGORIES`. | `graphProjectionService.ts` / `graph_projection_service.py`; `componentClassifier.ts` / `classifier_service.py`; `spof_service.py` | **E4:** Eliminates artifact false positives (`dto`, `types-service`, `demo_pb2`, 9 REST endpoints on `startupsense`), reducing SPOF inflation vs unfiltered ablation `A1` by `37.5%`–`433%` while catching 1-caller transit bottlenecks missed by In-Degree (`B1`) and PageRank (`B2`) baselines. |
+| **C2** | **Canonical, Cross-Runtime Auditable 7-Dimension Risk Formulation with Deterministic Rounding Contract** | Computes $R \in [0, 100]$ via `phase2-unified-7dim-v1` (single-source formula across SPOF, concentration, cycles, coupling, depth, broken links, and unknowns) under a unified exact decimal `ROUND_HALF_UP` contract (`round_half_up` / `roundHalfUp`) plus explicit `CompletenessStatus`. | `unifiedRiskEngine.ts` / `unified_risk_engine.py`; `objective2AnalysisEngine.ts`; `complexity_service.py` | **E1:** Exact parity verified across all baseline repos (`test-cross-engine-parity.ts`, `test-phase6-metrics.ts`, `131` pytest passing), exact `.125 -> .13` boundaries passing, `+/-20%` weight perturbation bounded to `+/-2.10` points. |
+| **C3** | **Additive Sequential Counterfactual Simulation with Decoupled Contract-Breakage Exposure** | Applies ordered immutable mutations ($M_0 \to M_1 \to \dots \to M_k$) where step deltas conserve $\sum_t (R_t - R_{t-1}) = R_k - R_0$ in the modeled structural risk ledger (`modeled_risk_ledger`), while exposing removed-edge contract breakage separately via `exposure_adjusted_score`. | `changeSimulatorEngine.ts`; `simulation_service.py` | **E1 & E4:** `9/9` simulation suites + `14` pytest assertions + `10` cross-engine parity scenarios passing (`15.4/15.4`, `1.1/1.1`); on `CurdJavaDemo`, `inputImmutable=true`, `netDelta = sumStepDeltas = -5.4`, and `brokenDepsCount=1` surfaces `callerBreakageAdjusted = 24.6` without altering `R_3 = 11.2`. |
+| **C4** | **Granularity-Aware Polyglot Reconstruction Benchmark & Archive-Verified Evidence Contract** | Couples zero-build multi-language static recovery (including JLS Phase 1–3 overload/varargs resolution and Celery `send_task`/`apply_async` routing) with strict `SourceEvidence` provenance and deduplicated set-based IR evaluation separating pair match, exact typed match, and granularity tiers. | `javaMavenAnalyzer.ts`, `pythonAnalyzer.ts`, `typescriptAnalyzer.ts`, `csharpAnalyzer.ts`, `goAnalyzer.ts`, `evaluate_accuracy.ts` | **E1, E2 & E3:** `124/124` (`100%`) archive file existence in `E1` (`0` missing source lines); `8/8` negative controls & `8/8` evaluator checks passing; `Test2-main.zip` unseen benchmark (`E2`) achieves `1.000` direction accuracy (`0.9231` type accuracy); `E3` scales to `204,838` LOC in `1.99s` (`<= 126.05 MB` heap). |
+
+---
+
+## 2. Systems Engineering & Integration Artifacts (Necessary Infrastructure, Not Claimed as Theoretical Novelty)
+
+To prevent overclaiming engineering deliverables as research breakthroughs, the following capabilities are explicitly positioned as **supporting platform infrastructure**:
+- **Browser Web Worker ZIP Ingestion & Dual-Runtime UI:** Client-side `zipExtraction.worker.ts` fallback/worker isolation, React `@xyflow/react` layered canvas, resizable Decision Center inspector, and `jspdf`/`docx` report exporters.
+- **Execution Flow Overlay Heuristic:** `executionFlowEngine.ts` step reconstruction (`0` fabricated steps, explicitly marking confirmed vs. inferred vs. unresolved).
+- **Grounded AI Copilot & SSE Failover:** Secret redaction (`secretRedactor.ts`), context-chunk SHA-256 caching, provider failover, and SSE heartbeat/disconnect resilience (`9` pytest assertions in `test_assistant_sse.py`).
+- **Dual-Stack Deployment Isolation:** `%TEMP%\traceiq-live-runtime` launch isolation keeping the repository lean (`~28–30 MB`) while maintaining live `8001` / `5173` unified services.

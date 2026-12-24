@@ -145,7 +145,7 @@ $$\text{Remediation Delta} = R(G_{\text{projected}}) - R(G_{\text{current}})$$
 
 ## 6. Real Chrome Browser Screenshot Directory Index
 
-All screenshots captured during live headless Chrome browser execution are permanently indexed in the artifacts repository (`C:\Users\prana\.gemini\antigravity\brain\4c9022f2-fd9a-4c1a-a145-36900b84d7b8`):
+All screenshots captured during live headless Chrome browser execution are permanently indexed in the artifacts repository (`%USERPROFILE%\.gemini\antigravity\brain\<conversation-id>`):
 
 1. **`obj4_1_decision_center_overview.png`**  
    *Description:* Decision Center Executive Overview. Displays Modeled Structural Risk (55/100 [HIGH]), Single Points of Failure (10 articulation points), Dependency Density (3.8%), and the Expandable Engineering Metric Glossary.

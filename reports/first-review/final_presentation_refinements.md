@@ -2,9 +2,9 @@
 
 **Document Version:** 1.0  
 **Date:** October 13, 2026  
-**Presentation Deck:** [`reports/first-review/TraceIQ_First_Review_Presentation_Animated.pptx`](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/reports/first-review/TraceIQ_First_Review_Presentation_Animated.pptx)  
-**Slide Previews Directory:** [`reports/first-review/slides_preview_animated/`](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/reports/first-review/slides_preview_animated/)  
-**Safety Backup:** [`scratch/TraceIQ_before_final_refinements.pptx`](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/scratch/TraceIQ_before_final_refinements.pptx)
+**Presentation Deck:** [`reports/first-review/TraceIQ_First_Review_Presentation_Animated.pptx`](TraceIQ_First_Review_Presentation_Animated.pptx)  
+**Slide Previews Directory:** [`reports/first-review/slides_preview_animated/`](slides_preview_animated)  
+**Safety Backup:** `scratch/TraceIQ_before_final_refinements.pptx` (excluded from GitHub release staging)
 
 ---
 
@@ -84,18 +84,18 @@ Across all 14 slides, all review labels and dates were comprehensively cleansed:
 1. **Slide Count Verification:** Exactly 14 slides confirmed in the deck (`Count = 14`).
 2. **Text Scanning Verification:** An automated regex sweep across all shapes on all 14 slides confirmed **0 occurrences** of `First Review`, `First Project Review`, `October 12–16, 2026`, or `October 2026`.
 3. **PowerPoint COM SlideShow Playback Test:** Executed `scratch/test_slideshow_playback.ps1`. The presentation launched into full slideshow mode and stepped sequentially through all 14 slides and entrance animations without any COM runtime errors or visual clipping.
-4. **1080p Slide Preview Exports:** All 14 slides were exported at full $1920 \times 1080$ resolution to [`reports/first-review/slides_preview_animated/`](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/reports/first-review/slides_preview_animated/):
-   - [`slide_01.png`](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/reports/first-review/slides_preview_animated/slide_01.png) — Title Slide (clean badges, verified details)
-   - [`slide_02.png`](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/reports/first-review/slides_preview_animated/slide_02.png) — Agenda (clean topic 10)
-   - [`slide_03.png`](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/reports/first-review/slides_preview_animated/slide_03.png) — Problem Statement & Solution
-   - [`slide_04.png`](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/reports/first-review/slides_preview_animated/slide_04.png) — Literature Survey & Research Gap
-   - [`slide_05.png`](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/reports/first-review/slides_preview_animated/slide_05.png) — Objectives (clean status labels)
-   - [`slide_06.png`](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/reports/first-review/slides_preview_animated/slide_06.png) — System Architecture (single `SOURCE ANALYZER` node)
-   - [`slide_07.png`](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/reports/first-review/slides_preview_animated/slide_07.png) — System Workflow (rich cards + summary strip)
-   - [`slide_08.png`](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/reports/first-review/slides_preview_animated/slide_08.png) — Demo: Repository Ingestion & Inventory
-   - [`slide_09.png`](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/reports/first-review/slides_preview_animated/slide_09.png) — Demo: Interactive Architecture Graph
-   - [`slide_10.png`](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/reports/first-review/slides_preview_animated/slide_10.png) — Demo: Verifiable Source Evidence
-   - [`slide_11.png`](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/reports/first-review/slides_preview_animated/slide_11.png) — Challenges and Solutions
-   - [`slide_12.png`](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/reports/first-review/slides_preview_animated/slide_12.png) — Current Progress and Future Work
-   - [`slide_13.png`](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/reports/first-review/slides_preview_animated/slide_13.png) — Conclusion & Next Steps
-   - [`slide_14.png`](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/reports/first-review/slides_preview_animated/slide_14.png) — Thank You & Discussion
+4. **1080p Slide Preview Exports:** All 14 slides were exported at full $1920 \times 1080$ resolution to [`reports/first-review/slides_preview_animated/`](slides_preview_animated):
+   - [`slide_01.png`](slides_preview_animated/slide_01.png) — Title Slide (clean badges, verified details)
+   - [`slide_02.png`](slides_preview_animated/slide_02.png) — Agenda (clean topic 10)
+   - [`slide_03.png`](slides_preview_animated/slide_03.png) — Problem Statement & Solution
+   - [`slide_04.png`](slides_preview_animated/slide_04.png) — Literature Survey & Research Gap
+   - [`slide_05.png`](slides_preview_animated/slide_05.png) — Objectives (clean status labels)
+   - [`slide_06.png`](slides_preview_animated/slide_06.png) — System Architecture (single `SOURCE ANALYZER` node)
+   - [`slide_07.png`](slides_preview_animated/slide_07.png) — System Workflow (rich cards + summary strip)
+   - [`slide_08.png`](slides_preview_animated/slide_08.png) — Demo: Repository Ingestion & Inventory
+   - [`slide_09.png`](slides_preview_animated/slide_09.png) — Demo: Interactive Architecture Graph
+   - [`slide_10.png`](slides_preview_animated/slide_10.png) — Demo: Verifiable Source Evidence
+   - [`slide_11.png`](slides_preview_animated/slide_11.png) — Challenges and Solutions
+   - [`slide_12.png`](slides_preview_animated/slide_12.png) — Current Progress and Future Work
+   - [`slide_13.png`](slides_preview_animated/slide_13.png) — Conclusion & Next Steps
+   - [`slide_14.png`](slides_preview_animated/slide_14.png) — Thank You & Discussion

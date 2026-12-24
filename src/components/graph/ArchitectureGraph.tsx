@@ -420,52 +420,56 @@ const GraphCanvasInner: React.FC<ArchitectureGraphProps> = ({
           zoomOnPinch={true}
           panOnDrag={true}
         >
-          <Background variant={BackgroundVariant.Dots} gap={20} size={1.2} color="#cbd5e1" />
+          {isVisible && (
+            <Background variant={BackgroundVariant.Dots} gap={20} size={1.2} color="#cbd5e1" />
+          )}
           <Controls
             position="bottom-left"
             className="!bg-white !border !border-slate-200 !shadow-sm !rounded-lg overflow-hidden"
             showInteractive={false}
           />
           {/* MiniMap: Compact, unobtrusive (155px x 112px) */}
-          <MiniMap
-            position="bottom-right"
-            style={{ width: 155, height: 112 }}
-            className="!bg-slate-900 !border-2 !border-slate-700 !rounded-xl !shadow-lg overflow-hidden !m-3 hidden sm:block"
-            nodeColor={(node: any) => {
-              const entity = node.data?.entity;
-              const isDimmed = node.data?.isDimmed;
-              if (isDimmed) return '#64748b';
-              switch (entity?.type || node.type) {
-                case 'Service':
-                case 'serviceNode':
-                  return '#3b82f6';
-                case 'Database':
-                case 'databaseNode':
-                  return '#10b981';
-                case 'API':
-                case 'apiNode':
-                  return '#14b8a6';
-                case 'Module':
-                case 'moduleNode':
-                  return '#8b5cf6';
-                case 'Library':
-                case 'libraryNode':
-                  return '#06b6d4';
-                case 'External System':
-                case 'externalNode':
-                  return '#f59e0b';
-                default:
-                  return '#94a3b8';
-              }
-            }}
-            nodeStrokeColor="#0f172a"
-            nodeStrokeWidth={2}
-            nodeBorderRadius={4}
-            maskColor="rgba(15, 23, 42, 0.7)"
-            maskStrokeColor="#3b82f6"
-            zoomable
-            pannable
-          />
+          {isVisible && (
+            <MiniMap
+              position="bottom-right"
+              style={{ width: 155, height: 112 }}
+              className="!bg-slate-900 !border-2 !border-slate-700 !rounded-xl !shadow-lg overflow-hidden !m-3 hidden sm:block"
+              nodeColor={(node: any) => {
+                const entity = node.data?.entity;
+                const isDimmed = node.data?.isDimmed;
+                if (isDimmed) return '#64748b';
+                switch (entity?.type || node.type) {
+                  case 'Service':
+                  case 'serviceNode':
+                    return '#3b82f6';
+                  case 'Database':
+                  case 'databaseNode':
+                    return '#10b981';
+                  case 'API':
+                  case 'apiNode':
+                    return '#14b8a6';
+                  case 'Module':
+                  case 'moduleNode':
+                    return '#8b5cf6';
+                  case 'Library':
+                  case 'libraryNode':
+                    return '#06b6d4';
+                  case 'External System':
+                  case 'externalNode':
+                    return '#f59e0b';
+                  default:
+                    return '#94a3b8';
+                }
+              }}
+              nodeStrokeColor="#0f172a"
+              nodeStrokeWidth={2}
+              nodeBorderRadius={4}
+              maskColor="rgba(15, 23, 42, 0.7)"
+              maskStrokeColor="#3b82f6"
+              zoomable
+              pannable
+            />
+          )}
         </ReactFlow>
 
         {/* Interactive Legend overlay */}

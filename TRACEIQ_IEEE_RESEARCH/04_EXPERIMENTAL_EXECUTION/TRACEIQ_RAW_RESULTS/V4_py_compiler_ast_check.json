@@ -1,0 +1,224 @@
+{
+  "pythonRuntimeVersion": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+  "stdlibModule": "ast.parse",
+  "archives": [
+    {
+      "archive": "Test2-main.zip",
+      "pyFilesParsed": 34,
+      "syntaxErrors": 0,
+      "astClasses": 25,
+      "astFunctions": 71,
+      "astImportStmts": 36,
+      "astImportFromStmts": 92,
+      "astCallExpressions": 553,
+      "astDirectNameCalls": 229,
+      "astSelfAttrChainedCalls": 18,
+      "perFileSample": [
+        {
+          "file": "Test2-main/app/__init__.py",
+          "classes": 0,
+          "functions": 0,
+          "imports": 0,
+          "calls": 0,
+          "selfAttrChainedCalls": 0
+        },
+        {
+          "file": "Test2-main/app/agents/__init__.py",
+          "classes": 0,
+          "functions": 0,
+          "imports": 0,
+          "calls": 0,
+          "selfAttrChainedCalls": 0
+        },
+        {
+          "file": "Test2-main/app/agents/flight_agent.py",
+          "classes": 1,
+          "functions": 3,
+          "imports": 4,
+          "calls": 47,
+          "selfAttrChainedCalls": 4
+        },
+        {
+          "file": "Test2-main/app/agents/hotel_agent.py",
+          "classes": 1,
+          "functions": 5,
+          "imports": 4,
+          "calls": 34,
+          "selfAttrChainedCalls": 1
+        },
+        {
+          "file": "Test2-main/app/agents/itinerary_agent.py",
+          "classes": 1,
+          "functions": 2,
+          "imports": 3,
+          "calls": 19,
+          "selfAttrChainedCalls": 0
+        },
+        {
+          "file": "Test2-main/app/agents/orchestrator.py",
+          "classes": 1,
+          "functions": 3,
+          "imports": 4,
+          "calls": 33,
+          "selfAttrChainedCalls": 0
+        },
+        {
+          "file": "Test2-main/app/agents/research_agent.py",
+          "classes": 1,
+          "functions": 2,
+          "imports": 2,
+          "calls": 9,
+          "selfAttrChainedCalls": 1
+        },
+        {
+          "file": "Test2-main/app/agents/weather_agent.py",
+          "classes": 1,
+          "functions": 2,
+          "imports": 2,
+          "calls": 9,
+          "selfAttrChainedCalls": 1
+        },
+        {
+          "file": "Test2-main/app/config.py",
+          "classes": 1,
+          "functions": 1,
+          "imports": 2,
+          "calls": 2,
+          "selfAttrChainedCalls": 0
+        },
+        {
+          "file": "Test2-main/app/graph.py",
+          "classes": 1,
+          "functions": 8,
+          "imports": 12,
+          "calls": 57,
+          "selfAttrChainedCalls": 9
+        },
+        {
+          "file": "Test2-main/app/main.py",
+          "classes": 0,
+          "functions": 4,
+          "imports": 8,
+          "calls": 30,
+          "selfAttrChainedCalls": 0
+        },
+        {
+          "file": "Test2-main/app/models.py",
+          "classes": 11,
+          "functions": 0,
+          "imports": 2,
+          "calls": 21,
+          "selfAttrChainedCalls": 0
+        },
+        {
+          "file": "Test2-main/app/rag_service.py",
+          "classes": 0,
+          "functions": 3,
+          "imports": 9,
+          "calls": 13,
+          "selfAttrChainedCalls": 0
+        },
+        {
+          "file": "Test2-main/app/services/__init__.py",
+          "classes": 0,
+          "functions": 0,
+          "imports": 0,
+          "calls": 0,
+          "selfAttrChainedCalls": 0
+        },
+        {
+          "file": "Test2-main/app/services/airport.py",
+          "classes": 1,
+          "functions": 7,
+          "imports": 4,
+          "calls": 60,
+          "selfAttrChainedCalls": 2
+        },
+        {
+          "file": "Test2-main/app/services/flight_api.py",
+          "classes": 1,
+          "functions": 3,
+          "imports": 3,
+          "calls": 6,
+          "selfAttrChainedCalls": 0
+        },
+        {
+          "file": "Test2-main/app/services/gemini.py",
+          "classes": 0,
+          "functions": 4,
+          "imports": 9,
+          "calls": 23,
+          "selfAttrChainedCalls": 0
+        },
+        {
+          "file": "Test2-main/app/services/hotel_api.py",
+          "classes": 1,
+          "functions": 3,
+          "imports": 3,
+          "calls": 6,
+          "selfAttrChainedCalls": 0
+        },
+        {
+          "file": "Test2-main/app/services/openweather.py",
+          "classes": 1,
+          "functions": 5,
+          "imports": 4,
+          "calls": 31,
+          "selfAttrChainedCalls": 0
+        },
+        {
+          "file": "Test2-main/app/services/tavily.py",
+          "classes": 1,
+          "functions": 2,
+          "imports": 3,
+          "calls": 11,
+          "selfAttrChainedCalls": 0
+        }
+      ]
+    },
+    {
+      "archive": "RAG-Research-Assistant-main.zip",
+      "pyFilesParsed": 1,
+      "syntaxErrors": 0,
+      "astClasses": 0,
+      "astFunctions": 0,
+      "astImportStmts": 2,
+      "astImportFromStmts": 5,
+      "astCallExpressions": 44,
+      "astDirectNameCalls": 11,
+      "astSelfAttrChainedCalls": 0,
+      "perFileSample": [
+        {
+          "file": "RAG-Research-Assistant-main/app.py",
+          "classes": 0,
+          "functions": 0,
+          "imports": 7,
+          "calls": 44,
+          "selfAttrChainedCalls": 0
+        }
+      ]
+    },
+    {
+      "archive": "AI-Customer-Feedback-Analyzer-main.zip",
+      "pyFilesParsed": 1,
+      "syntaxErrors": 0,
+      "astClasses": 0,
+      "astFunctions": 0,
+      "astImportStmts": 5,
+      "astImportFromStmts": 1,
+      "astCallExpressions": 69,
+      "astDirectNameCalls": 13,
+      "astSelfAttrChainedCalls": 0,
+      "perFileSample": [
+        {
+          "file": "AI-Customer-Feedback-Analyzer-main/app.py",
+          "classes": 0,
+          "functions": 0,
+          "imports": 6,
+          "calls": 69,
+          "selfAttrChainedCalls": 0
+        }
+      ]
+    }
+  ]
+}

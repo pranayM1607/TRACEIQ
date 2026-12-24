@@ -1,0 +1,39 @@
+{
+  "controlledGraphPyAnalysis": {
+    "pythonVersion": "3.13.15",
+    "nodeCount": 7,
+    "edgeCount": 9,
+    "density": 0.2143,
+    "avgTotalDegree": 2.57,
+    "riskScore": 48.1,
+    "riskLevel": "MEDIUM",
+    "opSpofs": [
+      "cache",
+      "choke",
+      "core"
+    ],
+    "matchesTsControlledExpectation": true,
+    "coreUpstreamCallers": [
+      "choke",
+      "gw",
+      "svcA",
+      "svcB"
+    ],
+    "cacheUpstreamCallers": [
+      "choke",
+      "core",
+      "gw",
+      "svcA",
+      "svcB"
+    ]
+  },
+  "controlledPySimulation": {
+    "r0": 48.1,
+    "rn": 30.5,
+    "netDelta": -17.6,
+    "ledgerSum": -17.6,
+    "deltaConserved": true,
+    "brokenDepsCount": 1,
+    "exposureAdjusted": 56.1
+  }
+}

@@ -2,7 +2,7 @@
 
 **Audit Date:** November 22, 2026  
 **Status:** COMPLETED & FULLY VERIFIED (100% Functionality Preserved)  
-**Target Root:** `C:\Users\prana\OneDrive\Desktop\final year project\TRACEIQ`
+**Target Root:** `C:\Users\<username>\TRACEIQ`
 
 ---
 

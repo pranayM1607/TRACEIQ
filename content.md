@@ -159,23 +159,23 @@ Existing tooling divides into disconnected silos: AST/static code tools operate 
 
 ## Chapter 4 — Technology Stack
 
-Every dependency below was verified directly in [package.json](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/package.json), [objective2/backend/requirements.txt](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/objective2/backend/requirements.txt), and backend/runtime files.
+Every dependency below was verified directly in [package.json](package.json), [objective2/backend/requirements.txt](objective2/backend/requirements.txt), and backend/runtime files.
 
 | Layer | Technology / Package | Version / Spec | Purpose & Where Used in TRACEIQ |
 | :--- | :--- | :--- | :--- |
-| **Frontend UI** | `react`, `react-dom` | `^19.2.8` | Component UI across Landing Page, Workspace pages, Modals, Decision Center, and Copilot ([src/](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/src/App.tsx)) |
+| **Frontend UI** | `react`, `react-dom` | `^19.2.8` | Component UI across Landing Page, Workspace pages, Modals, Decision Center, and Copilot ([src/](src/App.tsx)) |
 | **Language (Client)** | `typescript` | `~6.0.2` | Strict static typing for IR schemas, analyzers, risk/simulation engines, and UI |
 | **Build & Styling** | `vite`, `tailwindcss`, `@tailwindcss/vite` | `^8.2.2` / `^4.3.3` | Dev server (`:5173`), `/api` proxy to `:8001`, production bundling, utility CSS (`clsx`, `tailwind-merge`) |
 | **Icons** | `lucide-react` | `^1.33.0` | Consistent vector iconography across Sidebar, Decision Center, Graph, and Reports |
-| **Graph Rendering & Layout** | `@xyflow/react`, `@dagrejs/dagre` | `^12.11.3` / `^3.1.1` | Interactive ReactFlow canvas ([ArchitectureGraph.tsx](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/src/components/graph/ArchitectureGraph.tsx)) and layout base ([graphLayout.ts](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/src/engine/graphLayout.ts)) |
-| **Archive Handling** | `jszip` | `^3.10.1` | In-browser ZIP decompression ([codebaseAnalyzer.ts](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/src/engine/codebaseAnalyzer.ts)) and OOXML validation |
-| **Report Export** | `jspdf`, `jspdf-autotable`, `docx` | `^4.2.1` / `^5.0.9` / `^9.19.0` | PDF generation ([pdfExporter.ts](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/src/reporting/pdfExporter.ts)), Word OOXML export ([docxExporter.ts](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/src/reporting/docxExporter.ts)), HTML5 Canvas PNG renderer ([diagramRenderer.ts](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/src/reporting/diagramRenderer.ts)) |
-| **Backend API** | `fastapi`, `uvicorn`, `pydantic` | `>=0.110.0` / `>=0.28.0` / `>=2.6.0` | Async REST/SSE API server on `127.0.0.1:8001` ([objective2/backend/app/main.py](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/objective2/backend/app/main.py)) |
+| **Graph Rendering & Layout** | `@xyflow/react`, `@dagrejs/dagre` | `^12.11.3` / `^3.1.1` | Interactive ReactFlow canvas ([ArchitectureGraph.tsx](src/components/graph/ArchitectureGraph.tsx)) and layout base ([graphLayout.ts](src/engine/graphLayout.ts)) |
+| **Archive Handling** | `jszip` | `^3.10.1` | In-browser ZIP decompression ([codebaseAnalyzer.ts](src/engine/codebaseAnalyzer.ts)) and OOXML validation |
+| **Report Export** | `jspdf`, `jspdf-autotable`, `docx` | `^4.2.1` / `^5.0.9` / `^9.19.0` | PDF generation ([pdfExporter.ts](src/reporting/pdfExporter.ts)), Word OOXML export ([docxExporter.ts](src/reporting/docxExporter.ts)), HTML5 Canvas PNG renderer ([diagramRenderer.ts](src/reporting/diagramRenderer.ts)) |
+| **Backend API** | `fastapi`, `uvicorn`, `pydantic` | `>=0.110.0` / `>=0.28.0` / `>=2.6.0` | Async REST/SSE API server on `127.0.0.1:8001` ([objective2/backend/app/main.py](objective2/backend/app/main.py)) |
 | **Backend Graph Engine** | `networkx` | `>=3.2.1` | Authoritative graph projections, Brandes centrality, PageRank, Johnson cycles, SCCs, counterfactual SPOFs |
-| **Database** | `sqlalchemy`, SQLite | `>=2.0.28` (`sqlite:///./objective2.db`) | Persisting `ProjectRecord` (`projects`) and `AnalysisRecord` (`analysis_runs`) ([models/database.py](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/objective2/backend/app/models/database.py)) |
-| **AI / LLM Providers** | `groq` SDK (`openai/gpt-oss-120b`), `google-genai` (`gemini-2.5-flash`) | Env-configured | Active primary -> backup AI failover ([failover_manager.py](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/objective2/backend/app/assistant/failover_manager.py)); `grok_provider.py` & `openai_provider.py` preserved modularly outside active sequence |
+| **Database** | `sqlalchemy`, SQLite | `>=2.0.28` (`sqlite:///./objective2.db`) | Persisting `ProjectRecord` (`projects`) and `AnalysisRecord` (`analysis_runs`) ([models/database.py](objective2/backend/app/models/database.py)) |
+| **AI / LLM Providers** | `groq` SDK (`openai/gpt-oss-120b`), `google-genai` (`gemini-2.5-flash`) | Env-configured | Active primary -> backup AI failover ([failover_manager.py](objective2/backend/app/assistant/failover_manager.py)); `grok_provider.py` & `openai_provider.py` preserved modularly outside active sequence |
 | **Testing & Linting** | `pytest`, `httpx`, `tsx`, `puppeteer-core`, `oxlint` | `pytest>=8.1.0`, `^25.11.0`, `^1.79.0` | Backend unit/ASGI tests, TypeScript unit & cross-engine parity runners, headless Chromium E2E checks, static lint |
-| **Runtime Launcher** | PowerShell + `%TEMP%\traceiq-live-runtime` | Python 3.13 + Node | Syncs source into isolated `%TEMP%` runtime keeping Desktop repo ~29 MiB ([scripts/start-traceiq.ps1](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/scripts/start-traceiq.ps1)) |
+| **Runtime Launcher** | PowerShell + `%TEMP%\traceiq-live-runtime` | Python 3.13 + Node | Syncs source into isolated `%TEMP%` runtime keeping Desktop repo ~29 MiB ([scripts/start-traceiq.ps1](scripts/start-traceiq.ps1)) |
 
 ---
 
@@ -743,17 +743,17 @@ All verification runs below executed against the final codebase (`%TEMP%\traceiq
 | :--- | :--- | :--- |
 | `tsc -b && vite build` | Root TypeScript type-check & production Vite bundle | **PASSED** (`2256` modules, `704ms`) |
 | `pytest tests -q` (`objective2/backend`) | Backend Graph, Risk, SPOF, Simulation, SSE, Failover, SHA-256 cache, Upload | **129 passed, 2 skipped** |
-| [scripts/test-final-refinement.ts](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/scripts/test-final-refinement.ts) | `CurdJavaDemo` accuracy (`13` ents, `18` `CONFIRMED` rels, `7/7` paths), secret redaction across model/JSON/PDF/DOCX/UI, headerless 9-route UI, `Ctrl+K`, live PDF/DOCX/JSON downloads | **5 passed, 0 failed** |
-| [scripts/test-phase6-reporting.ts](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/scripts/test-phase6-reporting.ts) | 13 report sections, empty guards, PDF/DOCX/JSON parity, Word 16 COM render (`17` pages, `17` tables, PNG diagram), 65-node stress test (`0` width warnings) | **13 passed, 0 failed** |
-| [scripts/test-phase5-decision-center.ts](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/scripts/test-phase5-decision-center.ts) | 4-pillar Decision Center tabs, deep links, graph/inspector state retention, `CurdJavaDemo` upload (`18 CONFIRMED, 0 INFERRED, 0 UNRESOLVED`), 4-link sidebar | **8 passed, 0 failed** |
-| [scripts/test-phase4-resizable-inspector.ts](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/scripts/test-phase4-resizable-inspector.ts) | Pointer & keyboard resizing, clamp constraints (`>=280px` / `>=360px`), reset, narrow responsive layout | **11 passed, 0 failed** |
-| [scripts/run_phase5_regression_tests.ts](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/scripts/run_phase5_regression_tests.ts) | Built-in ZIP, `CurdJavaDemo`, Python app, multi-module Maven, `1,234`-file stress (`<2s`), 30-level nesting, cycles, corrupt ZIP, A->B->A upload isolation, downstream parity, determinism | **12 passed, 0 failed** |
-| [scripts/verify_browser_graph.ts](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/scripts/verify_browser_graph.ts) | Headless Chrome mount & zero console/page errors | **PASSED** (`0` errors) |
-| [scripts/test-phase2-springboot.ts](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/scripts/test-phase2-springboot.ts) | Spring Boot `@RestController`, `@Component`/`@Bean`, DI, JPA, Feign, RestTemplate/WebClient, Kafka, `CurdJavaDemo` | **9 passed, 0 failed** |
-| [scripts/test-phase3-execution-flow.ts](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/scripts/test-phase3-execution-flow.ts) | Static execution flow reconstruction across Java/Python/TS/async/cycle guards/`CurdJavaDemo` | **13 passed, 0 failed** |
-| [scripts/test_phase2_java.ts](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/scripts/test_phase2_java.ts), [test_phase3_python.ts](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/scripts/test_phase3_python.ts), [test_phase4_ts.ts](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/scripts/test_phase4_ts.ts) | Java (`23/23`), Python (`12/12`), TypeScript (`12/12`) symbol resolution & `NEG-01..08` | **47 passed, 0 failed** |
-| [scripts/test-phase7-csharp.ts](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/scripts/test-phase7-csharp.ts) & [scripts/test-phase8-go.ts](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/scripts/test-phase8-go.ts) | C# / ASP.NET Core / EF Core (`10/10`) and Go / Gin / Echo / GORM / goroutines (`10/10`) *(static-only; no local `.NET`/`Go` compilers)* | **20 passed, 0 failed** |
-| [scripts/test-cross-engine-parity.ts](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/scripts/test-cross-engine-parity.ts) | TypeScript vs. Python parity across `16` synthetic & real repos (`CurdJavaDemo=16.6`, `microservices-demo=33.6`, `startupsense=25.0`), `14` `ROUND_HALF_UP` boundaries, `11` simulation scenarios | **PASSED** (`0` mismatches) |
+| [scripts/test-final-refinement.ts](scripts/test-final-refinement.ts) | `CurdJavaDemo` accuracy (`13` ents, `18` `CONFIRMED` rels, `7/7` paths), secret redaction across model/JSON/PDF/DOCX/UI, headerless 9-route UI, `Ctrl+K`, live PDF/DOCX/JSON downloads | **5 passed, 0 failed** |
+| [scripts/test-phase6-reporting.ts](scripts/test-phase6-reporting.ts) | 13 report sections, empty guards, PDF/DOCX/JSON parity, Word 16 COM render (`17` pages, `17` tables, PNG diagram), 65-node stress test (`0` width warnings) | **13 passed, 0 failed** |
+| [scripts/test-phase5-decision-center.ts](scripts/test-phase5-decision-center.ts) | 4-pillar Decision Center tabs, deep links, graph/inspector state retention, `CurdJavaDemo` upload (`18 CONFIRMED, 0 INFERRED, 0 UNRESOLVED`), 4-link sidebar | **8 passed, 0 failed** |
+| [scripts/test-phase4-resizable-inspector.ts](scripts/test-phase4-resizable-inspector.ts) | Pointer & keyboard resizing, clamp constraints (`>=280px` / `>=360px`), reset, narrow responsive layout | **11 passed, 0 failed** |
+| [scripts/run_phase5_regression_tests.ts](scripts/run_phase5_regression_tests.ts) | Built-in ZIP, `CurdJavaDemo`, Python app, multi-module Maven, `1,234`-file stress (`<2s`), 30-level nesting, cycles, corrupt ZIP, A->B->A upload isolation, downstream parity, determinism | **12 passed, 0 failed** |
+| [scripts/verify_browser_graph.ts](scripts/verify_browser_graph.ts) | Headless Chrome mount & zero console/page errors | **PASSED** (`0` errors) |
+| [scripts/test-phase2-springboot.ts](scripts/test-phase2-springboot.ts) | Spring Boot `@RestController`, `@Component`/`@Bean`, DI, JPA, Feign, RestTemplate/WebClient, Kafka, `CurdJavaDemo` | **9 passed, 0 failed** |
+| [scripts/test-phase3-execution-flow.ts](scripts/test-phase3-execution-flow.ts) | Static execution flow reconstruction across Java/Python/TS/async/cycle guards/`CurdJavaDemo` | **13 passed, 0 failed** |
+| [scripts/test_phase2_java.ts](scripts/test_phase2_java.ts), [test_phase3_python.ts](scripts/test_phase3_python.ts), [test_phase4_ts.ts](scripts/test_phase4_ts.ts) | Java (`23/23`), Python (`12/12`), TypeScript (`12/12`) symbol resolution & `NEG-01..08` | **47 passed, 0 failed** |
+| [scripts/test-phase7-csharp.ts](scripts/test-phase7-csharp.ts) & [scripts/test-phase8-go.ts](scripts/test-phase8-go.ts) | C# / ASP.NET Core / EF Core (`10/10`) and Go / Gin / Echo / GORM / goroutines (`10/10`) *(static-only; no local `.NET`/`Go` compilers)* | **20 passed, 0 failed** |
+| [scripts/test-cross-engine-parity.ts](scripts/test-cross-engine-parity.ts) | TypeScript vs. Python parity across `16` synthetic & real repos (`CurdJavaDemo=16.6`, `microservices-demo=33.6`, `startupsense=25.0`), `14` `ROUND_HALF_UP` boundaries, `11` simulation scenarios | **PASSED** (`0` mismatches) |
 
 ### 22.2 Reconstruction Accuracy Benchmark (`scripts/evaluate_accuracy.ts`)
 
@@ -778,9 +778,9 @@ Measured Phase 7 benchmark (`phase7-set-based-ir-v1`, alias/route-aware):
 - **Environment Configuration (`objective2/backend/.env`, excluded from Git):**
   ```env
   PRIMARY_AI_PROVIDER=groq
-  GROQ_API_KEY=your-groq-api-key
+  GROQ_API_KEY=gsk_...
   GROQ_MODEL=openai/gpt-oss-120b
-  GEMINI_API_KEY=your-gemini-api-key
+  GEMINI_API_KEY=AIzaSy...
   GEMINI_MODEL=gemini-2.5-flash
   TRACEIQ_ADMIN_TOKEN=your-secure-admin-token
   # Optional overrides:

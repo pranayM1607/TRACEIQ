@@ -10,7 +10,7 @@
 
 ## 1. Executive Summary
 
-Workstream A upgrades [src/engine/javaMavenAnalyzer.ts](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/src/engine/javaMavenAnalyzer.ts) from arity-only first-match method lookup (`m.parameters.length === argCount`) to a deterministic, evidence-based Java invocation resolver implementing:
+Workstream A upgrades [src/engine/javaMavenAnalyzer.ts](../src/engine/javaMavenAnalyzer.ts) from arity-only first-match method lookup (`m.parameters.length === argCount`) to a deterministic, evidence-based Java invocation resolver implementing:
 - Comment/literal-aware balanced argument extraction (`splitJavaArguments`, `maskJavaCommentsAndLiterals`, `findBalancedClosingParen`) preserving `rawArgs` and `argExpressions`.
 - Explicit local variable declarations inside method bodies (`localVariables`) and conservative expression type inference (`inferArgumentType`).
 - Ordered JLS-aligned invocation applicability phases (**Phase 1 strict** -> **Phase 2 loose/boxing** -> **Phase 3 variable-arity varargs**) and **most-specific method selection** without numerical score blending.
@@ -56,7 +56,7 @@ An independent review of the initial Workstream A implementation identified an a
 
 ## 3. Pre-Implementation Source Findings
 
-Inspection of [javaMavenAnalyzer.ts](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/src/engine/javaMavenAnalyzer.ts), [CurdJavaDemo.zip](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/testing%20files/CurdJavaDemo.zip), and [test_phase2_java.ts](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/scripts/test_phase2_java.ts) confirmed:
+Inspection of [javaMavenAnalyzer.ts](../src/engine/javaMavenAnalyzer.ts), `testing files/CurdJavaDemo.zip`, and [test_phase2_java.ts](../scripts/test_phase2_java.ts) confirmed:
 1. Same-arity overloads (`handle(int)` vs `handle(String)`) always selected declaration `0` with `HIGH` confidence.
 2. Nested calls containing commas (`process(calculate(a, b), user.getValue(), new Item(x, y))`) broke regex extraction (`[^)]*`) or miscounted commas as `6` arguments.
 3. Method-body local variables were never extracted (`resolveVariableType` checked method params, fields, static class refs, and camelCase->PascalCase heuristic).
@@ -134,9 +134,9 @@ When `selectMostSpecific` leaves `>= 2` mutually incomparable candidates (e.g. `
 
 | File | Action | Purpose |
 | :--- | :--- | :--- |
-| [src/engine/javaMavenAnalyzer.ts](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/src/engine/javaMavenAnalyzer.ts) | **Modified** | Added balanced argument splitting, literal/comment masking, local variable & constructor signature extraction, `inferArgumentType` (with array dimensions), JLS-ordered Phase 1–3 applicability + `getEffectiveParamType` varargs `T[]` fixed-arity support + zero-arg Phase 3 specificity + array supertypes (`Object`, `Cloneable`, `Serializable`) + covariant reference arrays + most-specific resolver, inheritance traversal, ambiguity diagnostics, `callResolutions`, and honest `LOW`/`MEDIUM`/`HIGH` confidence in Step 4D2. |
-| [scripts/test-phase8-java-overloads.ts](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/scripts/test-phase8-java-overloads.ts) | **Created / Extended** | End-to-end & unit regression suite covering `A-01` through `A-24` (overloads, incompatible arguments, widening, unknown-arg honesty, varargs fixed-arity/zero-arg checks, and array supertypes/invariance) against `analyzeJavaMavenCodebase` and `JavaSymbolResolver`. |
-| [reports/TRACEIQ_PHASE8_WORKSTREAM_A_COMPLETION_REPORT.md](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/reports/TRACEIQ_PHASE8_WORKSTREAM_A_COMPLETION_REPORT.md) | **Created / Updated** | Phase 8 Workstream A completion documentation & corrective pass results. |
+| [src/engine/javaMavenAnalyzer.ts](../src/engine/javaMavenAnalyzer.ts) | **Modified** | Added balanced argument splitting, literal/comment masking, local variable & constructor signature extraction, `inferArgumentType` (with array dimensions), JLS-ordered Phase 1–3 applicability + `getEffectiveParamType` varargs `T[]` fixed-arity support + zero-arg Phase 3 specificity + array supertypes (`Object`, `Cloneable`, `Serializable`) + covariant reference arrays + most-specific resolver, inheritance traversal, ambiguity diagnostics, `callResolutions`, and honest `LOW`/`MEDIUM`/`HIGH` confidence in Step 4D2. |
+| [scripts/test-phase8-java-overloads.ts](../scripts/test-phase8-java-overloads.ts) | **Created / Extended** | End-to-end & unit regression suite covering `A-01` through `A-24` (overloads, incompatible arguments, widening, unknown-arg honesty, varargs fixed-arity/zero-arg checks, and array supertypes/invariance) against `analyzeJavaMavenCodebase` and `JavaSymbolResolver`. |
+| [reports/TRACEIQ_PHASE8_WORKSTREAM_A_COMPLETION_REPORT.md](TRACEIQ_PHASE8_WORKSTREAM_A_COMPLETION_REPORT.md) | **Created / Updated** | Phase 8 Workstream A completion documentation & corrective pass results. |
 
 *(Note: executing the untouched `scripts/test_phase2_java.ts` harness updated `durationMs` timestamps in `reports/reconstruction-java-maven-tests.json` with identical `23/23 PASS` outcomes and expected/actual fields.)*
 
@@ -196,7 +196,7 @@ Executed via `npx tsx scripts/test-phase8-java-overloads.ts`:
 
 ## 14. Git Scope & Frozen Baseline Verification
 
-File modification timestamp verification confirmed ONLY [javaMavenAnalyzer.ts](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/src/engine/javaMavenAnalyzer.ts) (`23:24:27`), [test-phase8-java-overloads.ts](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/scripts/test-phase8-java-overloads.ts) (`23:26:30`), and this completion report were modified/created during this corrective pass (plus `durationMs`-only update in `reconstruction-java-maven-tests.json` from executing `test_phase2_java.ts`). All frozen Phase 1–7 files (`evaluate_accuracy.ts`, `evaluation/ground_truth/*.json`, `content.md`, unified risk engines, Phase 4 cache, Phase 5 simulation, Phase 6 complexity), `pythonAnalyzer.ts`, and approved Workstream C files (`endpoints.py`, `assistant_service.py`, `assistantApiClient.ts`) retain their prior timestamps with zero modifications.
+File modification timestamp verification confirmed ONLY [javaMavenAnalyzer.ts](../src/engine/javaMavenAnalyzer.ts) (`23:24:27`), [test-phase8-java-overloads.ts](../scripts/test-phase8-java-overloads.ts) (`23:26:30`), and this completion report were modified/created during this corrective pass (plus `durationMs`-only update in `reconstruction-java-maven-tests.json` from executing `test_phase2_java.ts`). All frozen Phase 1–7 files (`evaluate_accuracy.ts`, `evaluation/ground_truth/*.json`, `content.md`, unified risk engines, Phase 4 cache, Phase 5 simulation, Phase 6 complexity), `pythonAnalyzer.ts`, and approved Workstream C files (`endpoints.py`, `assistant_service.py`, `assistantApiClient.ts`) retain their prior timestamps with zero modifications.
 
 ---
 

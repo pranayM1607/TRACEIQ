@@ -22,6 +22,7 @@ dist-ssr
 *.ntvs*
 *.njsproj
 *.sln
+!tests/fixtures/**/*.sln
 *.sw?
 
 # Python caches and bytecode
@@ -65,28 +66,8 @@ quarantine/
 *.db-wal
 *.db-shm
 
-# Environment secrets
-.env
-.env.*
-**/.env
-**/.env.*
-!.env.example
-!**/.env.example
-
-# Python generated files
-__pycache__/
-*.py[cod]
-.pytest_cache/
-.venv/
-venv/
-
-# Local databases and runtime files
-*.db
-*.sqlite
-*.sqlite3
-*.db-journal
-*.db-wal
-*.db-shm
-
-# Temporary investigation files
+# Local scratch scripts & external evaluation archives
 scratch/
+testing files/
+testing_files_2/
+src/engine/test_audit_scratch.ts

@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="460" viewBox="0 0 880 460" font-family="Segoe UI, Arial, sans-serif">
+<rect width="880" height="460" fill="#ffffff"/>
+<text x="440.0" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#111827">Fig. 2. Multi-Scale Runtime Scaling &amp; Peak Heap Footprint Across 7 OSS Repositories (E3, n=5 Trials)</text>
+<line x1="75" y1="350.0" x2="810" y2="350.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="67" y="354.0" text-anchor="end" font-size="11" fill="#1d4ed8">0</text>
+<text x="818" y="354.0" text-anchor="start" font-size="11" fill="#dc2626">0</text>
+<line x1="75" y1="295.0" x2="810" y2="295.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="67" y="299.0" text-anchor="end" font-size="11" fill="#1d4ed8">2048</text>
+<text x="818" y="299.0" text-anchor="start" font-size="11" fill="#dc2626">29</text>
+<line x1="75" y1="240.0" x2="810" y2="240.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="67" y="244.0" text-anchor="end" font-size="11" fill="#1d4ed8">4096</text>
+<text x="818" y="244.0" text-anchor="start" font-size="11" fill="#dc2626">58</text>
+<line x1="75" y1="185.0" x2="810" y2="185.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="67" y="189.0" text-anchor="end" font-size="11" fill="#1d4ed8">6144</text>
+<text x="818" y="189.0" text-anchor="start" font-size="11" fill="#dc2626">87</text>
+<line x1="75" y1="130.0" x2="810" y2="130.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="67" y="134.0" text-anchor="end" font-size="11" fill="#1d4ed8">8192</text>
+<text x="818" y="134.0" text-anchor="start" font-size="11" fill="#dc2626">116</text>
+<line x1="75" y1="75.0" x2="810" y2="75.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="67" y="79.0" text-anchor="end" font-size="11" fill="#1d4ed8">10240</text>
+<text x="818" y="79.0" text-anchor="start" font-size="11" fill="#dc2626">145</text>
+<line x1="75" y1="75" x2="75" y2="350" stroke="#111827" stroke-width="1.5"/>
+<line x1="810" y1="75" x2="810" y2="350" stroke="#111827" stroke-width="1.5"/>
+<line x1="75" y1="350" x2="810" y2="350" stroke="#111827" stroke-width="1.5"/>
+<text x="20" y="212.5" transform="rotate(-90 20,212.5)" text-anchor="middle" font-size="12" fill="#1d4ed8">Mean Runtime (ms) +/- SD</text>
+<text x="862" y="212.5" transform="rotate(-90 862,212.5)" text-anchor="middle" font-size="12" fill="#dc2626">Peak Heap (MB)</text>
+<rect x="99.5" y="349.4" width="26" height="0.6" fill="#2563eb" rx="2"/>
+<line x1="112.5" y1="349.1" x2="112.5" y2="349.6" stroke="#111827" stroke-width="1.5"/>
+<line x1="108.5" y1="349.1" x2="116.5" y2="349.1" stroke="#111827" stroke-width="1.5"/>
+<line x1="108.5" y1="349.6" x2="116.5" y2="349.6" stroke="#111827" stroke-width="1.5"/>
+<text x="112.5" y="344.1" text-anchor="middle" font-size="9.5" fill="#1e3a8a">23</text>
+<rect x="129.5" y="350.0" width="26" height="0.0" fill="#10b981" rx="2"/>
+<text x="127.5" y="366" text-anchor="middle" font-size="10.5" font-weight="600" fill="#111827">CurdJavaDemo</text>
+<text x="127.5" y="380" text-anchor="middle" font-size="9.5" fill="#4b5563">29f / 1kL</text>
+<rect x="204.5" y="347.8" width="26" height="2.2" fill="#2563eb" rx="2"/>
+<line x1="217.5" y1="347.5" x2="217.5" y2="348.1" stroke="#111827" stroke-width="1.5"/>
+<line x1="213.5" y1="347.5" x2="221.5" y2="347.5" stroke="#111827" stroke-width="1.5"/>
+<line x1="213.5" y1="348.1" x2="221.5" y2="348.1" stroke="#111827" stroke-width="1.5"/>
+<text x="217.5" y="342.5" text-anchor="middle" font-size="9.5" fill="#1e3a8a">81</text>
+<rect x="234.5" y="349.9" width="26" height="0.1" fill="#10b981" rx="2"/>
+<text x="232.5" y="366" text-anchor="middle" font-size="10.5" font-weight="600" fill="#111827">node-micro</text>
+<text x="232.5" y="380" text-anchor="middle" font-size="9.5" fill="#4b5563">84f / 29kL</text>
+<rect x="309.5" y="345.4" width="26" height="4.6" fill="#2563eb" rx="2"/>
+<line x1="322.5" y1="344.6" x2="322.5" y2="346.3" stroke="#111827" stroke-width="1.5"/>
+<line x1="318.5" y1="344.6" x2="326.5" y2="344.6" stroke="#111827" stroke-width="1.5"/>
+<line x1="318.5" y1="346.3" x2="326.5" y2="346.3" stroke="#111827" stroke-width="1.5"/>
+<text x="322.5" y="339.6" text-anchor="middle" font-size="9.5" fill="#1e3a8a">170</text>
+<rect x="339.5" y="348.6" width="26" height="1.4" fill="#10b981" rx="2"/>
+<text x="337.5" y="366" text-anchor="middle" font-size="10.5" font-weight="600" fill="#111827">go-kit</text>
+<text x="337.5" y="380" text-anchor="middle" font-size="9.5" fill="#4b5563">288f / 30kL</text>
+<rect x="414.5" y="343.9" width="26" height="6.1" fill="#2563eb" rx="2"/>
+<line x1="427.5" y1="343.2" x2="427.5" y2="344.5" stroke="#111827" stroke-width="1.5"/>
+<line x1="423.5" y1="343.2" x2="431.5" y2="343.2" stroke="#111827" stroke-width="1.5"/>
+<line x1="423.5" y1="344.5" x2="431.5" y2="344.5" stroke="#111827" stroke-width="1.5"/>
+<text x="427.5" y="338.2" text-anchor="middle" font-size="9.5" fill="#1e3a8a">229</text>
+<rect x="444.5" y="349.9" width="26" height="0.1" fill="#10b981" rx="2"/>
+<text x="442.5" y="366" text-anchor="middle" font-size="10.5" font-weight="600" fill="#111827">micro-demo</text>
+<text x="442.5" y="380" text-anchor="middle" font-size="9.5" fill="#4b5563">364f / 52kL</text>
+<rect x="519.5" y="139.3" width="26" height="210.7" fill="#2563eb" rx="2"/>
+<line x1="532.5" y1="95.4" x2="532.5" y2="183.2" stroke="#111827" stroke-width="1.5"/>
+<line x1="528.5" y1="95.4" x2="536.5" y2="95.4" stroke="#111827" stroke-width="1.5"/>
+<line x1="528.5" y1="183.2" x2="536.5" y2="183.2" stroke="#111827" stroke-width="1.5"/>
+<text x="532.5" y="90.4" text-anchor="middle" font-size="9.5" fill="#1e3a8a">7846</text>
+<rect x="549.5" y="344.8" width="26" height="5.2" fill="#10b981" rx="2"/>
+<text x="547.5" y="366" text-anchor="middle" font-size="10.5" font-weight="600" fill="#111827">spring-alibaba</text>
+<text x="547.5" y="380" text-anchor="middle" font-size="9.5" fill="#4b5563">841f / 73kL</text>
+<rect x="624.5" y="289.8" width="26" height="60.2" fill="#2563eb" rx="2"/>
+<line x1="637.5" y1="287.2" x2="637.5" y2="292.5" stroke="#111827" stroke-width="1.5"/>
+<line x1="633.5" y1="287.2" x2="641.5" y2="287.2" stroke="#111827" stroke-width="1.5"/>
+<line x1="633.5" y1="292.5" x2="641.5" y2="292.5" stroke="#111827" stroke-width="1.5"/>
+<text x="637.5" y="282.2" text-anchor="middle" font-size="9.5" fill="#1e3a8a">2240</text>
+<rect x="654.5" y="337.5" width="26" height="12.5" fill="#10b981" rx="2"/>
+<text x="652.5" y="366" text-anchor="middle" font-size="10.5" font-weight="600" fill="#111827">claude-code</text>
+<text x="652.5" y="380" text-anchor="middle" font-size="9.5" fill="#4b5563">1234f / 86kL</text>
+<rect x="729.5" y="296.5" width="26" height="53.5" fill="#2563eb" rx="2"/>
+<line x1="742.5" y1="292.7" x2="742.5" y2="300.4" stroke="#111827" stroke-width="1.5"/>
+<line x1="738.5" y1="292.7" x2="746.5" y2="292.7" stroke="#111827" stroke-width="1.5"/>
+<line x1="738.5" y1="300.4" x2="746.5" y2="300.4" stroke="#111827" stroke-width="1.5"/>
+<text x="742.5" y="287.7" text-anchor="middle" font-size="9.5" fill="#1e3a8a">1992</text>
+<rect x="759.5" y="329.1" width="26" height="20.9" fill="#10b981" rx="2"/>
+<text x="757.5" y="366" text-anchor="middle" font-size="10.5" font-weight="600" fill="#111827">nestjs</text>
+<text x="757.5" y="380" text-anchor="middle" font-size="9.5" fill="#4b5563">2461f / 205kL</text>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.2" points="127.5,297.1 232.5,266.6 337.5,243.9 442.5,255.8 547.5,142.3 652.5,161.3 757.5,110.9"/>
+<circle cx="127.5" cy="297.1" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+<text x="127.5" y="288.1" text-anchor="middle" font-size="10" font-weight="600" fill="#b91c1c">27.9MB</text>
+<circle cx="232.5" cy="266.6" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+<text x="232.5" y="257.6" text-anchor="middle" font-size="10" font-weight="600" fill="#b91c1c">44.0MB</text>
+<circle cx="337.5" cy="243.9" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+<text x="337.5" y="234.9" text-anchor="middle" font-size="10" font-weight="600" fill="#b91c1c">56.0MB</text>
+<circle cx="442.5" cy="255.8" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+<text x="442.5" y="246.8" text-anchor="middle" font-size="10" font-weight="600" fill="#b91c1c">49.7MB</text>
+<circle cx="547.5" cy="142.3" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+<text x="547.5" y="133.3" text-anchor="middle" font-size="10" font-weight="600" fill="#b91c1c">109.5MB</text>
+<circle cx="652.5" cy="161.3" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+<text x="652.5" y="152.3" text-anchor="middle" font-size="10" font-weight="600" fill="#b91c1c">99.5MB</text>
+<circle cx="757.5" cy="110.9" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+<text x="757.5" y="101.9" text-anchor="middle" font-size="10" font-weight="600" fill="#b91c1c">126.0MB</text>
+<rect x="145" y="425" width="14" height="14" fill="#2563eb" rx="2"/><text x="165" y="436" font-size="12" fill="#111827">Parse Mean (ms +/- SD)</text>
+<rect x="355" y="425" width="14" height="14" fill="#10b981" rx="2"/><text x="375" y="436" font-size="12" fill="#111827">Obj-2 Graph Mean (ms)</text>
+<line x1="555" y1="432" x2="575" y2="432" stroke="#dc2626" stroke-width="2.5"/><circle cx="565" cy="432" r="4" fill="#dc2626"/><text x="583" y="436" font-size="12" fill="#111827">Peak Heap (MB)</text>
+</svg>

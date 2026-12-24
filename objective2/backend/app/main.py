@@ -1,3 +1,4 @@
+import os
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -23,13 +24,14 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-# Enable CORS for the Unified TraceIQ frontend running on Vite (5173)
+# Enable CORS for the Unified TraceIQ frontend running on Vite (:5173) or Docker Nginx
+_default_cors = ["http://127.0.0.1:5173", "http://localhost:5173"]
+_extra_cors = [o.strip() for o in os.getenv("CORS_ALLOW_ORIGINS", "").split(",") if o.strip()]
+_cors_origins = list(dict.fromkeys(_default_cors + _extra_cors))
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://127.0.0.1:5173",
-        "http://localhost:5173",
-    ],
+    allow_origins=_cors_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

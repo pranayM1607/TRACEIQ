@@ -6,24 +6,24 @@ TraceIQ runs cleanly with **two required unified services** (`5173` + `8001`) us
 
 | Service | Port | Working Directory / Entrypoint | Connects To | Required? | Role |
 | :--- | :---: | :--- | :--- | :---: | :--- |
-| **1. Unified TraceIQ Frontend** | `5173` | Repo root via [vite.config.ts](file:///C:/Users/prana/OneDrive/Desktop/final%20project/TRACEIQ/vite.config.ts): proxies `/api/*` -> `http://127.0.0.1:8001` | Calls `8001` via `/api/v1/*` ([src/services/api.ts](file:///C:/Users/prana/OneDrive/Desktop/final%20project/TRACEIQ/src/services/api.ts), [src/services/assistantApiClient.ts](file:///C:/Users/prana/OneDrive/Desktop/final%20project/TRACEIQ/src/services/assistantApiClient.ts)) | **YES** | Unified application UI with in-browser analyzers + live Objective 2/3 & AI Copilot integration. |
-| **2. Objective 2 FastAPI Backend** | `8001` | `--app-dir objective2/backend`: [objective2/backend/app/main.py](file:///C:/Users/prana/OneDrive/Desktop/final%20project/TRACEIQ/objective2/backend/app/main.py) | Independent (uses local SQLite `objective2.db`) | **YES** | Powers `/api/v1/health`, `/analyze`, `/simulate`, `/codebase/upload`, and `/api/v1/assistant/*` (`Groq` + `Gemini`). |
+| **1. Unified TraceIQ Frontend** | `5173` | Repo root via [vite.config.ts](file:///C:/Users/<username>/OneDrive/Desktop/final%20project/TRACEIQ/vite.config.ts): proxies `/api/*` -> `http://127.0.0.1:8001` | Calls `8001` via `/api/v1/*` ([src/services/api.ts](file:///C:/Users/<username>/OneDrive/Desktop/final%20project/TRACEIQ/src/services/api.ts), [src/services/assistantApiClient.ts](file:///C:/Users/<username>/OneDrive/Desktop/final%20project/TRACEIQ/src/services/assistantApiClient.ts)) | **YES** | Unified application UI with in-browser analyzers + live Objective 2/3 & AI Copilot integration. |
+| **2. Objective 2 FastAPI Backend** | `8001` | `--app-dir objective2/backend`: [objective2/backend/app/main.py](file:///C:/Users/<username>/OneDrive/Desktop/final%20project/TRACEIQ/objective2/backend/app/main.py) | Independent (uses local SQLite `objective2.db`) | **YES** | Powers `/api/v1/health`, `/analyze`, `/simulate`, `/codebase/upload`, and `/api/v1/assistant/*` (`Groq` + `Gemini`). |
 
 *(Standalone Objective 1 `:8000` / `:5175` and standalone Objective 2 `:5174` profiles are removed from normal startup configuration; their source code and tests remain preserved on disk without being launched during standard startup.)*
 
 ### Key Runtime Facts
 
 1. **Unified TraceIQ (`5173`) requires only `8001` + `5173`**:
-   - Root [vite.config.ts](file:///C:/Users/prana/OneDrive/Desktop/final%20project/TRACEIQ/vite.config.ts#L15-L20) proxies every `/api/*` request strictly to `http://127.0.0.1:8001`.
+   - Root [vite.config.ts](file:///C:/Users/<username>/OneDrive/Desktop/final%20project/TRACEIQ/vite.config.ts#L15-L20) proxies every `/api/*` request strictly to `http://127.0.0.1:8001`.
    - Zero source files under `src/` or `objective2/backend/` import, proxy to, or call `http://127.0.0.1:8000`.
 2. **Isolated `%TEMP%` Runtime Preserves Desktop Size**:
-   - Launching via [scripts/start-traceiq.ps1](file:///C:/Users/prana/OneDrive/Desktop/final%20project/TRACEIQ/scripts/start-traceiq.ps1) syncs source into `%TEMP%\traceiq-live-runtime` and restores Node/Python dependencies there, keeping `C:\Users\prana\OneDrive\Desktop\final year project\TRACEIQ` compact (~28–30 MiB).
+   - Launching via [scripts/start-traceiq.ps1](file:///C:/Users/<username>/OneDrive/Desktop/final%20project/TRACEIQ/scripts/start-traceiq.ps1) syncs source into `%TEMP%\traceiq-live-runtime` and restores Node/Python dependencies there, keeping `C:\Users\<username>\TRACEIQ` compact (~28–30 MiB).
 
 ---
 
 ## 2. Unified Startup Procedure (Windows PowerShell)
 
-Run from the Desktop repository root `C:\Users\prana\OneDrive\Desktop\final year project\TRACEIQ`:
+Run from the Desktop repository root `C:\Users\<username>\TRACEIQ`:
 
 ### 2.1 Default Single-Command Launch (Only Standard Option)
 
@@ -79,7 +79,7 @@ Open **http://127.0.0.1:5173** (or **http://127.0.0.1:5173/#/analyze**).
 2. **Unified UI (`5173`) returns Vite proxy errors (`ECONNREFUSED 127.0.0.1:8001`)**:
    Objective 2 backend (`8001`) is down or bound on a different interface. Start `8001` on `--host 127.0.0.1 --port 8001`. Note that client-side extraction/graph/risk pages continue functioning locally even if `8001` is stopped, whereas `/api/v1/assistant/*` and backend `/api/v1/simulate` require `8001`.
 3. **CORS failures on `5173`**:
-   [objective2/backend/app/main.py](file:///C:/Users/prana/OneDrive/Desktop/final%20project/TRACEIQ/objective2/backend/app/main.py#L26-L36) explicitly allowlists `127.0.0.1:5173` and `localhost:5173`. Access the UI via those exact host/port URLs.
+   [objective2/backend/app/main.py](file:///C:/Users/<username>/OneDrive/Desktop/final%20project/TRACEIQ/objective2/backend/app/main.py#L26-L36) explicitly allowlists `127.0.0.1:5173` and `localhost:5173`. Access the UI via those exact host/port URLs.
 4. **Stale backend behavior despite HTTP 200 `/health`**:
    If Python code changed while Uvicorn ran without `--reload`, kill and restart the Uvicorn process on `8001` and verify the expected response schema fields.
 

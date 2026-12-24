@@ -26,35 +26,35 @@ Both issues have been completely resolved with zero regressions across the codeb
 
 | File | Nature of Change | Impact |
 |---|---|---|
-| [`index.html`](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/index.html) | Removed `overflow-hidden` class from `<body>` | Restored native viewport vertical document scrolling for non-workspace views |
-| [`src/components/landing/LandingPage.tsx`](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/src/components/landing/LandingPage.tsx) | Removed nested `overflow-x-hidden` on root wrapper div | Eliminated accidental inner scroll context; unified scroll to document body |
-| [`src/index.css`](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/src/index.css) | Added `html { scroll-behavior: smooth; }` | Enabled smooth native scrolling for header navigation anchors |
-| [`src/components/layout/Sidebar.tsx`](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/src/components/layout/Sidebar.tsx) | Added `role="button"`, `tabIndex={0}`, keyboard navigation, tooltip, and visible `[Home]` pill badge on brand container | Clear, discoverable return control on the left navigation sidebar |
-| [`src/components/layout/TopHeader.tsx`](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/src/components/layout/TopHeader.tsx) | Added dedicated `[Home]` breadcrumb button with Home icon (`Home > Overview > Section`) | Immediate breadcrumb navigation back to Landing Page from all deep routes |
+| [`index.html`](../index.html) | Removed `overflow-hidden` class from `<body>` | Restored native viewport vertical document scrolling for non-workspace views |
+| [`src/components/landing/LandingPage.tsx`](../src/components/landing/LandingPage.tsx) | Removed nested `overflow-x-hidden` on root wrapper div | Eliminated accidental inner scroll context; unified scroll to document body |
+| [`src/index.css`](../src/index.css) | Added `html { scroll-behavior: smooth; }` | Enabled smooth native scrolling for header navigation anchors |
+| [`src/components/layout/Sidebar.tsx`](../src/components/layout/Sidebar.tsx) | Added `role="button"`, `tabIndex={0}`, keyboard navigation, tooltip, and visible `[Home]` pill badge on brand container | Clear, discoverable return control on the left navigation sidebar |
+| `src/components/layout/TopHeader.tsx` *(later removed)* | Added dedicated `[Home]` breadcrumb button with Home icon (`Home > Overview > Section`) | Immediate breadcrumb navigation back to Landing Page from all deep routes |
 
 ---
 
 ## 4. Scroll Fix Implementation Details
 
 1. **Document-Level Unlocking**:
-   In [`index.html`](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/index.html):
+   In [`index.html`](../index.html):
    ```html
    <!-- Before -->
    <body class="bg-slate-50 text-slate-900 antialiased overflow-hidden">
    <!-- After -->
    <body class="bg-slate-50 text-slate-900 antialiased">
    ```
-   *Rationale*: The workspace views are already safely contained within `<div className="flex h-screen w-screen bg-slate-100 overflow-hidden">` in [`App.tsx`](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/src/App.tsx), so removing `overflow-hidden` from the global body allows the Landing Page to scroll naturally while keeping the workspace canvas rigidly viewport-constrained.
+   *Rationale*: The workspace views are already safely contained within `<div className="flex h-screen w-screen bg-slate-100 overflow-hidden">` in [`App.tsx`](../src/App.tsx), so removing `overflow-hidden` from the global body allows the Landing Page to scroll naturally while keeping the workspace canvas rigidly viewport-constrained.
 
 2. **Clean Single-Container Flow**:
-   In [`LandingPage.tsx`](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/src/components/landing/LandingPage.tsx):
+   In [`LandingPage.tsx`](../src/components/landing/LandingPage.tsx):
    ```tsx
    // Removed overflow-x-hidden from root container div
    <div className={`min-h-screen transition-colors duration-300 font-sans relative ${...}`}>
    ```
 
 3. **Smooth Anchor Navigation**:
-   In [`src/index.css`](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/src/index.css):
+   In [`src/index.css`](../src/index.css):
    ```css
    html {
      scroll-behavior: smooth;
@@ -67,13 +67,13 @@ Both issues have been completely resolved with zero regressions across the codeb
 ## 5. Navigation Fix Implementation Details
 
 1. **Sidebar Brand Home Affordance**:
-   In [`src/components/layout/Sidebar.tsx`](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/src/components/layout/Sidebar.tsx):
+   In [`src/components/layout/Sidebar.tsx`](../src/components/layout/Sidebar.tsx):
    - Added semantic attributes: `role="button"`, `tabIndex={0}`, `aria-label="TraceIQ Home — Back to Landing Page"`, and `title="TraceIQ Home — Back to Landing Page"`.
    - Added full keyboard handling for Enter and Spacebar keys.
    - Added a visible pill badge in the brand header displaying a Home icon + "Home" label with reactive hover styles (`group-hover:bg-violet-50 group-hover:text-violet-600`).
 
 2. **TopHeader Dedicated Breadcrumb Home Button**:
-   In [`src/components/layout/TopHeader.tsx`](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/src/components/layout/TopHeader.tsx):
+   In `src/components/layout/TopHeader.tsx` *(historical file, later removed)*:
    - Added a dedicated button at the start of the breadcrumb trail:
      ```tsx
      <button
@@ -116,7 +116,7 @@ All tests were performed against the live dev server (`http://127.0.0.1:5173/`) 
 
 ## 7. Automated Test Suite Results
 
-The dedicated end-to-end browser test script [`scripts/verify_scroll_and_nav_fixes.ts`](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/scripts/verify_scroll_and_nav_fixes.ts) executed 20 automated tests:
+The dedicated end-to-end browser test script [`scripts/verify_scroll_and_nav_fixes.ts`](../scripts/verify_scroll_and_nav_fixes.ts) executed 20 automated tests:
 
 ```json
 {
@@ -182,9 +182,9 @@ The dedicated end-to-end browser test script [`scripts/verify_scroll_and_nav_fix
 ## 9. Visual Evidence
 
 - **Footer Reached via Natural Scroll**:
-  [`landing_scroll_footer.png`](file:///C:/Users/prana/.gemini/antigravity/brain/4c9022f2-fd9a-4c1a-a145-36900b84d7b8/landing_scroll_footer.png)
+  [`landing_scroll_footer.png`](landing_scroll_footer.png)
 - **TopHeader & Sidebar Home Controls in Workspace**:
-  [`workspace_nav_home_button.png`](file:///C:/Users/prana/.gemini/antigravity/brain/4c9022f2-fd9a-4c1a-a145-36900b84d7b8/workspace_nav_home_button.png)
+  [`workspace_nav_home_button.png`](workspace_nav_home_button.png)
 
 ---
 

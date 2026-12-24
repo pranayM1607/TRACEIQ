@@ -4,17 +4,17 @@
 
 Phase 5 restructured the TRACEIQ Decision Center into four clear, integrated workspace sections while preserving all seven existing Decision Center capabilities, Phase 3 `Trace Execution Path`, Phase 4 adjustable Architecture Details Inspector, legacy routes, deep links, browser history navigation, and repository integrity.
 
-- **Repository Path:** `C:\Users\prana\OneDrive\Desktop\final year project\TRACEIQ`
+- **Repository Path:** `C:\Users\<username>\TRACEIQ`
 - **Git Branch & HEAD:** `main` at `17f5e64a9e4a706ec039f04cef3a685b10e0c6c3` (unchanged)
 - **Git Integrity (`git fsck --full --strict`):** Passed (`GIT_FSCK_OK`)
-- **Independent Backup (`C:\Users\prana\TRACEIQ-final-verified-backup-20261220`):** Present and untouched
+- **Independent Backup (`C:\Users\<username>\TRACEIQ-final-verified-backup`):** Present and untouched
 - **Workspace Disk Usage:** `29,900,557` bytes (`28.52 MiB`), `582` files, `114` directories before final report (`0` `node_modules`, `.venv`, or `dist` folders on Desktop; all temporary verification dependencies and builds ran inside `%TEMP%\traceiq-phase5-verify`, which was deleted after verification)
 
 ---
 
 ## 2. Four-Section Decision Center Architecture
 
-The restructured Decision Center organizes all inspection and decision capabilities into four sequential pillars via [decisionSections.ts](file:///C:/Users/prana/OneDrive/Desktop/final year project/TRACEIQ/src/components/pages/decision/decisionSections.ts), [DecisionCenterShell.tsx](file:///C:/Users/prana/OneDrive/Desktop/final year project/TRACEIQ/src/components/pages/decision/DecisionCenterShell.tsx), [DecisionCenterPage.tsx](file:///C:/Users/prana/OneDrive/Desktop/final year project/TRACEIQ/src/components/pages/DecisionCenterPage.tsx), [Sidebar.tsx](file:///C:/Users/prana/OneDrive/Desktop/final year project/TRACEIQ/src/components/layout/Sidebar.tsx), and [TopHeader.tsx](file:///C:/Users/prana/OneDrive/Desktop/final year project/TRACEIQ/src/components/layout/TopHeader.tsx):
+The restructured Decision Center organizes all inspection and decision capabilities into four sequential pillars via [decisionSections.ts](src/components/pages/decision/decisionSections.ts), [DecisionCenterShell.tsx](src/components/pages/decision/DecisionCenterShell.tsx), [DecisionCenterPage.tsx](src/components/pages/DecisionCenterPage.tsx), [Sidebar.tsx](src/components/layout/Sidebar.tsx), and `TopHeader.tsx` (`src/components/layout/TopHeader.tsx`, later removed):
 
 | Section | Tab `data-testid` | Included Capabilities & Sub-Views | Source Preservation |
 | --- | --- | --- | --- |
@@ -28,7 +28,7 @@ The restructured Decision Center organizes all inspection and decision capabilit
 ## 3. Navigation, Route Compatibility & Stateful Graph Persistence
 
 ### Route & Deep-Link Compatibility
-Implemented in [App.tsx](file:///C:/Users/prana/OneDrive/Desktop/final year project/TRACEIQ/src/App.tsx) (`VALID_APP_ROUTES`, `DECISION_HASH_ALIASES`, `handleNavigate`, and `hashchange` listener):
+Implemented in [App.tsx](src/App.tsx) (`VALID_APP_ROUTES`, `DECISION_HASH_ALIASES`, `handleNavigate`, and `hashchange` listener):
 
 - **All legacy Decision Center routes preserved:** `#/decision`, `#/decision-overview`, `#/decision-topology`, `#/decision-priorities`, `#/decision-propagation`, `#/decision-remediation`, `#/decision-insights`, `#/decision-evidence`.
 - **Standalone workspace routes preserved:** `#/analyze`, `#/compare`, `#/architecture`, `#/dependencies`, `#/inventory`, `#/risk`, `#/impact`, `#/evidence`, `#/simulator`, `#/reports`.
@@ -36,7 +36,7 @@ Implemented in [App.tsx](file:///C:/Users/prana/OneDrive/Desktop/final year proj
 - **Sidebar Compatibility:** All 7 `sidebar-decision-*` test IDs remain grouped under the single collapsible `DECISION CENTER` sidebar group with sub-headings for `1. Overview`, `2. Architecture`, `3. Risk & Decisions`, and `4. Evidence`.
 
 ### Architecture Graph State Preservation Across Routes
-Implemented in [App.tsx](file:///C:/Users/prana/OneDrive/Desktop/final year project/TRACEIQ/src/App.tsx), [ArchitecturePage.tsx](file:///C:/Users/prana/OneDrive/Desktop/final year project/TRACEIQ/src/components/pages/ArchitecturePage.tsx), and [ArchitectureGraph.tsx](file:///C:/Users/prana/OneDrive/Desktop/final year project/TRACEIQ/src/components/graph/ArchitectureGraph.tsx):
+Implemented in [App.tsx](src/App.tsx), [ArchitecturePage.tsx](src/components/pages/ArchitecturePage.tsx), and [ArchitectureGraph.tsx](src/components/graph/ArchitectureGraph.tsx):
 
 - Once `Architecture` (`#/architecture` or `#/decision-architecture`) is visited, the single `<ArchitecturePage />` instance remains mounted inside `<div data-testid="persistent-architecture-wrapper">` using CSS `hidden` vs `flex` visibility rather than unmounting on sibling route changes.
 - `ArchitectureGraph` guards its initial/reload `fitView` effect with `isVisible` (`if (!isVisible) return;`), so switching between `Architecture`, `Overview`, `Risk & Decisions`, and `Evidence` never resets `.react-flow__viewport` pan/zoom transforms, selected entities/edges, Phase 3 `Trace Execution Path` / `ExecutionPathInspector` active state, or Phase 4 custom inspector widths.
@@ -47,20 +47,20 @@ Implemented in [App.tsx](file:///C:/Users/prana/OneDrive/Desktop/final year proj
 ## 4. Files Modified and Created in Phase 5
 
 ### Modified Files
-- [App.tsx](file:///C:/Users/prana/OneDrive/Desktop/final year project/TRACEIQ/src/App.tsx)
-- [Sidebar.tsx](file:///C:/Users/prana/OneDrive/Desktop/final year project/TRACEIQ/src/components/layout/Sidebar.tsx)
-- [TopHeader.tsx](file:///C:/Users/prana/OneDrive/Desktop/final year project/TRACEIQ/src/components/layout/TopHeader.tsx)
-- [ArchitectureGraph.tsx](file:///C:/Users/prana/OneDrive/Desktop/final year project/TRACEIQ/src/components/graph/ArchitectureGraph.tsx)
-- [ArchitecturePage.tsx](file:///C:/Users/prana/OneDrive/Desktop/final year project/TRACEIQ/src/components/pages/ArchitecturePage.tsx)
-- [DecisionCenterPage.tsx](file:///C:/Users/prana/OneDrive/Desktop/final year project/TRACEIQ/src/components/pages/DecisionCenterPage.tsx)
-- [ExecutiveOverviewPage.tsx](file:///C:/Users/prana/OneDrive/Desktop/final year project/TRACEIQ/src/components/pages/decision/ExecutiveOverviewPage.tsx)
+- [App.tsx](src/App.tsx)
+- [Sidebar.tsx](src/components/layout/Sidebar.tsx)
+- `TopHeader.tsx` (`src/components/layout/TopHeader.tsx`, later removed)
+- [ArchitectureGraph.tsx](src/components/graph/ArchitectureGraph.tsx)
+- [ArchitecturePage.tsx](src/components/pages/ArchitecturePage.tsx)
+- [DecisionCenterPage.tsx](src/components/pages/DecisionCenterPage.tsx)
+- [ExecutiveOverviewPage.tsx](src/components/pages/decision/ExecutiveOverviewPage.tsx)
 
 ### Created Files
-- [decisionSections.ts](file:///C:/Users/prana/OneDrive/Desktop/final year project/TRACEIQ/src/components/pages/decision/decisionSections.ts)
-- [DecisionCenterShell.tsx](file:///C:/Users/prana/OneDrive/Desktop/final year project/TRACEIQ/src/components/pages/decision/DecisionCenterShell.tsx)
-- [EvidenceClassificationViews.tsx](file:///C:/Users/prana/OneDrive/Desktop/final year project/TRACEIQ/src/components/pages/decision/EvidenceClassificationViews.tsx)
-- [test-phase5-decision-center.ts](file:///C:/Users/prana/OneDrive/Desktop/final year project/TRACEIQ/scripts/test-phase5-decision-center.ts)
-- [TRACEIQ_PHASE5_DECISION_CENTER_COMPLETION_REPORT.md](file:///C:/Users/prana/OneDrive/Desktop/final year project/TRACEIQ/TRACEIQ_PHASE5_DECISION_CENTER_COMPLETION_REPORT.md)
+- [decisionSections.ts](src/components/pages/decision/decisionSections.ts)
+- [DecisionCenterShell.tsx](src/components/pages/decision/DecisionCenterShell.tsx)
+- [EvidenceClassificationViews.tsx](src/components/pages/decision/EvidenceClassificationViews.tsx)
+- [test-phase5-decision-center.ts](scripts/test-phase5-decision-center.ts)
+- [TRACEIQ_PHASE5_DECISION_CENTER_COMPLETION_REPORT.md](TRACEIQ_PHASE5_DECISION_CENTER_COMPLETION_REPORT.md)
 
 ---
 

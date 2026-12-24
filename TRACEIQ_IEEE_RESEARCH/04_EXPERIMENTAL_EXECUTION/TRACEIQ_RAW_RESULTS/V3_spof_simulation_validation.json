@@ -1,0 +1,222 @@
+{
+  "controlledModelJson": {
+    "systemName": "RedundantDualPathAndSharedSink",
+    "version": "1.0.0",
+    "inputType": "codebase",
+    "entities": [
+      {
+        "id": "gw",
+        "name": "Gateway",
+        "type": "Service",
+        "technology": "Express",
+        "source": "Detected"
+      },
+      {
+        "id": "svcA",
+        "name": "ServiceA",
+        "type": "Service",
+        "technology": "Spring Service",
+        "source": "Detected"
+      },
+      {
+        "id": "svcB",
+        "name": "ServiceB",
+        "type": "Service",
+        "technology": "Spring Service",
+        "source": "Detected"
+      },
+      {
+        "id": "choke",
+        "name": "AuthChokepoint",
+        "type": "Service",
+        "technology": "Spring Service",
+        "source": "Detected"
+      },
+      {
+        "id": "core",
+        "name": "CoreService",
+        "type": "Service",
+        "technology": "Spring Service",
+        "source": "Detected"
+      },
+      {
+        "id": "cache",
+        "name": "RedisCache",
+        "type": "Database",
+        "technology": "Redis",
+        "source": "Detected"
+      },
+      {
+        "id": "dto",
+        "name": "OrderDTO",
+        "type": "Module",
+        "technology": "Java DTO",
+        "source": "Detected",
+        "metadata": {
+          "role": "dto"
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "id": "r1",
+        "source": "gw",
+        "target": "choke",
+        "type": "CALLS"
+      },
+      {
+        "id": "r2",
+        "source": "choke",
+        "target": "svcA",
+        "type": "CALLS"
+      },
+      {
+        "id": "r3",
+        "source": "choke",
+        "target": "svcB",
+        "type": "CALLS"
+      },
+      {
+        "id": "r4",
+        "source": "svcA",
+        "target": "core",
+        "type": "CALLS"
+      },
+      {
+        "id": "r5",
+        "source": "svcB",
+        "target": "core",
+        "type": "CALLS"
+      },
+      {
+        "id": "r6",
+        "source": "core",
+        "target": "cache",
+        "type": "QUERIES"
+      },
+      {
+        "id": "r7",
+        "source": "svcA",
+        "target": "cache",
+        "type": "QUERIES"
+      },
+      {
+        "id": "r8",
+        "source": "svcA",
+        "target": "dto",
+        "type": "USES"
+      },
+      {
+        "id": "r9",
+        "source": "svcB",
+        "target": "dto",
+        "type": "USES"
+      }
+    ]
+  },
+  "controlledExpectationCheck": {
+    "expectedOpSpofs": [
+      "choke",
+      "core",
+      "cache"
+    ],
+    "actualOpSpofs": [
+      {
+        "id": "choke",
+        "spofType": "TRANSIT",
+        "severity": "CRITICAL",
+        "affectedCount": 6,
+        "severed": [
+          "cache",
+          "core",
+          "dto",
+          "gw",
+          "svcA",
+          "svcB"
+        ],
+        "distinctDirectCallers": 1
+      },
+      {
+        "id": "core",
+        "spofType": "TRANSIT",
+        "severity": "HIGH",
+        "affectedCount": 2,
+        "severed": [
+          "cache",
+          "svcB"
+        ],
+        "distinctDirectCallers": 2
+      },
+      {
+        "id": "cache",
+        "spofType": "SHARED_DATASTORE",
+        "severity": "CRITICAL",
+        "affectedCount": 5,
+        "severed": [
+          "choke",
+          "core",
+          "gw",
+          "svcA",
+          "svcB"
+        ],
+        "distinctDirectCallers": 2
+      }
+    ],
+    "svcASpof": false,
+    "svcBSpof": false,
+    "dtoExcluded": true,
+    "coreUpstreamCallers": [
+      "choke",
+      "gw",
+      "svcA",
+      "svcB"
+    ],
+    "cacheUpstreamCallers": [
+      "choke",
+      "core",
+      "gw",
+      "svcA",
+      "svcB"
+    ],
+    "gwMaxDepDepth": 4,
+    "exactMatchWithManualDerivation": true
+  },
+  "sequential4StepSimulationOnCurd": {
+    "inputImmutable": true,
+    "r0": 16.6,
+    "rn": 6.7,
+    "netDelta": -9.9,
+    "sumStepDeltas": -9.9,
+    "deltaConserved": true,
+    "stepTrajectories": [
+      {
+        "step": 1,
+        "factor": "Step 1: Add Component — Centrality Concentration Reduced & Dependency Depth Reduced & Reduced Dependency Coupling",
+        "delta": -0.6
+      },
+      {
+        "step": 2,
+        "factor": "Step 2: Add Dependency — Broken/Fragile Dependency Risk Increased & SPOF Exposure Increased & Increased Dependency Coupling",
+        "delta": 2
+      },
+      {
+        "step": 3,
+        "factor": "Step 3: Remove Component — SPOF Exposure Reduced & Dependency Depth Reduced & Reduced Dependency Coupling",
+        "delta": -6.8
+      },
+      {
+        "step": 4,
+        "factor": "Step 4: Remove Dependency — SPOF Exposure Reduced & Broken/Fragile Dependency Risk Reduced & Reduced Dependency Coupling",
+        "delta": -4.5
+      }
+    ],
+    "finalBrokenDepsCount": 1,
+    "finalBrokenDeps": [
+      {
+        "callerName": "StudentService",
+        "missingTargetName": "StudentRepo"
+      }
+    ],
+    "finalExposureAdjusted": 24.6
+  }
+}

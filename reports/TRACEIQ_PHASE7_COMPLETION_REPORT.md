@@ -4,8 +4,8 @@
 **Completion Date:** 2026-12-13  
 **Phase:** Phase 7 — Benchmark and Documentation Correction (`P1 Accuracy` & `P3 Docs`)  
 **Canonical Risk Engine Version:** `phase2-unified-7dim-v1` (frozen, untouched)  
-**Pre-Implementation Audit:** [TRACEIQ_PHASE7_PRE_IMPLEMENTATION_AUDIT.md](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/reports/TRACEIQ_PHASE7_PRE_IMPLEMENTATION_AUDIT.md)  
-**Master Roadmap Reference:** [TRACEIQ_MASTER_ROADMAP_RECONCILIATION.md](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/reports/TRACEIQ_MASTER_ROADMAP_RECONCILIATION.md)
+**Pre-Implementation Audit:** [TRACEIQ_PHASE7_PRE_IMPLEMENTATION_AUDIT.md](TRACEIQ_PHASE7_PRE_IMPLEMENTATION_AUDIT.md)  
+**Master Roadmap Reference:** [TRACEIQ_MASTER_ROADMAP_RECONCILIATION.md](TRACEIQ_MASTER_ROADMAP_RECONCILIATION.md)
 
 ---
 
@@ -13,7 +13,7 @@
 
 Phase 7 has been completed across the two approved target files without modifying any frozen Phase 1–6 engines, schemas, UI components, ground-truth JSON specs, or backend/frontend test logic:
 
-1. **`scripts/evaluate_accuracy.ts` (Phase 7A + Final Evaluator Integrity Pass):** Replaced non-standard `readme`/`.png`/`unknown` false-positive logic and unsafe two-way `.includes()` substring matching with deduplicated set-based IR metrics ($TP / (TP + FP)$, $TP / (TP + FN)$, $F_1$), deterministic 1-to-1 entity matching, canonical HTTP method+route equivalence (`canonicalApiEndpointId`), granularity stratification (`classifyComponent`), deduplicated ground-truth relationship pair vs. exact typed set intersection, direction accuracy, relationship type accuracy, manifest-aware evidence localization (`nonEmptySnippetCount` / `nonEmptyMethodCount`), runtime IR bounds assertions, and honest confidence calibration non-measurability disclosure. Regenerated [reports/reconstruction-accuracy-results.json](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/reports/reconstruction-accuracy-results.json).
+1. **`scripts/evaluate_accuracy.ts` (Phase 7A + Final Evaluator Integrity Pass):** Replaced non-standard `readme`/`.png`/`unknown` false-positive logic and unsafe two-way `.includes()` substring matching with deduplicated set-based IR metrics ($TP / (TP + FP)$, $TP / (TP + FN)$, $F_1$), deterministic 1-to-1 entity matching, canonical HTTP method+route equivalence (`canonicalApiEndpointId`), granularity stratification (`classifyComponent`), deduplicated ground-truth relationship pair vs. exact typed set intersection, direction accuracy, relationship type accuracy, manifest-aware evidence localization (`nonEmptySnippetCount` / `nonEmptyMethodCount`), runtime IR bounds assertions, and honest confidence calibration non-measurability disclosure. Regenerated [reports/reconstruction-accuracy-results.json](reconstruction-accuracy-results.json).
 2. **`content.md` (Phase 7B):** Synchronized Sections `1, 2, 3.1, 3.3, 4, 6.1, 6.3, 6.4, 6.5, 6.6–6.9, 7, 8, 9.1, 9.8, 10, 13, 14, and 15` with the verified frozen Phases 1–6 codebase, removing obsolete risk formulas (`0.35 / 0.35 / 0.15 / 0.15`), Tarjan SPOF claims, `"Causal Risk Ledger"` claims, conflicting `M/N` vs `2M/N` degree definitions, pre-Phase-4 cache keys, nonexistent paths (`objective3Simulator.ts`), stale pytest counts (`57/57`), and unsupported `100%` precision/F1 claims.
 3. **`scripts/evaluate_all_repos.ts` & `evaluation/ground_truth/*.json`:** Preserved untouched as approved.
 
@@ -23,10 +23,10 @@ Phase 7 has been completed across the two approved target files without modifyin
 
 | File Path | Action | Scope Role | Last Modified Verification |
 | :--- | :---: | :--- | :--- |
-| [scripts/evaluate_accuracy.ts](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/scripts/evaluate_accuracy.ts) | **Modified** | Phase 7A set-based IR evaluator, GT relationship deduplication, `nonEmpty*` evidence naming, self-tests (`EVAL-01..08`), `NEG-01..08` | Phase 7 (`20:xx`) — `oxlint` `0` warnings / `0` errors |
-| [content.md](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/content.md) | **Modified** | Phase 7B technical manual synchronization across Sections `1–15` | Phase 7 (`20:xx`) |
-| [reports/reconstruction-accuracy-results.json](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/reports/reconstruction-accuracy-results.json) | **Regenerated** | Output written by `npx tsx scripts/evaluate_accuracy.ts` | Phase 7 (`20:xx`) |
-| [reports/TRACEIQ_PHASE7_COMPLETION_REPORT.md](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/reports/TRACEIQ_PHASE7_COMPLETION_REPORT.md) | **Created** | Phase 7 verification & completion deliverable | Phase 7 (`20:xx`) |
+| [scripts/evaluate_accuracy.ts](../scripts/evaluate_accuracy.ts) | **Modified** | Phase 7A set-based IR evaluator, GT relationship deduplication, `nonEmpty*` evidence naming, self-tests (`EVAL-01..08`), `NEG-01..08` | Phase 7 (`20:xx`) — `oxlint` `0` warnings / `0` errors |
+| [content.md](../content.md) | **Modified** | Phase 7B technical manual synchronization across Sections `1–15` | Phase 7 (`20:xx`) |
+| [reports/reconstruction-accuracy-results.json](reconstruction-accuracy-results.json) | **Regenerated** | Output written by `npx tsx scripts/evaluate_accuracy.ts` | Phase 7 (`20:xx`) |
+| [reports/TRACEIQ_PHASE7_COMPLETION_REPORT.md](TRACEIQ_PHASE7_COMPLETION_REPORT.md) | **Created** | Phase 7 verification & completion deliverable | Phase 7 (`20:xx`) |
 
 All Phase 1–6 production engines (`src/engine/*`, `src/components/*`, `objective2/backend/app/*`, `objective2/backend/tests/*`, `evaluation/ground_truth/*.json`) retained pre-Phase-7 timestamps (`<= 19:xx`) with zero edits.
 
@@ -49,7 +49,7 @@ All Phase 1–6 production engines (`src/engine/*`, `src/components/*`, `objecti
 
 ## 4. Per-Repository Benchmark Results (Recomputed Live)
 
-Executed via `npx tsx scripts/evaluate_accuracy.ts` (snapshot saved in [reports/reconstruction-accuracy-results.json](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/reports/reconstruction-accuracy-results.json)):
+Executed via `npx tsx scripts/evaluate_accuracy.ts` (snapshot saved in [reports/reconstruction-accuracy-results.json](reconstruction-accuracy-results.json)):
 
 ### 4.1 Entity, Granularity, Relationship Pair & Typed Metrics
 
@@ -81,7 +81,7 @@ Executed via `npx tsx scripts/evaluate_accuracy.ts` (snapshot saved in [reports/
 
 ## 5. `content.md` Synchronization Summary (Phase 7B)
 
-All targeted discrepancies audited in [TRACEIQ_PHASE7_PRE_IMPLEMENTATION_AUDIT.md](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/reports/TRACEIQ_PHASE7_PRE_IMPLEMENTATION_AUDIT.md) were resolved directly from production source verification:
+All targeted discrepancies audited in [TRACEIQ_PHASE7_PRE_IMPLEMENTATION_AUDIT.md](TRACEIQ_PHASE7_PRE_IMPLEMENTATION_AUDIT.md) were resolved directly from production source verification:
 
 1. **Sections 1, 2 & 8:** Replaced retired `"Causal Risk Ledger"` / `"empirical point-reduction metrics"` with **`Modeled Structural Risk Attribution Ledger`** (`modeled_risk_ledger`, `causal_risk_ledger` noted solely as deprecated compatibility alias), sequential evaluation $M_0 \to M_1 \to \dots \to M_n$, `SIMULATION_ATTRIBUTION_METHODOLOGY_NOTE` non-causal disclosure, atomic HTTP `400` validation, and separate `CallerBreakageExposure` (`penalty = min(25, broken_dependency_count * 8)`, `exposure_adjusted_score = max(canonical_score, min(100, baseline + penalty))`). Updated deterministic score examples from `55.0/71.0` to measured baseline scores (`16.6`, `25.0`, `33.6`).
 2. **Section 6.1.1:** Eliminated the internal contradiction (`M/N` formula vs `2M/N` prose), explicitly documenting $G_{\text{dep}} = (V, E_{\text{dir}})$, `average_total_degree` ($2E_{\text{dir}}/V$, alias `average_degree`), `average_out_degree` ($E_{\text{dir}}/V$), deterministic `ROUND_HALF_UP` rounding (`round_half_up` / `roundHalfUp`), and `cycle_rank = max(0, E_undir - V + P)`.

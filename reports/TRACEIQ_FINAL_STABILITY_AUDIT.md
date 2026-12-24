@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-22  
 **Platform:** Windows 11  
-**Project Workspace:** `C:\Users\prana\Desktop\final year project\TRACEIQ`  
+**Project Workspace:** `C:\Users\<username>\TRACEIQ`  
 **Audit Scope:** Full System Non-Destructive Post-Cleanup Stability, Algorithmic Truth, Inter-Service Connectivity & Asset Integrity  
 **Status:** **PASSED / FULLY STABLE**
 

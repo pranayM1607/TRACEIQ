@@ -26,7 +26,7 @@ An independent source-code, test-harness, and non-destructive probe audit confir
 
 ## Section 2 — Original Roadmap Requirements
 
-From [TRACEIQ_MASTER_ROADMAP_RECONCILIATION.md](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/reports/TRACEIQ_MASTER_ROADMAP_RECONCILIATION.md#L65-L88) and [TRACEIQ_P0_SOURCE_CODE_VERIFICATION_AUDIT.md](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/reports/TRACEIQ_P0_SOURCE_CODE_VERIFICATION_AUDIT.md#L183-L285):
+From [TRACEIQ_MASTER_ROADMAP_RECONCILIATION.md](TRACEIQ_MASTER_ROADMAP_RECONCILIATION.md#L65-L88) and [TRACEIQ_P0_SOURCE_CODE_VERIFICATION_AUDIT.md](TRACEIQ_P0_SOURCE_CODE_VERIFICATION_AUDIT.md#L183-L285):
 
 - **Authoritative Phase Identity:** **Phase 8 — Additional Reliability Work** (`P2 Security & Reliability`, scheduled post-Phase 7).
 - **Exact Authorized Scope (Three Workstreams Only):**
@@ -47,7 +47,7 @@ From [TRACEIQ_MASTER_ROADMAP_RECONCILIATION.md](file:///c:/Users/prana/Desktop/f
 
 ### 3.1 Observed Source Implementation & Line-Level Root Causes
 
-Primary file: [javaMavenAnalyzer.ts](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/src/engine/javaMavenAnalyzer.ts)
+Primary file: [javaMavenAnalyzer.ts](../src/engine/javaMavenAnalyzer.ts)
 
 1. **Discarded Call-Site Argument Expressions (`L87-95`, `L793-814`):**
    - `JavaMethodCallSite` (`L87-95`) stores `targetVar`, `methodName`, `line`, `snippet`, `isConstructor`, `constructedType`, and `argCount?: number`. It captures **neither** the raw argument substring (`rawArgs`) **nor** inferred per-argument types (`argTypes?: string[]`).
@@ -74,7 +74,7 @@ Primary file: [javaMavenAnalyzer.ts](file:///c:/Users/prana/Desktop/final%20year
      - Additionally, `resolveMethod` only scans `targetClass.methods` without walking `targetClass.superClass` when an inherited method matches.
 5. **Step 4D2 Confidence Floor (`L1884-1899`):**
    - In Step 4D2 (`L1884-1899`), `const callConfidence = methodRes.confidence === 'LOW' ? 'MEDIUM' : methodRes.confidence;` upgrades any `'LOW'` ambiguity signal from `resolveMethod` to `'MEDIUM'`.
-   - Crucially, existing edge test `JAVA-08` in [test_phase2_java.ts](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/scripts/test_phase2_java.ts#L380-L419) (`reports/reconstruction-java-maven-tests.json:60-65`) only tests distinct-arity overloading (`compute(int)` vs `compute(int, int)`).
+   - Crucially, existing edge test `JAVA-08` in [test_phase2_java.ts](../scripts/test_phase2_java.ts#L380-L419) (`reports/reconstruction-java-maven-tests.json:60-65`) only tests distinct-arity overloading (`compute(int)` vs `compute(int, int)`).
 
 ### 3.2 Smallest Safe Fix Design (Workstream A)
 
@@ -118,8 +118,8 @@ Primary file: [javaMavenAnalyzer.ts](file:///c:/Users/prana/Desktop/final%20year
 
 ### 4.1 Observed Source Implementation & Line-Level Facts
 
-Primary file: [pythonAnalyzer.ts](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/src/engine/pythonAnalyzer.ts)  
-Orchestrator: [codebaseAnalyzer.ts](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/src/engine/codebaseAnalyzer.ts#L1291-L1325) (`L3745-3762`)
+Primary file: [pythonAnalyzer.ts](../src/engine/pythonAnalyzer.ts)  
+Orchestrator: [codebaseAnalyzer.ts](../src/engine/codebaseAnalyzer.ts#L1291-L1325) (`L3745-3762`)
 
 1. **Current Celery Extraction Behavior:**
    - Inside `extractFileFacts` (`L343-353`):
@@ -140,7 +140,7 @@ Orchestrator: [codebaseAnalyzer.ts](file:///c:/Users/prana/Desktop/final%20year%
      - Zero representation of named Celery queues (`default` vs named queue channels) when configured, and **zero broker/queue-to-worker subscription edges** back to the defining worker module (`tasks.py` -> `tasks-service`).
    - Verified via non-destructive `npx tsx -` probe: given `tasks.py` (`@app.task(queue='emails') def send_email(...)`) and `worker_caller.py` (`send_email.delay()`, `send_email.apply_async([], queue='emails')`), `analyzePythonCodebase` emitted `worker_caller-service -[CONNECTS_TO]-> celery-broker` and import-driven `worker_caller-service -[CALLS]-> tasks-service`, with **zero queue nodes** and **zero edges from broker/queue to `tasks-service`**.
 2. **Discovered Test Discrepancy (`PY-08`):**
-   - In [scripts/test_phase3_python.ts](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/scripts/test_phase3_python.ts#L322), test `PY-08` asserts:
+   - In [scripts/test_phase3_python.ts](../scripts/test_phase3_python.ts#L322), test `PY-08` asserts:
      ```ts
      assert(
        res.relationships.some((r) => r.type === 'PRODUCES' && r.target === 'celery-broker'),
@@ -184,13 +184,13 @@ Orchestrator: [codebaseAnalyzer.ts](file:///c:/Users/prana/Desktop/final%20year%
 ### 5.1 Observed Streaming Stack Trace (End-to-End)
 
 Inspected files:
-- Backend endpoint: [endpoints.py](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/objective2/backend/app/assistant/endpoints.py#L139-L174)
-- Assistant orchestrator: [assistant_service.py](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/objective2/backend/app/assistant/assistant_service.py#L75-L139)
-- Failover manager: [failover_manager.py](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/objective2/backend/app/assistant/failover_manager.py#L145-L345)
-- Streaming providers: [groq_provider.py](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/objective2/backend/app/assistant/providers/groq_provider.py#L161-L198), [gemini_provider.py](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/objective2/backend/app/assistant/providers/gemini_provider.py#L157-L190)
-- Config timeouts: [config.py](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/objective2/backend/app/assistant/config.py#L115-L119) (`REQUEST_TIMEOUT_SECONDS = 35.0`)
-- Frontend SSE consumer: [assistantApiClient.ts](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/src/services/assistantApiClient.ts#L261-L338)
-- Dev proxy: [vite.config.ts](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/vite.config.ts#L1-L22) (`/api` -> `http://127.0.0.1:8001`)
+- Backend endpoint: [endpoints.py](../objective2/backend/app/assistant/endpoints.py#L139-L174)
+- Assistant orchestrator: [assistant_service.py](../objective2/backend/app/assistant/assistant_service.py#L75-L139)
+- Failover manager: [failover_manager.py](../objective2/backend/app/assistant/failover_manager.py#L145-L345)
+- Streaming providers: [groq_provider.py](../objective2/backend/app/assistant/providers/groq_provider.py#L161-L198), [gemini_provider.py](../objective2/backend/app/assistant/providers/gemini_provider.py#L157-L190)
+- Config timeouts: [config.py](../objective2/backend/app/assistant/config.py#L115-L119) (`REQUEST_TIMEOUT_SECONDS = 35.0`)
+- Frontend SSE consumer: [assistantApiClient.ts](../src/services/assistantApiClient.ts#L261-L338)
+- Dev proxy: [vite.config.ts](../vite.config.ts#L1-L22) (`/api` -> `http://127.0.0.1:8001`)
 
 **Verified Architectural Gaps in Current SSE Pipeline:**
 

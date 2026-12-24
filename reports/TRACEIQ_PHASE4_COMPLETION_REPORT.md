@@ -8,7 +8,7 @@
 
 ## 1. Original Defect (`P0-CACHE-01`)
 
-In [context_retrieval_service.py:55](file:///c:/Users/prana/Desktop/final%20project/TRACEIQ/objective2/backend/app/assistant/context_retrieval_service.py), `ContextRetrievalService.get_trusted_backend_analysis` keyed `_analysis_cache` purely by:
+In [context_retrieval_service.py:55](file:///C:/Users/<username>/Desktop/final%20project/TRACEIQ/objective2/backend/app/assistant/context_retrieval_service.py), `ContextRetrievalService.get_trusted_backend_analysis` keyed `_analysis_cache` purely by:
 
 ```python
 cache_key = f"{project_id or 'anon'}:{sys_name}:{len(entities)}:{len(relationships)}"
@@ -33,7 +33,7 @@ Because only project identifier, system name, entity count (`N`), and relationsh
 
 ## 3. Canonical Architecture Fields Included & Rationale
 
-Implemented in [ContextRetrievalService.build_canonical_architecture_payload](file:///c:/Users/prana/Desktop/final%20project/TRACEIQ/objective2/backend/app/assistant/context_retrieval_service.py):
+Implemented in [ContextRetrievalService.build_canonical_architecture_payload](file:///C:/Users/<username>/Desktop/final%20project/TRACEIQ/objective2/backend/app/assistant/context_retrieval_service.py):
 
 1. **Architecture-Level Fields:**
    - `project_id` (normalized string, `"anon"` fallback), `systemName`, `inputType` (`"codebase"` vs `"blueprint"` affects provenance completeness checks in Dimension 7).
@@ -55,7 +55,7 @@ Implemented in [ContextRetrievalService.build_canonical_architecture_payload](fi
 
 ## 4. SHA-256 Implementation Details
 
-- [ContextRetrievalService.compute_architecture_cache_key](file:///c:/Users/prana/Desktop/final%20project/TRACEIQ/objective2/backend/app/assistant/context_retrieval_service.py):
+- [ContextRetrievalService.compute_architecture_cache_key](file:///C:/Users/<username>/Desktop/final%20project/TRACEIQ/objective2/backend/app/assistant/context_retrieval_service.py):
   1. Calls `build_canonical_architecture_payload(architecture_dict, project_id=project_id)`.
   2. Serializes the canonical payload deterministically via:
      ```python
@@ -71,8 +71,8 @@ Implemented in [ContextRetrievalService.build_canonical_architecture_payload](fi
 
 | File | Change Summary |
 | :--- | :--- |
-| [objective2/backend/app/assistant/context_retrieval_service.py](file:///c:/Users/prana/Desktop/final%20project/TRACEIQ/objective2/backend/app/assistant/context_retrieval_service.py) | Implemented `_canonicalize_value`, `_canonicalize_source_evidence`, `build_canonical_architecture_payload`, `compute_architecture_cache_key`, `clear_analysis_cache`, `MAX_CACHE_ENTRIES`, and replaced the count-based cache key in `get_trusted_backend_analysis`. |
-| [objective2/backend/tests/test_assistant_failover.py](file:///c:/Users/prana/Desktop/final%20project/TRACEIQ/objective2/backend/tests/test_assistant_failover.py) | Preserved `test_context_retrieval_analysis_cache` and added comprehensive tests covering topology collision prevention, entity/evidence/metadata invalidation, insertion-order invariance, cache eviction, explicit clearing, and empty/`None` architecture handling. |
+| [objective2/backend/app/assistant/context_retrieval_service.py](file:///C:/Users/<username>/Desktop/final%20project/TRACEIQ/objective2/backend/app/assistant/context_retrieval_service.py) | Implemented `_canonicalize_value`, `_canonicalize_source_evidence`, `build_canonical_architecture_payload`, `compute_architecture_cache_key`, `clear_analysis_cache`, `MAX_CACHE_ENTRIES`, and replaced the count-based cache key in `get_trusted_backend_analysis`. |
+| [objective2/backend/tests/test_assistant_failover.py](file:///C:/Users/<username>/Desktop/final%20project/TRACEIQ/objective2/backend/tests/test_assistant_failover.py) | Preserved `test_context_retrieval_analysis_cache` and added comprehensive tests covering topology collision prevention, entity/evidence/metadata invalidation, insertion-order invariance, cache eviction, explicit clearing, and empty/`None` architecture handling. |
 
 *(Zero changes made to risk scoring formulas, weights, thresholds, Objective 2 graph algorithms, Objective 3 simulator, frontends, databases, or server configuration.)*
 

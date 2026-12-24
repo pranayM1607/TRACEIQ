@@ -1,0 +1,52 @@
+# Git and editor artifacts
+.git
+.gitignore
+.vscode
+.idea
+.DS_Store
+
+# Node dependencies and build outputs
+node_modules
+**/node_modules
+dist
+dist-ssr
+npm-debug.log*
+
+# Python virtual environments, bytecode caches and SQLite artifacts
+.venv
+**/.venv
+venv
+**/venv
+ENV
+**/__pycache__
+__pycache__
+*.py[cod]
+.pytest_cache
+**/.pytest_cache
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Local environment secrets (never bake secrets into Docker images)
+.env
+**/.env
+.env.*
+**/.env.*
+!.env.example
+!**/.env.example
+
+# Research outputs, logs, media and external ZIP datasets not required for container builds
+reports
+docs
+TRACEIQ_IEEE_RESEARCH
+scratch
+testing files
+testing_files_2
+*.log
+*.mp4
+*.mkv
+*.pptx
+*.zip

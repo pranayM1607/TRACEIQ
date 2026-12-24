@@ -35,7 +35,7 @@ Both engines operate identically on the simple directed dependency projection $G
   cyclomatic = max(1, e - n + (2 * num_components))
   ```
   where `n = G.number_of_nodes()`, `e = G.number_of_edges()`, and `P = nx.number_weakly_connected_components(G)`.
-- **Formula string & UI documentation:** Both engines emit `"Dependency Graph Cycle Rank (Structural Complexity): M = E - V + 2P = ..."` (`complexity_service.py:174`, `objective2AnalysisEngine.ts:839`). UI views ([RiskAnalysisPage.tsx:411-419](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/src/components/pages/RiskAnalysisPage.tsx#L411-L419), [RiskTriageView.tsx:950-988](file:///c:/Users/prana/Desktop/final%20year%20project/TRACEIQ/objective2/frontend/src/components/triage/RiskTriageView.tsx#L950-L988)) display $M = E - V + 2P$ with $P =$ weakly connected components.
+- **Formula string & UI documentation:** Both engines emit `"Dependency Graph Cycle Rank (Structural Complexity): M = E - V + 2P = ..."` (`complexity_service.py:174`, `objective2AnalysisEngine.ts:839`). UI views ([RiskAnalysisPage.tsx:411-419](../src/components/pages/RiskAnalysisPage.tsx#L411-L419), [RiskTriageView.tsx:950-988](../objective2/frontend/src/components/triage/RiskTriageView.tsx#L950-L988)) display $M = E - V + 2P$ with $P =$ weakly connected components.
 
 ### 1.2 Identity of $P$
 - $P$ is **strictly Weakly Connected Components (`weakly_connected_components`)** (treating directed edges as undirected), **not** Strongly Connected Components (`scc_count`), which is computed separately (`20` in `CurdJavaDemo`, `28` in `microservices-demo`, `45` in `startupsense`).

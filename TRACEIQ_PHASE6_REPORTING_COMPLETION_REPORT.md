@@ -47,7 +47,7 @@ All four outputs (In-App Preview, PDF, DOCX, and JSON) consume the exact same no
 ## 3. In-App Report Preview
 
 - **Entry Points:** Accessible directly from the **Decision Center** header bar (`Full Report & Export`, `data-testid="dc-open-report-btn"`) and from the persistent sidebar (`Reports`, `#/reports`), preserving the four Decision Center sections intact.
-- **Features ([ReportsPage.tsx](file:///C:/Users/prana/OneDrive/Desktop/final%20year%20project/TRACEIQ/src/components/pages/ReportsPage.tsx)):**
+- **Features ([ReportsPage.tsx](src/components/pages/ReportsPage.tsx)):**
   - Sticky desktop Table of Contents (`data-testid="report-toc"`) & compact mobile section jump menu across Sections `1..13`.
   - Live Blast Radius focus component selector (`report-blast-target-select`).
   - Historical baseline selector, **Save Snapshot** control, and **Import Baseline JSON** upload input with inline schema/repository validation messages.
@@ -58,9 +58,9 @@ All four outputs (In-App Preview, PDF, DOCX, and JSON) consume the exact same no
 
 ## 4. PDF, DOCX & JSON Export Implementation
 
-- **PDF Export ([pdfExporter.ts](file:///C:/Users/prana/OneDrive/Desktop/final%20year%20project/TRACEIQ/src/reporting/pdfExporter.ts)):** Uses lazy-loaded `jspdf` (`4.2.1`) and `jspdf-autotable` (`5.0.9`) to generate A4 multi-page PDFs with a dark branded Cover Page, dynamically populated **Table of Contents** (real rendered page numbers stamped in a post-pass), running page headers/footers (`Page X of Y`), wrapped source paths (`makePathWrappable`), styled repeating-header tables sized inside page margins, embedded PNG topology diagram in Section 4, and clean page breaks.
-- **DOCX Export ([docxExporter.ts](file:///C:/Users/prana/OneDrive/Desktop/final%20year%20project/TRACEIQ/src/reporting/docxExporter.ts)):** Uses lazy-loaded `docx` (`9.19.0`) to produce valid Office Open XML (`.docx`) documents containing Cover Page metadata, `TableOfContents`, `Heading1` / `Heading2` hierarchy across all 13 sections, editable OOXML `<w:tbl>` tables with repeating headers, Word `Header`/`Footer` page numbering fields (`PageNumber.CURRENT` / `PageNumber.TOTAL_PAGES`), embedded PNG architecture diagram (`ImageRun`), and evidence tables.
-- **JSON Export ([jsonExporter.ts](file:///C:/Users/prana/OneDrive/Desktop/final%20year%20project/TRACEIQ/src/reporting/jsonExporter.ts)):** Serializes `TraceIQReportDocument` under `reportSchemaVersion: "traceiq-report-v1.0"` and validates root schema keys plus strict `1..13` section ordering via `validateExportedReportJson()`.
+- **PDF Export ([pdfExporter.ts](src/reporting/pdfExporter.ts)):** Uses lazy-loaded `jspdf` (`4.2.1`) and `jspdf-autotable` (`5.0.9`) to generate A4 multi-page PDFs with a dark branded Cover Page, dynamically populated **Table of Contents** (real rendered page numbers stamped in a post-pass), running page headers/footers (`Page X of Y`), wrapped source paths (`makePathWrappable`), styled repeating-header tables sized inside page margins, embedded PNG topology diagram in Section 4, and clean page breaks.
+- **DOCX Export ([docxExporter.ts](src/reporting/docxExporter.ts)):** Uses lazy-loaded `docx` (`9.19.0`) to produce valid Office Open XML (`.docx`) documents containing Cover Page metadata, `TableOfContents`, `Heading1` / `Heading2` hierarchy across all 13 sections, editable OOXML `<w:tbl>` tables with repeating headers, Word `Header`/`Footer` page numbering fields (`PageNumber.CURRENT` / `PageNumber.TOTAL_PAGES`), embedded PNG architecture diagram (`ImageRun`), and evidence tables.
+- **JSON Export ([jsonExporter.ts](src/reporting/jsonExporter.ts)):** Serializes `TraceIQReportDocument` under `reportSchemaVersion: "traceiq-report-v1.0"` and validates root schema keys plus strict `1..13` section ordering via `validateExportedReportJson()`.
 
 ---
 
@@ -83,7 +83,7 @@ All four outputs (In-App Preview, PDF, DOCX, and JSON) consume the exact same no
 
 ## 6. Historical Comparison Behavior
 
-Implemented in [reportHistoryStore.ts](file:///C:/Users/prana/OneDrive/Desktop/final%20year%20project/TRACEIQ/src/reporting/reportHistoryStore.ts) and [reportComparison.ts](file:///C:/Users/prana/OneDrive/Desktop/final%20year%20project/TRACEIQ/src/reporting/reportComparison.ts):
+Implemented in [reportHistoryStore.ts](src/reporting/reportHistoryStore.ts) and [reportComparison.ts](src/reporting/reportComparison.ts):
 
 - Persists non-demo analysis snapshots cleanly under `traceiq.report.history.v1` (with in-memory fallback) and integrates with `persistedComparison` baselines and imported JSON reports (`traceiq-report-v1.0` or `ArchitectureModel`).
 - Prevents self-comparison (`getSelectablePreviousBaselines` excludes matching current snapshot identity/fingerprint).
@@ -95,22 +95,22 @@ Implemented in [reportHistoryStore.ts](file:///C:/Users/prana/OneDrive/Desktop/f
 ## 7. Files Created and Modified
 
 ### Created Files
-- [reportTypes.ts](file:///C:/Users/prana/OneDrive/Desktop/final%20year%20project/TRACEIQ/src/reporting/reportTypes.ts)
-- [reportBuilder.ts](file:///C:/Users/prana/OneDrive/Desktop/final%20year%20project/TRACEIQ/src/reporting/reportBuilder.ts)
-- [reportComparison.ts](file:///C:/Users/prana/OneDrive/Desktop/final%20year%20project/TRACEIQ/src/reporting/reportComparison.ts)
-- [reportHistoryStore.ts](file:///C:/Users/prana/OneDrive/Desktop/final%20year%20project/TRACEIQ/src/reporting/reportHistoryStore.ts)
-- [diagramRenderer.ts](file:///C:/Users/prana/OneDrive/Desktop/final%20year%20project/TRACEIQ/src/reporting/diagramRenderer.ts)
-- [jsonExporter.ts](file:///C:/Users/prana/OneDrive/Desktop/final%20year%20project/TRACEIQ/src/reporting/jsonExporter.ts)
-- [pdfExporter.ts](file:///C:/Users/prana/OneDrive/Desktop/final%20year%20project/TRACEIQ/src/reporting/pdfExporter.ts)
-- [docxExporter.ts](file:///C:/Users/prana/OneDrive/Desktop/final%20year%20project/TRACEIQ/src/reporting/docxExporter.ts)
-- [test-phase6-reporting.ts](file:///C:/Users/prana/OneDrive/Desktop/final%20year%20project/TRACEIQ/scripts/test-phase6-reporting.ts)
-- [TRACEIQ_PHASE6_REPORTING_COMPLETION_REPORT.md](file:///C:/Users/prana/OneDrive/Desktop/final%20year%20project/TRACEIQ/TRACEIQ_PHASE6_REPORTING_COMPLETION_REPORT.md)
+- [reportTypes.ts](src/reporting/reportTypes.ts)
+- [reportBuilder.ts](src/reporting/reportBuilder.ts)
+- [reportComparison.ts](src/reporting/reportComparison.ts)
+- [reportHistoryStore.ts](src/reporting/reportHistoryStore.ts)
+- [diagramRenderer.ts](src/reporting/diagramRenderer.ts)
+- [jsonExporter.ts](src/reporting/jsonExporter.ts)
+- [pdfExporter.ts](src/reporting/pdfExporter.ts)
+- [docxExporter.ts](src/reporting/docxExporter.ts)
+- [test-phase6-reporting.ts](scripts/test-phase6-reporting.ts)
+- [TRACEIQ_PHASE6_REPORTING_COMPLETION_REPORT.md](TRACEIQ_PHASE6_REPORTING_COMPLETION_REPORT.md)
 
 ### Modified Files
-- [package.json](file:///C:/Users/prana/OneDrive/Desktop/final%20year%20project/TRACEIQ/package.json) & `package-lock.json`
-- [ReportsPage.tsx](file:///C:/Users/prana/OneDrive/Desktop/final%20year%20project/TRACEIQ/src/components/pages/ReportsPage.tsx)
-- [DecisionCenterShell.tsx](file:///C:/Users/prana/OneDrive/Desktop/final%20year%20project/TRACEIQ/src/components/pages/decision/DecisionCenterShell.tsx)
-- [App.tsx](file:///C:/Users/prana/OneDrive/Desktop/final%20year%20project/TRACEIQ/src/App.tsx)
+- [package.json](package.json) & `package-lock.json`
+- [ReportsPage.tsx](src/components/pages/ReportsPage.tsx)
+- [DecisionCenterShell.tsx](src/components/pages/decision/DecisionCenterShell.tsx)
+- [App.tsx](src/App.tsx)
 
 *(Zero analyzers, parsers, risk formulas, simulation engines, or Objective 2 backend files were modified.)*
 
@@ -156,7 +156,7 @@ All verification ran in isolated `%TEMP%\traceiq-phase6-verify` (deleted after e
   - After Phase 6 (before this report): `30,113,657` bytes (`28.72 MiB`), `592` files, `115` dirs (`+0.19 MiB`).
 - **Forbidden Directories (`node_modules`, `.venv`, `dist`):** `0` on Desktop.
 - **Live Server & Temp Cleanup:** `%TEMP%\traceiq-phase6-verify` removed (`TMP_REMOVED=True`); ports `5173` and `8001` stopped (`PORTS_5173_8001_LISTENING=0`).
-- **Independent Verified Backup (`C:\Users\prana\TRACEIQ-final-verified-backup-20261220`):** Present and untouched.
+- **Independent Verified Backup (`C:\Users\<username>\TRACEIQ-final-verified-backup`):** Present and untouched.
 
 ---
 
@@ -173,7 +173,7 @@ All verification ran in isolated `%TEMP%\traceiq-phase6-verify` (deleted after e
 ### Issue A — Original PDF Table-Width Warning & Root Cause
 - **Original Observation:** In the initial Phase 6 verification run, `jspdf-autotable` logged `Of the table content, 4 units width could not fit page` during two wide table renders (`CurdJavaDemo.zip` report in `P6-08` and the 65-component stress test in `P6-12`).
 - **Root Cause:** Unbreakable contiguous source tokens (deep nested paths and long CamelCase/uppercase identifiers exceeding column inner padding) and narrow header columns caused `jspdf-autotable` to expand `minWidth` beyond the assigned printable column widths (`usableW`), exceeding page width by ~4 mm.
-- **Exact Correction ([pdfExporter.ts](file:///C:/Users/prana/OneDrive/Desktop/final%20year%20project/TRACEIQ/src/reporting/pdfExporter.ts)):**
+- **Exact Correction ([pdfExporter.ts](src/reporting/pdfExporter.ts)):**
   - Replaced heuristic `/` breaking with font-metric-aware `wrapTokenToFit()` and `wrapTextForPdfWidth()` using `doc.getTextWidth()`, breaking only tokens wider than column inner bounds cleanly while leaving normal identifiers and numeric values (`29/100`, `17/2`) untouched.
   - Added header minimum-width enforcement plus proportional slack trimming inside `renderTable()` so `sum(colWidths)` deterministically equals printable `usableW` (`182 mm`), enabled `showHead: 'everyPage'` with `margin.bottom: 18`, and sized the Cover disclosure box height dynamically from wrapped line count.
 - **Wide-Table, Long-Path & Rendered Page Inspection Results:**
@@ -184,7 +184,7 @@ All verification ran in isolated `%TEMP%\traceiq-phase6-verify` (deleted after e
 
 ### Issue B — Real Microsoft Word DOCX Rendering Validation
 - **Rendering Environment Used:** Real **Microsoft Word 16.0** (`C:\Program Files\Microsoft Office\root\Office16\WINWORD.EXE`) via Windows COM automation (`Word.Application`, LibreOffice absent).
-- **DOCX Improvements Applied ([docxExporter.ts](file:///C:/Users/prana/OneDrive/Desktop/final%20year%20project/TRACEIQ/src/reporting/docxExporter.ts)):**
+- **DOCX Improvements Applied ([docxExporter.ts](src/reporting/docxExporter.ts)):**
   - Added `keepNext: true` on `Heading1` / `Heading2` paragraphs to prevent orphaned section headings at page bottoms.
   - Added `cantSplit: true` and equal percentage column sizing (`WidthType.PERCENTAGE`) across `TableRow`/`TableCell`, plus `makeWordWrappable()` inserting zero-width break opportunities strictly after path slashes (`/` and `\`) inside long >28-char tokens so filenames (e.g., `DynamicClient.java`) stay intact while long paths wrap safely inside cells.
 - **Word 16.0 COM Rendering Findings:**
@@ -214,4 +214,4 @@ All verification ran in isolated `%TEMP%\traceiq-phase6-verify` (deleted after e
 - **Final Repository Integrity & Size:**
   - `HEAD` unchanged (`17f5e64a9e4a706ec039f04cef3a685b10e0c6c3` on `main`); zero commits or pushes; `git fsck --full --strict` passed (`exit 0`).
   - Pre-verification baseline: `30,131,024` bytes (`28.74 MiB`), `593` files, `115` dirs. Post-verification (before updating this report): `30,140,974` bytes (`28.74 MiB`), `593` files, `115` dirs.
-  - Zero `node_modules`, `.venv`, or `dist` folders on Desktop (`FORBIDDEN_DIRS_COUNT=0`); `%TEMP%\traceiq-p6fv-verify` removed (`TMP_REMOVED=True`); ports `5173`/`8001` stopped (`PORTS_5173_8001_LISTENING=0`); backup `C:\Users\prana\TRACEIQ-final-verified-backup-20261220` intact.
+  - Zero `node_modules`, `.venv`, or `dist` folders on Desktop (`FORBIDDEN_DIRS_COUNT=0`); `%TEMP%\traceiq-p6fv-verify` removed (`TMP_REMOVED=True`); ports `5173`/`8001` stopped (`PORTS_5173_8001_LISTENING=0`); backup `C:\Users\<username>\TRACEIQ-final-verified-backup` intact.

@@ -23,7 +23,7 @@ The current TraceIQ application remains the sole source of truth for:
 ## 2. Source Location in Older Project
 
 The older TraceIQ project files were identified in:
-`c:\Users\prana\Desktop\final year project\TRACEIQ\frontend\` (extracted from `TraceIQ zip folder.zip`).
+`C:\Users\<username>\TRACEIQ\frontend\` (extracted from `TraceIQ zip folder.zip`).
 
 Component breakdown of the older landing page:
 - Root page: `frontend/src/pages/HomePage.jsx`

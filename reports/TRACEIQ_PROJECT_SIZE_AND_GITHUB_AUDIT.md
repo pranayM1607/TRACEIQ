@@ -1,6 +1,6 @@
 # TraceIQ — Complete Project Size Audit and GitHub Optimization
 
-> **Audit Scope & Safety Notice:** This report documents an **audit-only** investigation of the `TRACEIQ` workspace (`c:\Users\prana\Desktop\final year project\TRACEIQ`). No files were deleted or moved, no dependencies were uninstalled, no `.gitignore` files were altered, and no Git history was rewritten.
+> **Audit Scope & Safety Notice:** This report documents an **audit-only** investigation of the `TRACEIQ` workspace (`C:\Users\<username>\TRACEIQ`). No files were deleted or moved, no dependencies were uninstalled, no `.gitignore` files were altered, and no Git history was rewritten.
 
 ---
 
@@ -22,7 +22,7 @@ Attempting to push the current repository as-is to GitHub **will fail or bloat t
    - `testing files 2/backstage-master.zip` — **`201.28 MB`** (`211,056,520` bytes)
    - `testing files 2/ezyZip.zip` — **`119.48 MB`** (`125,279,561` bytes)
 2. **Tracked bloat & runtime state already in Git index:** `34` `.pyc` bytecode files inside `__pycache__/`, `4` SQLite databases (`objective2.db` `15.52 MB`, `objective2/backend/objective2.db` `1.77 MB`, `backend/test.db` `0.05 MB`, `backend/traceiq.db` `0.07 MB`), **`frontend/.env`** (tracked despite `.env` in root `.gitignore`), `21` benchmark ZIPs (`472.17 MB`), plus historical `.mp4` videos (`30.48 MB` + `26.40 MB`) and `TraceIQ zip folder.zip` (`44.62 MB`) retained inside `.git` history.
-3. **Manifest reproducibility gap:** [objective2/backend/requirements.txt](file:///c:/Users/prana/Desktop/final%20project/TRACEIQ/objective2/backend/requirements.txt) omits `python-multipart` (required by FastAPI `UploadFile` on `/api/v1/codebase/upload`), and [backend/requirements.txt](file:///c:/Users/prana/Desktop/final%20project/TRACEIQ/backend/requirements.txt) omits `requests` (imported by `backend/tests/test_extractor.py`).
+3. **Manifest reproducibility gap:** [objective2/backend/requirements.txt](file:///C:/Users/<username>/Desktop/final%20project/TRACEIQ/objective2/backend/requirements.txt) omits `python-multipart` (required by FastAPI `UploadFile` on `/api/v1/codebase/upload`), and [backend/requirements.txt](file:///C:/Users/<username>/Desktop/final%20project/TRACEIQ/backend/requirements.txt) omits `requests` (imported by `backend/tests/test_extractor.py`).
 
 ---
 
@@ -172,7 +172,7 @@ Observed via PowerShell directory walk (excluding sub-trees inside `.git`, `node
 ## 4. Phase 4 & 5 — Proposed Consolidated Root `.gitignore` & Reproducibility Check
 
 ### 4.1 `.gitignore` Gaps Found
-- Existing root [.gitignore](file:///c:/Users/prana/Desktop/final%20project/TRACEIQ/.gitignore) lacks ignore rules for: SQLite `*.db` / `*.sqlite*`, `.vite/`, `*.tsbuildinfo`, `testing files/`, `testing files 2/`, `scratch/`, `archive/`, large binary archives/media (`*.zip` except needed tiny fixtures, `*.mp4`, `*.pptx`, `*.pdf`), and `reports/` generated PNGs/JSONs.
+- Existing root [.gitignore](file:///C:/Users/<username>/Desktop/final%20project/TRACEIQ/.gitignore) lacks ignore rules for: SQLite `*.db` / `*.sqlite*`, `.vite/`, `*.tsbuildinfo`, `testing files/`, `testing files 2/`, `scratch/`, `archive/`, large binary archives/media (`*.zip` except needed tiny fixtures, `*.mp4`, `*.pptx`, `*.pdf`), and `reports/` generated PNGs/JSONs.
 - Because `*.pyc`, `objective2.db`, `frontend/.env`, and all `21` ZIPs in `testing files/` & `testing files 2/` are **already tracked**, updating `.gitignore` alone will not untrack them until explicitly staged out of the Git index (`git rm --cached`).
 
 ### 4.2 Proposed Consolidated Root `.gitignore` (Recommended — Not Yet Applied)
@@ -252,12 +252,12 @@ Checked all package manifests and documentation against actual source imports an
 
 | Stack | Manifest Status | Verified Gaps to Fix Before Fresh-Clone Release |
 | :--- | :--- | :--- |
-| **Root UI (`5173`)** | [package.json](file:///c:/Users/prana/Desktop/final%20project/TRACEIQ/package.json) + [package-lock.json](file:///c:/Users/prana/Desktop/final%20project/TRACEIQ/package-lock.json) | Complete & deterministic (`npm ci` installs cleanly). |
-| **Obj 2 UI (`5174`)** | [objective2/frontend/package.json](file:///c:/Users/prana/Desktop/final%20project/TRACEIQ/objective2/frontend/package.json) + `package-lock.json` | Complete & deterministic (`npm --prefix objective2/frontend ci`). |
-| **Legacy UI (`5175`)** | [frontend/package.json](file:///c:/Users/prana/Desktop/final%20project/TRACEIQ/frontend/package.json) + `package-lock.json` | Complete (`npm --prefix frontend ci`); also provide `frontend/.env.example` (`VITE_API_BASE_URL=http://127.0.0.1:8000`) when untracking `frontend/.env`. |
-| **Obj 2 Backend (`8001`)** | [objective2/backend/requirements.txt](file:///c:/Users/prana/Desktop/final%20project/TRACEIQ/objective2/backend/requirements.txt) | **Incomplete:** Missing `python-multipart>=0.0.9` (required by FastAPI `UploadFile` on `/api/v1/codebase/upload`). Also note `.venv` currently holds unused `python-pptx`, `pillow`, `pypdf`, `xlsxwriter`, `lxml` (`~20+ MB`) from presentation scripts. |
-| **Obj 1 Backend (`8000`)** | [backend/requirements.txt](file:///c:/Users/prana/Desktop/final%20project/TRACEIQ/backend/requirements.txt) | **Minor test gap:** Missing `requests` (imported by [backend/tests/test_extractor.py](file:///c:/Users/prana/Desktop/final%20project/TRACEIQ/backend/tests/test_extractor.py#L93)). |
-| **Environment Templates** | [.env.example](file:///c:/Users/prana/Desktop/final%20project/TRACEIQ/.env.example), [objective2/backend/.env.example](file:///c:/Users/prana/Desktop/final%20project/TRACEIQ/objective2/backend/.env.example) | Both templates present; add startup instructions referencing [TRACEIQ_DEVELOPMENT_STARTUP_GUIDE.md](file:///c:/Users/prana/Desktop/final%20project/TRACEIQ/reports/TRACEIQ_DEVELOPMENT_STARTUP_GUIDE.md) to root `README.md` (root `README.md` currently contains the default Vite template text). |
+| **Root UI (`5173`)** | [package.json](file:///C:/Users/<username>/Desktop/final%20project/TRACEIQ/package.json) + [package-lock.json](file:///C:/Users/<username>/Desktop/final%20project/TRACEIQ/package-lock.json) | Complete & deterministic (`npm ci` installs cleanly). |
+| **Obj 2 UI (`5174`)** | [objective2/frontend/package.json](file:///C:/Users/<username>/Desktop/final%20project/TRACEIQ/objective2/frontend/package.json) + `package-lock.json` | Complete & deterministic (`npm --prefix objective2/frontend ci`). |
+| **Legacy UI (`5175`)** | [frontend/package.json](file:///C:/Users/<username>/Desktop/final%20project/TRACEIQ/frontend/package.json) + `package-lock.json` | Complete (`npm --prefix frontend ci`); also provide `frontend/.env.example` (`VITE_API_BASE_URL=http://127.0.0.1:8000`) when untracking `frontend/.env`. |
+| **Obj 2 Backend (`8001`)** | [objective2/backend/requirements.txt](file:///C:/Users/<username>/Desktop/final%20project/TRACEIQ/objective2/backend/requirements.txt) | **Incomplete:** Missing `python-multipart>=0.0.9` (required by FastAPI `UploadFile` on `/api/v1/codebase/upload`). Also note `.venv` currently holds unused `python-pptx`, `pillow`, `pypdf`, `xlsxwriter`, `lxml` (`~20+ MB`) from presentation scripts. |
+| **Obj 1 Backend (`8000`)** | [backend/requirements.txt](file:///C:/Users/<username>/Desktop/final%20project/TRACEIQ/backend/requirements.txt) | **Minor test gap:** Missing `requests` (imported by [backend/tests/test_extractor.py](file:///C:/Users/<username>/Desktop/final%20project/TRACEIQ/backend/tests/test_extractor.py#L93)). |
+| **Environment Templates** | [.env.example](file:///C:/Users/<username>/Desktop/final%20project/TRACEIQ/.env.example), [objective2/backend/.env.example](file:///C:/Users/<username>/Desktop/final%20project/TRACEIQ/objective2/backend/.env.example) | Both templates present; add startup instructions referencing [TRACEIQ_DEVELOPMENT_STARTUP_GUIDE.md](file:///C:/Users/<username>/Desktop/final%20project/TRACEIQ/reports/TRACEIQ_DEVELOPMENT_STARTUP_GUIDE.md) to root `README.md` (root `README.md` currently contains the default Vite template text). |
 
 ---
 
@@ -276,6 +276,6 @@ Checked all package manifests and documentation against actual source imports an
 ## 6. Recommended Next Action Plan (Awaiting User Approval)
 
 1. Update root `.gitignore` with the consolidated rules in §4.2.
-2. Fix [objective2/backend/requirements.txt](file:///c:/Users/prana/Desktop/final%20project/TRACEIQ/objective2/backend/requirements.txt) (add `python-multipart`) and [backend/requirements.txt](file:///c:/Users/prana/Desktop/final%20project/TRACEIQ/backend/requirements.txt) (add `requests`), and add `frontend/.env.example`.
+2. Fix [objective2/backend/requirements.txt](file:///C:/Users/<username>/Desktop/final%20project/TRACEIQ/objective2/backend/requirements.txt) (add `python-multipart`) and [backend/requirements.txt](file:///C:/Users/<username>/Desktop/final%20project/TRACEIQ/backend/requirements.txt) (add `requests`), and add `frontend/.env.example`.
 3. Remove tracked caches/databases/ZIPs/secrets from the Git index (`git rm --cached`) without deleting needed local test datasets (`testing files/`).
 4. With explicit user confirmation on destructive history rewrite, run `git filter-repo` (or BFG) in a separate approved step to purge the `201.28 MB` and `119.48 MB` blobs from `.git` history so GitHub accepts pushes.

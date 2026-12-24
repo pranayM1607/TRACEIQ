@@ -3,7 +3,7 @@
 **Document Path:** `reports/maintenance/cleanup_manifest.md`  
 **Date:** October 12, 2026  
 **Auditor:** AntiGravity Pair Programmer  
-**Repository Path:** `C:\Users\prana\Desktop\final year project\TRACEIQ`  
+**Repository Path:** `C:\Users\<username>\TRACEIQ`  
 
 ---
 

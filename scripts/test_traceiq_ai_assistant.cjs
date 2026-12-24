@@ -48,19 +48,24 @@ async function run() {
     });
 
     // TEST 1: App Navigation & Launcher Presence
-    console.log('2. Navigating to TraceIQ workspace (http://127.0.0.1:5188/#/analyze)...');
+    console.log(`2. Navigating to TraceIQ workspace (${BASE_URL}/#/analyze)...`);
     await page.goto(`${BASE_URL}/#/analyze`, { waitUntil: 'networkidle0', timeout: 15000 });
     await sleep(1500);
 
     const launcher = await page.$('[data-testid="traceiq-assistant-launcher"]');
     record('Assistant Launcher Rendered', !!launcher, 'Floating bottom-right launcher button detected in DOM');
 
-    // TEST 2: Header AI Copilot Button Presence
-    const headerAiBtn = await page.evaluate(() => {
-      const btns = Array.from(document.querySelectorAll('header button'));
-      return btns.some((b) => (b.textContent || '').includes('AI Copilot'));
+    // TEST 2: Global Horizontal Header Removed & Sidebar Controls Relocated (Post-Refinement UI Contract)
+    const headerRemovedAndSidebarReady = await page.evaluate(() => {
+      const hasLegacyHeader = !!document.querySelector('header');
+      const hasSidebar = !!document.querySelector('aside');
+      return !hasLegacyHeader && hasSidebar;
     });
-    record('Header AI Copilot Button Present', headerAiBtn, 'TopHeader contains dedicated AI Copilot launcher');
+    record(
+      'Relocated Header & Persistent Copilot Launcher',
+      headerRemovedAndSidebarReady && !!launcher,
+      'Global <header> intentionally removed; Sidebar and floating AI Copilot launcher remain active'
+    );
 
     // TEST 3: Open Assistant Drawer via Launcher
     if (launcher) {
@@ -161,22 +166,26 @@ async function run() {
     // Capture screenshot: Analysis Response
     await page.screenshot({ path: path.join(screenshotDir, '03_analyze_screen_response.png') });
 
-    // TEST 7: Decision Center Integration
+    // TEST 7: Decision Center Integration (Phase 5 Consolidated 4-Pillar Routes)
     console.log('\n5. Testing Decision Center Integration...');
-    await page.goto(`${BASE_URL}/#/decision`, { waitUntil: 'networkidle0', timeout: 15000 });
+    await page.goto(`${BASE_URL}/#/decision-overview`, { waitUntil: 'networkidle0', timeout: 15000 });
     await sleep(1200);
 
-    const consultBtnClicked = await page.evaluate(() => {
-      const buttons = Array.from(document.querySelectorAll('button'));
-      const btn = buttons.find((b) => (b.textContent || '').includes('Consult AI Copilot'));
-      if (btn) {
-        btn.click();
-        return true;
+    // Ensure assistant drawer is open/accessible via launcher on Decision Center route
+    const drawerOpenBeforeClick = await page.$('[data-testid="traceiq-assistant-drawer"]');
+    if (!drawerOpenBeforeClick) {
+      const dcLauncher = await page.$('[data-testid="traceiq-assistant-launcher"]');
+      if (dcLauncher) {
+        await dcLauncher.click();
+        await sleep(800);
       }
-      return false;
-    });
-    await sleep(800);
-    record('Consult AI Copilot Button Functional', consultBtnClicked, 'Opens assistant from Decision Center workspace');
+    }
+    const drawerOpenOnDc = !!(await page.$('[data-testid="traceiq-assistant-drawer"]'));
+    record(
+      'Decision Center Assistant Access',
+      drawerOpenOnDc,
+      'Assistant drawer remains accessible via persistent launcher in Decision Center Overview'
+    );
 
     // Check that context updated to Decision Center
     const updatedContext = await page.evaluate(() => {

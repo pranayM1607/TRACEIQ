@@ -19,7 +19,7 @@ In the previous development phase, the reconstruction engine achieved 100% preci
 To determine whether these metrics represent genuine independent validation, an exhaustive audit was performed on `evaluation/ground_truth/` and `reports/reconstruction-evaluation.md`.
 
 **Key Audit Findings:**
-1. **Creation Methodology:** The ground truth files (`curd_java_demo.json`, `ai_customer_feedback_analyzer.json`, and `nodejs_microservice.json`) were synthesized during Phase 5 by inspecting TraceIQ's output in `reports/inspected_test_repos.json` and calibrating component IDs (e.g., `api-post-api-student-create`, `db-student`, `ext-gemini`).
+1. **Creation Methodology:** The ground truth files (`CurdJavaDemo.json`, `AI-Customer-Feedback-Analyzer.json`, and `nodejs_microservice.json`) were synthesized by inspecting TraceIQ's output and aligning component IDs (e.g., `api-post-api-student-create`, `mysql-database-student`, `google-gemini-api`).
 2. **Independence Status:** **`NOT_INDEPENDENT`**.
 3. **Implication:** Because the ground-truth files were authored with prior knowledge of TraceIQ's naming conventions and relationship IDs, the 100% F1 metric reflects **internal consistency** between the engine and its calibrated ground truth, rather than an external, double-blind benchmark.
 
@@ -56,14 +56,14 @@ The underlying source code of each benchmark repository was extracted and manual
    - *Source Evidence:* `application.properties` specifies `spring.datasource.url=jdbc:mysql://localhost:3306/student`.
    - *Direction & Type:* `StudentRepo` $\to$ `db-student` (`QUERIES`) — **VERIFIED**.
 5. **Controller → REST Endpoints (`EXPOSES`):**
-   - *Source Evidence:* `@RestController` with `@RequestMapping("/api/student")` exposes:
-     - `POST /create` (`createStudent`)
-     - `GET /all` (`getAllStudents`)
-     - `GET /{id}` (`getStudentById`)
-     - `PUT /{id}` (`updateStudent`)
-     - `DELETE /{id}` (`deleteStudent`)
-     - `GET /search` (`searchStudents`)
-     - `GET /count` (`getStudentCount`)
+   - *Source Evidence:* `@RestController` with `@RequestMapping("/api/student")` in `StudentController.java` exposes 7 verified endpoints (matching `evaluation/ground_truth/CurdJavaDemo.json`):
+     - `POST /api/student/create` (`StudentCreate`)
+     - `GET /api/student/get` (`studentGet`)
+     - `GET /api/student/getAll` (`studentGetAll`)
+     - `PUT /api/student/update/{id}` (`StudentUpdate`)
+     - `DELETE /api/student/delete/{id}` (`StudentDelete(id)`)
+     - `DELETE /api/student/deleteall` (`StudentDelete()`)
+     - `PATCH /api/student/soft-delete/{id}` (`StudentSDelete`)
    - *Direction & Type:* `StudentController` $\to$ 7 REST Endpoints (`EXPOSES`) — **VERIFIED**.
 
 ---

@@ -442,14 +442,15 @@ export const App: React.FC = () => {
             />
           )}
 
-          {/* Persistent stateful ArchitecturePage kept mounted once visited so selection, zoom, pan, execution step & inspector width survive route changes */}
+          {/* Persistent stateful ArchitecturePage kept mounted once visited so selection, zoom, pan, execution step & inspector width survive route changes without collapsing layout bounds */}
           {hasMountedArchGraph && (
             <div
               data-testid="persistent-architecture-wrapper"
+              aria-hidden={!isArchitectureGraphActive}
               className={
                 isArchitectureGraphActive
                   ? 'flex-1 flex flex-col min-h-0 overflow-hidden'
-                  : 'hidden'
+                  : 'absolute inset-0 invisible pointer-events-none -z-10 overflow-hidden'
               }
             >
               <ArchitecturePage

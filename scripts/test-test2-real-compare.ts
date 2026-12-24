@@ -1,5 +1,5 @@
 import fs from 'fs';
-import { compareRealInputs } from './src/engine/directCompareEngine';
+import { compareRealInputs } from '../src/engine/directCompareEngine';
 
 async function testRealZipCompare() {
   const p1 = 'C:\\Users\\prana\\Desktop\\wallpapers\\Test2-main - Copy.zip';

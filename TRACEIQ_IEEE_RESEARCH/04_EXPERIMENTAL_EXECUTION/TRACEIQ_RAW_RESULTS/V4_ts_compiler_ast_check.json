@@ -1,0 +1,148 @@
+{
+  "typescriptCompilerVersion": "6.0.3",
+  "archive": "testing files/startupsense-main.zip",
+  "tsFilesParsed": 14,
+  "astParseErrors": 0,
+  "compilerAstTotals": {
+    "importDeclarations": 49,
+    "callExpressions": 562,
+    "expressRouteRegistrations": 10,
+    "fetchCalls": 9,
+    "interfacesAndTypeAliases": 25
+  },
+  "traceiqTsAnalyzerTotals": {
+    "entities": 24,
+    "apiEntities": 10,
+    "importRelationships": 0,
+    "callOrConnectsRelationships": 16,
+    "totalRelationships": 28
+  },
+  "perFile": [
+    {
+      "file": "server.ts",
+      "imports": 9,
+      "calls": 259,
+      "routes": 10,
+      "fetches": 4,
+      "typesCount": 0,
+      "parseErrors": 0
+    },
+    {
+      "file": "src/App.tsx",
+      "imports": 9,
+      "calls": 76,
+      "routes": 0,
+      "fetches": 4,
+      "typesCount": 0,
+      "parseErrors": 0
+    },
+    {
+      "file": "src/components/ApiKeyModal.tsx",
+      "imports": 2,
+      "calls": 0,
+      "routes": 0,
+      "fetches": 0,
+      "typesCount": 1,
+      "parseErrors": 0
+    },
+    {
+      "file": "src/components/ComparisonView.tsx",
+      "imports": 3,
+      "calls": 3,
+      "routes": 0,
+      "fetches": 0,
+      "typesCount": 1,
+      "parseErrors": 0
+    },
+    {
+      "file": "src/components/IdeaInputForm.tsx",
+      "imports": 4,
+      "calls": 34,
+      "routes": 0,
+      "fetches": 0,
+      "typesCount": 1,
+      "parseErrors": 0
+    },
+    {
+      "file": "src/components/Navbar.tsx",
+      "imports": 2,
+      "calls": 5,
+      "routes": 0,
+      "fetches": 0,
+      "typesCount": 1,
+      "parseErrors": 0
+    },
+    {
+      "file": "src/components/ResearchOrchestratorModal.tsx",
+      "imports": 2,
+      "calls": 50,
+      "routes": 0,
+      "fetches": 0,
+      "typesCount": 1,
+      "parseErrors": 0
+    },
+    {
+      "file": "src/components/SavedReportsModal.tsx",
+      "imports": 3,
+      "calls": 14,
+      "routes": 0,
+      "fetches": 0,
+      "typesCount": 1,
+      "parseErrors": 0
+    },
+    {
+      "file": "src/components/ValidationReportView.tsx",
+      "imports": 5,
+      "calls": 88,
+      "routes": 0,
+      "fetches": 1,
+      "typesCount": 1,
+      "parseErrors": 0
+    },
+    {
+      "file": "src/data/sampleIdeas.ts",
+      "imports": 1,
+      "calls": 0,
+      "routes": 0,
+      "fetches": 0,
+      "typesCount": 1,
+      "parseErrors": 0
+    },
+    {
+      "file": "src/lib/exportUtils.ts",
+      "imports": 1,
+      "calls": 26,
+      "routes": 0,
+      "fetches": 0,
+      "typesCount": 0,
+      "parseErrors": 0
+    },
+    {
+      "file": "src/main.tsx",
+      "imports": 4,
+      "calls": 3,
+      "routes": 0,
+      "fetches": 0,
+      "typesCount": 0,
+      "parseErrors": 0
+    },
+    {
+      "file": "src/types.ts",
+      "imports": 0,
+      "calls": 0,
+      "routes": 0,
+      "fetches": 0,
+      "typesCount": 17,
+      "parseErrors": 0
+    },
+    {
+      "file": "vite.config.ts",
+      "imports": 4,
+      "calls": 4,
+      "routes": 0,
+      "fetches": 0,
+      "typesCount": 0,
+      "parseErrors": 0
+    }
+  ]
+}

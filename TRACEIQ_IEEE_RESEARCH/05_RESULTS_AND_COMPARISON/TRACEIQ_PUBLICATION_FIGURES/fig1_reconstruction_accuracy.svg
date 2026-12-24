@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="420" viewBox="0 0 840 420" font-family="Segoe UI, Arial, sans-serif">
+<rect width="840" height="420" fill="#ffffff"/>
+<text x="420.0" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#111827">Fig. 1. TRACEIQ Reconstruction Accuracy Across Benchmarks (E1 Alias-Aware &amp; E2 Unseen)</text>
+<line x1="70" y1="325.0" x2="810" y2="325.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="62" y="329.0" text-anchor="end" font-size="11" fill="#374151">0.0</text>
+<line x1="70" y1="274.0" x2="810" y2="274.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="62" y="278.0" text-anchor="end" font-size="11" fill="#374151">0.2</text>
+<line x1="70" y1="223.0" x2="810" y2="223.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="62" y="227.0" text-anchor="end" font-size="11" fill="#374151">0.4</text>
+<line x1="70" y1="172.0" x2="810" y2="172.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="62" y="176.0" text-anchor="end" font-size="11" fill="#374151">0.6</text>
+<line x1="70" y1="121.0" x2="810" y2="121.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="62" y="125.0" text-anchor="end" font-size="11" fill="#374151">0.8</text>
+<line x1="70" y1="70.0" x2="810" y2="70.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="62" y="74.0" text-anchor="end" font-size="11" fill="#374151">1.0</text>
+<line x1="70" y1="70" x2="70" y2="325" stroke="#111827" stroke-width="1.5"/>
+<line x1="70" y1="325" x2="810" y2="325" stroke="#111827" stroke-width="1.5"/>
+<text x="20" y="197.5" transform="rotate(-90 20,197.5)" text-anchor="middle" font-size="12" fill="#111827">Score (0.0 - 1.0)</text>
+<rect x="106.0" y="70.0" width="26" height="255.0" fill="#2563eb" rx="2"/>
+<text x="119.0" y="65.0" text-anchor="middle" font-size="10" fill="#111827">1.00</text>
+<rect x="135.0" y="91.2" width="26" height="233.8" fill="#059669" rx="2"/>
+<text x="148.0" y="86.2" text-anchor="middle" font-size="10" fill="#111827">0.92</text>
+<rect x="164.0" y="131.6" width="26" height="193.4" fill="#d97706" rx="2"/>
+<text x="177.0" y="126.6" text-anchor="middle" font-size="10" fill="#111827">0.76</text>
+<rect x="193.0" y="70.0" width="26" height="255.0" fill="#7c3aed" rx="2"/>
+<text x="206.0" y="65.0" text-anchor="middle" font-size="10" fill="#111827">1.00</text>
+<text x="162.5" y="345" text-anchor="middle" font-size="11" font-weight="600" fill="#111827">CurdJavaDemo (E1-Alias)</text>
+<rect x="291.0" y="106.4" width="26" height="218.6" fill="#2563eb" rx="2"/>
+<text x="304.0" y="101.4" text-anchor="middle" font-size="10" fill="#111827">0.86</text>
+<rect x="320.0" y="70.0" width="26" height="255.0" fill="#059669" rx="2"/>
+<text x="333.0" y="65.0" text-anchor="middle" font-size="10" fill="#111827">1.00</text>
+<rect x="349.0" y="197.5" width="26" height="127.5" fill="#d97706" rx="2"/>
+<text x="362.0" y="192.5" text-anchor="middle" font-size="10" fill="#111827">0.50</text>
+<rect x="378.0" y="70.0" width="26" height="255.0" fill="#7c3aed" rx="2"/>
+<text x="391.0" y="65.0" text-anchor="middle" font-size="10" fill="#111827">1.00</text>
+<text x="347.5" y="345" text-anchor="middle" font-size="11" font-weight="600" fill="#111827">AI-Feedback (E1-Alias)</text>
+<rect x="476.0" y="269.2" width="26" height="55.8" fill="#2563eb" rx="2"/>
+<text x="489.0" y="264.2" text-anchor="middle" font-size="10" fill="#111827">0.22</text>
+<rect x="505.0" y="273.5" width="26" height="51.5" fill="#059669" rx="2"/>
+<text x="518.0" y="268.5" text-anchor="middle" font-size="10" fill="#111827">0.20</text>
+<rect x="534.0" y="276.2" width="26" height="48.8" fill="#d97706" rx="2"/>
+<text x="547.0" y="271.2" text-anchor="middle" font-size="10" fill="#111827">0.19</text>
+<rect x="563.0" y="70.0" width="26" height="255.0" fill="#7c3aed" rx="2"/>
+<text x="576.0" y="65.0" text-anchor="middle" font-size="10" fill="#111827">1.00</text>
+<text x="532.5" y="345" text-anchor="middle" font-size="11" font-weight="600" fill="#111827">nodejs_microservice (E1-Alias)</text>
+<rect x="661.0" y="178.3" width="26" height="146.7" fill="#2563eb" rx="2"/>
+<text x="674.0" y="173.3" text-anchor="middle" font-size="10" fill="#111827">0.58</text>
+<rect x="690.0" y="268.8" width="26" height="56.2" fill="#059669" rx="2"/>
+<text x="703.0" y="263.8" text-anchor="middle" font-size="10" fill="#111827">0.22</text>
+<rect x="719.0" y="273.1" width="26" height="51.9" fill="#d97706" rx="2"/>
+<text x="732.0" y="268.1" text-anchor="middle" font-size="10" fill="#111827">0.20</text>
+<rect x="748.0" y="70.0" width="26" height="255.0" fill="#7c3aed" rx="2"/>
+<text x="761.0" y="65.0" text-anchor="middle" font-size="10" fill="#111827">1.00</text>
+<text x="717.5" y="345" text-anchor="middle" font-size="11" font-weight="600" fill="#111827">Test2-main (E2-Unseen)</text>
+<rect x="110" y="385" width="14" height="14" fill="#2563eb" rx="2"/>
+<text x="130" y="396" font-size="12" fill="#111827">Entity F1</text>
+<rect x="275" y="385" width="14" height="14" fill="#059669" rx="2"/>
+<text x="295" y="396" font-size="12" fill="#111827">Pair F1</text>
+<rect x="440" y="385" width="14" height="14" fill="#d97706" rx="2"/>
+<text x="460" y="396" font-size="12" fill="#111827">Typed F1</text>
+<rect x="605" y="385" width="14" height="14" fill="#7c3aed" rx="2"/>
+<text x="625" y="396" font-size="12" fill="#111827">Direction Acc</text>
+</svg>

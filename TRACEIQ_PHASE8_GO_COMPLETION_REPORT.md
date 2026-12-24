@@ -1,9 +1,9 @@
 # TRACEIQ — PHASE 8: GO LANGUAGE AND FRAMEWORK SUPPORT — COMPLETION REPORT
 
 **Status:** COMPLETE (Phase 8 Verified; Stopped After Phase 8; No Commits or Pushes)  
-**Target Repository:** `C:\Users\prana\OneDrive\Desktop\final year project\TRACEIQ`  
+**Target Repository:** `C:\Users\<username>\TRACEIQ`  
 **Git Baseline Preserved:** `main` @ `HEAD=17f5e64a9e4a706ec039f04cef3a685b10e0c6c3` (`git fsck --full --strict` exit `0`)  
-**Independent Backup Verified:** `C:\Users\prana\TRACEIQ-final-verified-backup-20261220` (intact, untouched)  
+**Independent Backup Verified:** `C:\Users\<username>\TRACEIQ-final-verified-backup` (intact, untouched)  
 
 ---
 
@@ -79,7 +79,7 @@ Because no local Go SDK or tree-sitter Go runtime is available, `src/engine/goAn
 
 ## 4. Verification & Regression Results
 
-All verification executed in isolated `%TEMP%\traceiq-phase8-verify` with external test ZIPs temporarily copied from `C:\Users\prana\TRACEIQ-External-Testing-Resources`:
+All verification executed in isolated `%TEMP%\traceiq-phase8-verify` with external test ZIPs temporarily copied from `C:\Users\<username>\TRACEIQ-External-Testing-Resources`:
 
 ### 4.1 Build Verification
 - `npx tsc -b`: **PASS** (exit `0`)
